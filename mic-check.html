@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Forge · Headset check</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 12% 5%,#202553,transparent 60%),#060b1d;color:#f6f7ff;font:17px/1.5 system-ui;min-height:100vh;padding:clamp(16px,5vw,75px) 16px}
+main{max-width:670px;margin:auto}
+header{color:#94eaff;font-weight:650;letter-spacing:.16em;font-size:13px}
+h1{font-size:clamp(30px,6vw,46px);letter-spacing:-.04em;line-height:1.12;margin:.48em 0}
+p,small{color:#c1cbe5}
+section{padding:clamp(18px,4vw,32px);background:#0e1530eb;border:1px solid #384467;border-radius:22px;margin:24px auto}
+h2{font-size:24px;line-height:1.3;margin:0 0 8px}
+button{font:inherit;font-weight:650;border-radius:12px;background:#9ce7ff;color:#101637;padding:12px 19px;cursor:pointer;border:0;margin:6px 6px 6px 0}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid #ddaeff;outline-offset:3px}
+#clear{background:#2b3656;color:white}
+#level{height:13px;background:#293151;overflow:hidden;border-radius:10px;margin:20px 0}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#a994ff,#55dfed)}
+#details{font:15px/1.7 ui-monospace,monospace;color:#aadffb;white-space:pre-line}
+#device{display:block;overflow-wrap:anywhere}
+small{display:block;font-size:14px}
+</style>
+<main>
+<header>FORGE &nbsp; / &nbsp; AUDIO</header>
+<h1>Check your headset</h1>
+<p>With the boom just beside your mouth, choose <b>External Microphone</b> if prompted. Use headphones. Stay quiet for 3 seconds, then speak normally for 8 seconds.</p>
+<section>
+<h2 id="phase" aria-live="polite">Ready when you are</h2>
+<small id="device">Uses your browser’s default input. Keep this tab in front.</small>
+<div id="level" aria-hidden="true"><div id="bar"></div></div>
+<div id="details"></div>
+<p id="note">This page measures levels and keeps a short replay in memory. No upload or file is created. Clear the test or close this tab to release the sample.</p>
+<button id="start">Start local mic test</button><button id="play" hidden>Listen</button><button id="clear" hidden>Stop &amp; clear</button>
+</section>
+<small>Listen for hum, room echo, crackle and breath hitting the mic. These checks cannot assess intelligibility. Close this page before starting another recording.</small>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+function evaluate(noise, speech, peak){
+  const percentile=(xs,p)=>[...xs].sort((a,b)=>a-b)[Math.floor(p*xs.length)];
+  const floor=percentile(noise,.5), voice=percentile(speech,.75), gap=voice-floor;
+  const result=voice < -55 ? 'Very little speech detected. Check mute, boom position and the selected input.' :
+    peak>=.985 ? 'Near full scale. Move the mic slightly farther away and listen for distortion.' :
+    gap < 15 ? 'Speech is close to the room level. Try a quieter spot and speak steadily.' :
+    voice < -38 ? 'Speech is quiet. Try the boom a little closer, to one side.' :
+    'Speech stands out from the room. Listen once for echo, crackle or breath noise.';
+  return {floor,voice,gap,result};
+}
+let generation=0, ctx, stream, timer, processor, sample, player;
+function stopInput(){
+  clearTimeout(timer);
+  if(processor){processor.onaudioprocess=null;processor.disconnect();processor=null}
+  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+  $('bar').style.width='0';
+}
+function clearTest(){
+  generation++;stopInput();
+  if(player){player.onended=null;player.stop();player=null}
+  if(ctx){ctx.close().catch(()=>{});ctx=null}
+  sample=null;$('start').disabled=false;$('play').disabled=false;
+  $('play').hidden=$('clear').hidden=true;
+  $('phase').textContent='Ready when you are';$('note').textContent='Sample cleared.';
+  $('device').textContent='Uses your browser’s default input.';$('details').textContent='';
+}
+$('clear').onclick=clearTest;
+window.addEventListener('pagehide',clearTest);
+document.addEventListener('visibilitychange',()=>{if(document.hidden) clearTest()});
+$('start').onclick=async()=>{
+  clearTest();const run=generation;
+  $('start').disabled=true;$('clear').hidden=false;
+  $('phase').textContent='Waiting for microphone access';
+  $('note').textContent='Choose one-time access if available. Cancel anytime with Stop & clear.';
+  try{
+    ctx=new AudioContext();await ctx.resume();if(run!==generation)return;
+    const input=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:false,autoGainControl:false,noiseSuppression:false},video:false});
+    if(run!==generation){input.getTracks().forEach(t=>t.stop());return}
+    stream=input;
+    const track=stream.getAudioTracks()[0];
+    $('device').textContent=(track.label||'Default input')+' · '+ctx.sampleRate+' Hz processing';
+    const hz=ctx.sampleRate, audio=ctx.createBuffer(1,11*hz,hz), samples=audio.getChannelData(0);
+    let n=0,peak=0,noise=[],speech=[];
+    const source=ctx.createMediaStreamSource(stream);
+    // A standalone file needs no auxiliary script or web server. Output stays silent.
+    processor=ctx.createScriptProcessor(2048,1,1);
+    processor.onaudioprocess=e=>{
+      if(run!==generation || !processor)return;
+      const data=e.inputBuffer.getChannelData(0).subarray(0,samples.length-n);
+      if (!data.length) return;
+      samples.set(data,n);
+      let sum=0;
+      for(const x of data){sum+=x*x;peak=Math.max(peak,Math.abs(x))}
+      const db=10*Math.log10(Math.max(1e-10,sum/data.length));
+      // Split a callback that spans the room/speech boundary.
+      const boundary = hz * 3 - n;
+      if (boundary > 0 && boundary < data.length) {
+        const level = xs => 10 * Math.log10(Math.max(1e-10,
+          xs.reduce((total,x) => total + x*x, 0) / xs.length));
+        noise.push(level(data.subarray(0, boundary)));
+        speech.push(level(data.subarray(boundary)));
+      } else {
+        (boundary > 0 ? noise : speech).push(db);
+      }
+      n+=data.length;
+      $('bar').style.width=Math.min(100,Math.max(0,(db+65)*100/65))+'%';
+      const t=n/hz;
+      $('phase').textContent=t<3?'Stay quiet · '+Math.ceil(3-t)+'s':'Speak normally · '+Math.ceil(11-t)+'s';
+      $('note').textContent=t<3?'Measuring your room.':'Talk about something ordinary, such as what you had for breakfast. Avoid personal details.';
+      if(n===samples.length){
+        stopInput();sample=audio;
+        const r=evaluate(noise,speech,peak);
+        $('phase').textContent='Mic stopped';
+        $('note').textContent=r.result;
+        $('details').textContent='Room '+r.floor.toFixed(1)+' dBFS · Voice '+r.voice.toFixed(1)+' dBFS\nDifference '+r.gap.toFixed(1)+' dB · Peak '+(20*Math.log10(Math.max(peak,1e-5))).toFixed(1)+' dBFS';
+        $('play').hidden=false;$('start').disabled=false;
+      }
+    };
+    source.connect(processor);processor.connect(ctx.destination);
+    timer=setTimeout(()=>{if(run===generation){clearTest();$('note').textContent='Audio stalled. Keep this page in front and try again.'}},16000);
+  }catch(err){
+    if(run!==generation)return;
+    clearTest();$('phase').textContent='No measurement';
+    $('note').textContent=err.name==='NotAllowedError'?'Microphone access was not granted. You can instead use the input meter under System Settings → Sound → Input.':'No usable mic stream. Check the headset connection or open this file in a current desktop browser.';
+  }
+};
+$('play').onclick=()=>{
+  if(!sample||player)return;
+  ctx.resume();player=ctx.createBufferSource();player.buffer=sample;
+  player.connect(ctx.destination);$('play').disabled=true;
+  player.onended=()=>{player=null;$('play').disabled=false};player.start();
+};
+</script>
+</html>

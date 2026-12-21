@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson review · Interactive sample by Rain</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#081328;color:#f2f7ff;font:16px/1.5 system-ui,sans-serif}
+main{max-width:930px;margin:auto;padding:5vh 4%}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header,footer{color:#a9bcdc;font-size:13px}
+header b{color:#6ee1ed;letter-spacing:.15em}
+h1{font-size:clamp(29px,5vw,46px);line-height:1.16;letter-spacing:-.04em;margin:32px 0 8px}
+p{color:#b7c8e5;margin:6px 0 20px}
+strong{font-size:clamp(27px,4vw,41px);line-height:1.35;display:block;letter-spacing:-.03em;color:#72e9eb}
+section{margin:22px 0;background:#112443;padding:22px 24px;border-radius:14px;display:grid;gap:12px;grid-template-columns:repeat(3,1fr);color:#c0d1ed;font-size:14px}
+section div:nth-child(2) strong{color:#c6adff}
+section div:last-child strong{color:white}
+select{background:#122543;color:white;border:1px solid #50648a;border-radius:7px;padding:8px;font:inherit}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+td,th{padding:14px 6px;border-bottom:1px solid #233754}
+th{font-size:13px;color:#b7c8e5;font-weight:500}
+td:nth-child(2){width:35%}
+i{display:block;background:#294367;margin-top:5px;height:5px;border-radius:3px}
+i span{height:100%;display:block;background:#70dce8;border-radius:3px}
+h2{font-size:18px}
+small,footer{color:#aabbd8}
+footer{margin-top:30px}
+button{background:none;color:#94e5f5;border:1px solid #396480;border-radius:8px;cursor:pointer;padding:10px 14px;font:inherit}
+button[aria-pressed=true]{background:#225370}
+button:hover{border-color:#94e5f5}
+#note{font-size:14px;margin-top:16px}
+details{margin-top:16px;color:#bfd2eb;font-size:14px}
+summary{cursor:pointer}
+td:last-child{color:#c6adff}
+@media(max-width:600px){body{font-size:14px}
+section{padding:14px;font-size:12px;gap:6px}
+td,th{padding:11px 3px;font-size:12px}
+td:nth-child(2){width:28%}
+footer{font-size:12px}
+}
+</style>
+<main><header><b>RAIN &nbsp; / &nbsp; DATA DEMO</b><span>Fictional class · 4 virtual lessons</span></header>
+<h1>Who missed a lesson?</h1><p>See attendance, participation and missing scores separately.</p>
+<div class="row"><label>Lesson &nbsp;<select id="period"><option value="0">All four</option><option value="1">01</option><option value="2">02</option><option value="3">03</option><option value="4">04</option></select></label>
+<button id="fix" aria-pressed="false">Add B’s missing score of 4</button></div>
+<div aria-live="polite"><section id="stats"></section>
+<h2>Learner breakdown</h2>
+<table><thead><tr><th>Learner</th><th>Attendance</th><th>Engagement<br>out of 5</th><th>Missing<br>scores</th></tr></thead><tbody id="body"></tbody></table>
+<p id="note"></p></div>
+<details open><summary>Check the source records</summary>
+<table><thead><tr><th>Learner</th><th>01</th><th>02</th><th>03</th><th>04</th></tr></thead><tbody id="raw"></tbody></table>
+<p>Scores run from 0 to 5. A dash means absent. A question mark means present with no score yet. Attendance counts all scheduled lessons. The class average uses every recorded score, including zero.</p></details>
+<footer><span>Independent AI-assisted prototype by Rain</span><span>Simulated data only · Works offline</span></footer></main>
+<script>
+const get=id=>document.getElementById(id)
+// null is an absence. A question mark is an unscored attendee.
+function summarize(values) {
+  const present = values.filter(value => value !== null);
+  const scores = present.filter(Number.isFinite);
+  const total = scores.reduce((a, b) => a + b, 0);
+  return {
+    count: values.length,
+    present: present.length,
+    missing: present.length - scores.length,
+    scored: scores.length,
+    average: scores.length ? (total / scores.length).toFixed(2) : '—',
+    pct: Math.round(100 * present.length / values.length)
+  };
+}
+
+function calculate(which, corrected) {
+  const rows = [
+    [4, 5, 4, 5],
+    [3, null, corrected ? 4 : '?', 3],
+    [null, 4, null, 5],
+    [2, 3, 0, 3],
+    [5, 4, 5, null],
+    [null, null, null, null]
+  ];
+  const scope = rows.map(row => which ? [row[which - 1]] : row);
+  return { rows, group: summarize(scope.flat()), people: scope.map(summarize) };
+}
+
+function draw(){
+const fixed=get('fix').getAttribute('aria-pressed')==='true'
+const {rows,group:g,people}=calculate(+get('period').value,fixed)
+get('fix').textContent=fixed?'Undo B’s score in lesson 03':'Add B’s missing score of 4'
+get('stats').innerHTML='<div>Attendance<strong>'+g.pct+'%</strong>'+g.present+' of '+g.count+' seats</div><div>Engagement<strong>'+g.average+'</strong>'+g.scored+' scores</div><div>Missing scores<strong>'+g.missing+'</strong>Among attendees</div>'
+const cell=v=>'<td>'+v+'</td>', row=(i,cells)=>'<tr><th scope="row">'+String.fromCharCode(65+i)+'</th>'+cells.join('')+'</tr>'
+get('body').innerHTML=people.map((p,i)=>row(i,[cell(p.present+' / '+p.count+'<i><span style="width:'+p.pct+'%"></span></i>'),cell(p.average),cell(p.missing)])).join('')
+get('raw').innerHTML=rows.map((r,i)=>row(i,r.map(v=>cell(v===null?'—':v)))).join('')
+get('note').textContent=g.missing?'B attended lesson 03. Adding the missing score changes engagement but leaves attendance unchanged.':'All attendees have scores in this view. Learners with no scores show a dash for engagement.'
+}
+get('fix').onclick=()=>{get('fix').setAttribute('aria-pressed',String(get('fix').getAttribute('aria-pressed')!=='true'));draw()}
+get('period').onchange=draw
+draw()
+</script></html>

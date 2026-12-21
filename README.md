@@ -1,0 +1,35 @@
+# Forge QA
+
+Two browser tools for checking data quality. Both pages are standalone HTML files with inline JavaScript. No account, package manager or remote service is required.
+
+## Lesson review
+
+Open [lesson-review.html](lesson-review.html) from a local checkout and select lesson 03. Learner B attended but has no score. Learner D earned zero. Learner F was absent. Each case changes a different part of the calculation.
+
+| Lesson 03 | Attendance | Recorded scores | Missing | Mean |
+| --- | --- | --- | --- | --- |
+| Original | 4 of 6 | 3 | 1 | 3.00 |
+| After adding B’s score of 4 | 4 of 6 | 4 | 0 | 3.25 |
+
+Use **Undo** to restore the original example. To check the same calculation in a spreadsheet, open [Lesson-review.xlsx](Lesson-review.xlsx) and change Register E7 from Missing to 4. All records are fictional.
+
+![Attendance calculation with four attendees, three scores and one missing value](attendance.png)
+
+The [Swift example](attendance.swift) draws this smaller six-seat example using AppKit. Run `swift attendance.swift` on macOS to regenerate it.
+
+## Headset check
+
+Open [mic-check.html](mic-check.html), start the test and allow microphone access if desired. Stay quiet for three seconds, then speak for eight. The page compares the median room level with the 75th percentile speech level and checks the peak separately. These are setup hints, not calibrated measurements.
+
+The sample stays in memory for replay. Clearing the test, hiding the tab or leaving the page releases it. A late permission response after cancellation immediately stops the returned track. Browser rules for local files vary. If needed, run `python3 -m http.server 8000 --bind 127.0.0.1` in this folder and open [the local page](http://127.0.0.1:8000/mic-check.html).
+
+## Verify
+
+```sh
+node --test tests/tools.test.mjs
+python3 tests/check_workbook.py
+```
+
+Use Node 20+ and Python 3.9+. The JavaScript tests run the embedded scripts with simulated audio and permission responses. The Python check recomputes 66 cached spreadsheet values from the register. It reads the shipped workbook format directly and does not run Excel.
+
+Project by Rain, developed with AI assistance.
