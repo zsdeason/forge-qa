@@ -1,10 +1,11 @@
 # Forge QA
 
-Three browser tools. They run on your own computer, with nothing to install, no account and nothing uploaded.
+Small tools that each do one job. There's no account to make, and your files stay on your computer.
 
-| Tool | What it does | Live |
+| Tool | What it does | See it |
 | --- | --- | --- |
 | [Server Checkup](server-checkup/README.md) | Reads a Minecraft server's logs, configs and Skript files. Says what's broken, what's slowing it down and what to change. | [Try it](https://zsdeason.github.io/forge-qa/server-checkup/) |
+| [Link check](link-check/README.md) | Finds the dead links on a website, including removed videos and expired sites. Saves a spreadsheet that says which page to fix. | [See a report](link-check/README.md) |
 | [Lesson review](#lesson-review) | Shows how a missing score, a zero and an absence change the same class average. | [Try it](https://zsdeason.github.io/forge-qa/lesson-review.html) |
 | [Headset check](#headset-check) | Measures your mic against the room noise and gives you setup hints before a call. | [Try it](https://zsdeason.github.io/forge-qa/mic-check.html) |
 
@@ -40,4 +41,4 @@ python3 tests/check_workbook.py
 
 Use Node 20+ and Python 3.9+. The JavaScript tests run the embedded scripts with simulated audio and permission responses. The Python check recomputes 66 cached spreadsheet values from the register. It reads the shipped workbook format directly and does not run Excel.
 
-Server Checkup has its own 41 checks. On a Mac they need nothing installed, and the command is in [its README](server-checkup/README.md#tests).
+Server Checkup has its own 41 checks. On a Mac they need nothing installed, and the command is in [its README](server-checkup/README.md#tests). Link check has 22 of its own, and [those](link-check/README.md#tests) only need Python.
