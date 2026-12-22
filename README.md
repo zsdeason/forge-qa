@@ -1,10 +1,18 @@
 # Forge QA
 
-Two browser tools for checking data quality. Both pages are standalone HTML files with inline JavaScript. No account, package manager or remote service is required.
+Three browser tools. They run on your own computer, with nothing to install, no account and nothing uploaded.
+
+| Tool | What it does | Live |
+| --- | --- | --- |
+| [Server Checkup](server-checkup/README.md) | Reads a Minecraft server's logs, configs and Skript files. Says what's broken, what's slowing it down and what to change. | [Try it](https://zsdeason.github.io/forge-qa/server-checkup/) |
+| [Lesson review](#lesson-review) | Shows how a missing score, a zero and an absence change the same class average. | [Try it](https://zsdeason.github.io/forge-qa/lesson-review.html) |
+| [Headset check](#headset-check) | Measures your mic against the room noise and gives you setup hints before a call. | [Try it](https://zsdeason.github.io/forge-qa/mic-check.html) |
+
+[![Part of a Server Checkup report: missing plugins, lag on a timer and a script that saves data under player names](server-checkup/docs/report.svg)](https://zsdeason.github.io/forge-qa/server-checkup/)
 
 ## Lesson review
 
-Open [lesson-review.html](lesson-review.html) from a local checkout and select lesson 03. Learner B attended but has no score. Learner D earned zero. Learner F was absent. Each case changes a different part of the calculation.
+Open the [live page](https://zsdeason.github.io/forge-qa/lesson-review.html), or [lesson-review.html](lesson-review.html) from a local checkout, and select lesson 03. Learner B attended but has no score. Learner D earned zero. Learner F was absent. Each case changes a different part of the calculation.
 
 | Lesson 03 | Attendance | Recorded scores | Missing | Mean |
 | --- | --- | --- | --- | --- |
@@ -19,9 +27,9 @@ The [Swift example](attendance.swift) draws this smaller six-seat example using 
 
 ## Headset check
 
-Open [mic-check.html](mic-check.html), start the test and allow microphone access if desired. Stay quiet for three seconds, then speak for eight. The page compares the median room level with the 75th percentile speech level and checks the peak separately. These are setup hints, not calibrated measurements.
+Open the [live page](https://zsdeason.github.io/forge-qa/mic-check.html) or [mic-check.html](mic-check.html), start the test and allow microphone access if desired. Stay quiet for three seconds, then speak for eight. The page compares the median room level with the 75th percentile speech level and checks the peak separately. These are setup hints, not calibrated measurements.
 
-The sample stays in memory for replay. Clearing the test, hiding the tab or leaving the page releases it. A late permission response after cancellation immediately stops the returned track. Browser rules for local files vary. If needed, run `python3 -m http.server 8000 --bind 127.0.0.1` in this folder and open [the local page](http://127.0.0.1:8000/mic-check.html).
+The sample stays in memory for replay. Clearing the test, hiding the tab or leaving the page releases it. A late permission response after cancellation immediately stops the returned track. Browser rules for local files vary. If the local copy can't reach your microphone, run `python3 -m http.server 8000 --bind 127.0.0.1` in this folder and open [the local page](http://127.0.0.1:8000/mic-check.html).
 
 ## Verify
 
@@ -31,3 +39,5 @@ python3 tests/check_workbook.py
 ```
 
 Use Node 20+ and Python 3.9+. The JavaScript tests run the embedded scripts with simulated audio and permission responses. The Python check recomputes 66 cached spreadsheet values from the register. It reads the shipped workbook format directly and does not run Excel.
+
+Server Checkup has its own 41 checks. On a Mac they need nothing installed, and the command is in [its README](server-checkup/README.md#tests).

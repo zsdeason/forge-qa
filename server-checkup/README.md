@@ -2,13 +2,15 @@
 
 Drop in a Minecraft server log, your configs or your Skript files. You get a list of what's broken, what's slowing the server down, and what to change, with the file and line for each one.
 
+**[Open it here](https://zsdeason.github.io/forge-qa/server-checkup/)** and press **See an example** if you just want to look.
+
 ![Part of a report from the example server](docs/report.svg)
 
 When a server acts up, most of the log is noise and the line that matters is somewhere in the middle. This does the first pass for you: it finds the cause, skips the scary lines that don't matter, and says what to try first.
 
 ## Use it
 
-Download this repository, open `server-checkup/index.html` in your browser and drop your files on it. A whole server folder works too. Press **See an example** if you just want to look.
+Drop your files on the page. A whole server folder works too, and it skips your worlds and player files. If you'd rather run it offline, download this repository and open `server-checkup/index.html`.
 
 Your files stay on your computer. Nothing in the page sends them anywhere, and its security policy makes the browser block requests anyway. **Copy report** gives you a text version with IP addresses, emails, passwords and home folder names removed, so you can paste it in a Discord.
 
