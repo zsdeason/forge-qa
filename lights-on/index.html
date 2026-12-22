@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lights On: homework in ten-minute steps</title>
+<meta name="description" content="Breaks homework into steps of ten minutes or less. Every step you finish turns on a light.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23251a40'/%3E%3Cpath d='M4 3h8v10H4z' fill='%23ffd166'/%3E%3Cpath d='M8 3v10M4 8h8' stroke='%23251a40'/%3E%3C/svg%3E">
+<style>
+:root { --night: #0f1230; --ink: #251a40; --paper: #fff6e5; --light: #ffd166; --soft: #66587c; --line: #eadcc4; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--night); color: var(--paper); font: 18px/1.45 ui-rounded, "SF Pro Rounded", "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+#scene { display: block; width: 100%; height: clamp(230px, 66vw, 400px); }
+main { position: relative; max-width: 700px; margin: -14px auto 0; padding: 26px clamp(18px, 5vw, 40px) 30px; background: var(--paper); color: var(--ink); border-radius: 22px; }
+main.now { background: none; color: var(--paper); text-align: center; min-height: 330px; }
+h1 { margin: 0 0 8px; font-size: clamp(28px, 6vw, 40px); line-height: 1.15; text-wrap: balance; overflow-wrap: anywhere; }
+h2 { margin: 26px 0 4px; font-size: 18px; }
+p { margin: 0 0 14px; }
+button, input, textarea { font: inherit; color: inherit; }
+button { min-height: 44px; padding: 8px 18px; border: 2px solid currentColor; border-radius: 14px; background: none; font-weight: 600; cursor: pointer; }
+.go { padding: 12px 26px; border-color: var(--light); background: var(--light); color: var(--ink); font-weight: 700; }
+main:not(.now) .go { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+:focus-visible { outline: 3px solid #e0603f; outline-offset: 3px; }
+h1:focus-visible { outline: 0; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 20px; }
+.now .row { justify-content: center; }
+.quiet { color: var(--soft); font-size: 16px; }
+.now .quiet { color: #c9bfe0; }
+
+fieldset { margin: 0 0 20px; padding: 0; border: 0; }
+legend, .field { display: block; padding: 0; font-weight: 700; }
+.field { margin-bottom: 20px; }
+.field input { display: block; width: 100%; min-height: 48px; margin-top: 6px; padding: 8px 14px; border: 2px solid #b9a9c9; border-radius: 12px; background: #fff; font-weight: 400; }
+.pair { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.pair .field { flex: 1 1 200px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.chips input { position: absolute; opacity: 0; }
+.chips span { display: block; padding: 9px 16px; border: 2px solid #b9a9c9; border-radius: 12px; background: #fff; font-weight: 400; cursor: pointer; }
+.chips :checked + span { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.chips :focus-visible + span { outline: 3px solid #e0603f; outline-offset: 2px; }
+
+ol { margin: 0; padding: 0; list-style: none; }
+li { display: grid; grid-template-columns: 30px 1fr auto; gap: 4px 14px; align-items: start; padding: 11px 0; border-top: 1px solid var(--line); }
+li input { appearance: none; width: 28px; height: 32px; margin: 0; border: 3px solid var(--ink); border-radius: 5px; background: linear-gradient(var(--ink), var(--ink)) center / 3px 100% no-repeat, linear-gradient(var(--ink), var(--ink)) center / 100% 3px no-repeat, #cfc3dc; cursor: pointer; }
+li input:checked { background-color: var(--light); }
+li textarea { display: block; width: 100%; padding: 2px 0; border: 0; background: none; resize: none; overflow: hidden; }
+li.done textarea { color: var(--soft); text-decoration: line-through; }
+li div { display: flex; gap: 6px; align-items: center; }
+li small { white-space: nowrap; color: var(--soft); }
+li button { min-height: 36px; padding: 3px 10px; border: 1px solid #b9a9c9; border-radius: 9px; font-size: 15px; font-weight: 400; }
+footer { max-width: 700px; margin: 0 auto; padding: 22px 18px 40px; text-align: center; color: #c9bfe0; font-size: 16px; }
+footer a { color: inherit; }
+@media (max-width: 560px) { .chips span { padding: 8px 11px; font-size: 16px; } li { grid-template-columns: 30px 1fr; } li div { grid-column: 2; } }
+@media print {
+  #scene, footer, button, .row, .quiet { display: none !important; }
+  body, main { background: none; color: #000; margin: 0; padding: 0; font-size: 12pt; }
+  li { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<svg id="scene" viewBox="-800 0 2400 360" preserveAspectRatio="xMidYMax slice" role="img"></svg>
+<main id="panel"></main>
+<footer>Your homework stays in this browser. Nothing is sent anywhere.<br><a href="https://github.com/zsdeason/forge-qa/tree/main/lights-on">How it works</a> · Made by <a href="https://github.com/zsdeason">Rain</a></footer>
+<noscript><p style="text-align:center">This page needs JavaScript to make the steps.</p></noscript>
+<script src="plan.js"></script>
+<script>
+const $ = (find) => document.querySelector(find);
+const esc = (text) => String(text).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+const two = (n) => String(n).padStart(2, '0');
+const iso = (d) => `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+const date = (text) => { const [y, m, d] = String(text).split('-').map(Number); return new Date(y, m - 1, d); };
+const steps = (n) => `${n} step${n === 1 ? '' : 's'}`;
+const KEY = 'lights-on', MINUTE = 60000;
+const today = () => Plan.dayNumber(new Date());
+const tomorrow = () => { const d = new Date(); d.setDate(d.getDate() + 1); return iso(d); };
+const blank = () => ({ name: '', kind: 'essay', size: Plan.KINDS.essay.usual, pace: 1, due: tomorrow(), steps: [], run: null, sound: true });
+
+let s = blank();
+try {
+  const old = JSON.parse(localStorage.getItem(KEY));
+  if (old && Array.isArray(old.steps) && Plan.KINDS[old.kind]) s = { ...s, ...old };
+} catch (e) { /* nothing saved, or this browser doesn't allow it */ }
+if (!s.steps.length) s.due = tomorrow();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* it still works, it just won't remember */ } };
+
+/* ---------------------------------------------------------------- the house */
+
+// What you see in a window once it's lit. There are eleven, so no two floors look the same.
+const PLANT = 'M6.5 20l-.8-5h7.6l-.8 5zM9.5 15C6 15 3.5 12.5 3 9.5c2.5 0 5.5 1.5 6.5 5.5zM9.5 15c-1-4-1-7 .3-10.5 2 3.5 1.7 7-.3 10.5zM9.5 15c1-4 4-5.5 6.5-5.5-.5 3-3 5.5-6.5 5.5z';
+const LAMP = 'M5.5 9.5L7 4h5l1.5 5.5zM9 9h1v9.5h3V20H6v-1.5h3z';
+const CAT = 'M5 20c-.5-4 .6-7 2.6-8.2C6.3 10.8 6 9 6.2 6.5L8.2 8h2.6l2-1.5c.2 2.5-.1 4.3-1.4 5.3 2 1.2 3.1 4.2 2.6 8.2zM13 20c4 .5 5.6-2 4.3-5.2l-1.3.5c.8 2.2-.2 3.4-3 3.1z';
+const BOOKS = 'M3 20v-8h2.5v8zM6 20V10h2.2v10zM8.7 20v-7h2.5v7zM12 19.7l2.7-7.4 2 .7L14 20.4z';
+const INSIDE = [PLANT, '', LAMP, '', CAT, '', BOOKS, '', '', PLANT, ''];
+const STARS = Array.from({ length: 70 }, (_, i) => `<circle cx="${(i * 397) % 2400 - 800}" cy="${(i * 71) % 190 + 6}" r="${[0.9, 1.4, 1.1][i % 3]}"/>`).join('');
+
+function scene() {
+  const list = s.steps.length ? s.steps : Plan.make(s.kind, s.size, s.pace);
+  const n = list.length, lit = list.filter((x) => x.done).length;
+  const cols = [[6, 3], [12, 4], [20, 5], [35, 7], [48, 8], [Infinity, 10]].find(([most]) => n <= most)[1];
+  const rows = Math.ceil(n / cols), c = Math.min(44, 160 / rows), w = cols * c + 12, left = 400 - w / 2, top = 290 - rows * c;
+  const windows = list.map((x, i) => {
+    const row = Math.floor(i / cols), here = Math.min(cols, n - row * cols);  // the top floor can have fewer, so it's centered
+    const at = [left + 6 + ((i % cols) + (cols - here) / 2) * c, 290 - (row + 1) * c].map((v) => v.toFixed(1));
+    return `<g class="${x.done ? 'lit' : ''}${x.done && i === s.last ? ' new' : ''}" transform="translate(${at}) scale(${(c / 26).toFixed(3)})"><circle class="glow" cx="13" cy="13" r="26"/><rect class="pane" x="4" y="3" width="18" height="20" rx="1.5"/><path class="bar" d="M13 3v20M4 12h18"/><path class="in" d="${INSIDE[i % 11]}" transform="translate(3 3)"/></g>`;
+  }).join('');
+  const roof = rows < 4
+    ? `<path d="M${left + w * 0.74} ${top - 46}h16v36h-16z"/><path d="M${left - 14} ${top}L400 ${top - 48}L${left + w + 14} ${top}z"/>`
+    : `<path d="M${left - 6} ${top - 9}h${w + 12}v9h-${w + 12}zM${left + 16} ${top - 30}h26v18h-26zM${left + 19} ${top - 14}h3v8h-3zM${left + 36} ${top - 14}h3v8h-3zM${left + 13} ${top - 30}l16-9 16 9z"/>`;
+  // Once every window is lit, somebody hangs lights from the roof to the trees.
+  const party = lit < n ? '' : [[left - 2, 176, 262], [left + w + 2, 622, 248]].map(([x1, x2, y2]) => `<path d="M${x1} ${top}Q${(x1 + x2) / 2} ${(top + y2) / 2 + 40} ${x2} ${y2}" fill="none" stroke="#0f1230" stroke-width="1.5"/>${Array.from({ length: 8 }, (_, i) => {
+    const t = (i + 0.5) / 8;
+    return `<circle class="bulb" style="animation-delay:${(i % 4) * 0.3}s" cx="${(x1 + (x2 - x1) * t).toFixed(1)}" cy="${(top + (y2 - top) * t + 80 * t * (1 - t) + 4).toFixed(1)}" r="4.5" fill="${['#ff8a5c', '#ffd166', '#7fe0b5', '#b9a2ff'][i % 4]}"/>`;
+  }).join('')}`).join('');
+  $('#scene').innerHTML = `<style>.pane{fill:#4b3b72}.glow{fill:url(#glow);opacity:0}.bar{stroke:#2c2049;stroke-width:1.5;fill:none}.in{fill:#2c2049;opacity:0}.lit .pane{fill:#ffd166}.lit .glow,.lit .in{opacity:1}.new .pane{animation:on .9s}.bulb{animation:blink .6s 8 alternate}@keyframes on{0%,45%{fill:#4b3b72}15%,60%{fill:#fff3cf}}@keyframes blink{to{opacity:.35}}@media(prefers-reduced-motion:reduce){.new .pane,.bulb{animation:none}}</style>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#15173f"/><stop offset=".55" stop-color="#3b2a6b"/><stop offset=".95" stop-color="#a05578"/></linearGradient><radialGradient id="glow"><stop stop-color="#ffd166" stop-opacity=".55"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient></defs>
+<rect x="-800" width="2400" height="360" fill="url(#sky)"/><g fill="#fff" opacity=".7">${STARS}</g><g id="moon"></g>
+<path d="M-800 318Q-300 270 60 312T800 300T1600 316V360H-800z" fill="#241c4d"/>
+<g fill="#1b1740"><circle cx="176" cy="284" r="27"/><path d="M172 290h8v44h-8z"/><circle cx="622" cy="276" r="33"/><path d="M617 290h10v44h-10z"/><circle cx="-160" cy="280" r="34"/><path d="M-165 290h10v44h-10z"/><circle cx="930" cy="286" r="28"/><path d="M926 290h8v44h-8z"/></g>
+<ellipse cx="400" cy="331" rx="${w * 0.8}" ry="12" fill="#ffd166" opacity="${(0.3 * lit / n).toFixed(2)}"/>
+<path d="M${left} ${top - 1}h${w}V332h-${w}z" fill="#2c2049"/><g fill="#d9614c">${roof}</g>${windows}${party}
+<path d="M388 332v-26a12 12 0 0 1 24 0v26z" fill="${lit === n ? '#ffd166' : '#d9614c'}"/><path d="M-800 330Q400 322 1600 330V360H-800z" fill="#0f1230"/>`;
+  $('#scene').setAttribute('aria-label', `A house at night. ${lit} of ${n} windows are lit.`);
+  moon();
+}
+
+// The moon is the clock. It crosses the sky once per step, past one star for every minute.
+function moon() {
+  const r = s.run, clock = r && (r.mode === 'work' || r.mode === 'break');
+  const gone = clock ? Math.min(1, 1 - rest() / r.total) : r && r.mode === 'up' ? 1 : 0.1;
+  const at = (t) => [170 + 460 * t, 96 - Math.sin(Math.PI * t) * 58];
+  const count = clock ? Math.round(r.total / MINUTE) : -1;
+  const marks = Array.from({ length: count + 1 }, (_, i) => {
+    const [x, y] = at(i / count);
+    return `<path d="M${x.toFixed(1)} ${(y - 6).toFixed(1)}l1.7 4.3 4.3 1.7-4.3 1.7-1.7 4.3-1.7-4.3-4.3-1.7 4.3-1.7z" fill="#ffe9b0" opacity="${i / count < gone ? 0.25 : 1}"/>`;
+  }).join('');
+  const [x, y] = at(gone);
+  $('#moon').innerHTML = `${marks}<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="27" fill="#fff3cf" opacity=".15"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="18" fill="#fff3cf"/><g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" fill="#e5d3a3"><circle cx="-6" cy="-4" r="4"/><circle cx="6" cy="5" r="3"/><circle cx="5" cy="-8" r="2"/></g>`;
+}
+
+/* ---------------------------------------------------------------- three screens: the form, the list and one step */
+
+function chips(name, options, chosen) {
+  return `<div class="chips">${options.map(([value, label]) => `<label><input type="radio" name="${name}" value="${value}"${String(value) === String(chosen) ? ' checked' : ''}><span>${label}</span></label>`).join('')}</div>`;
+}
+
+function form() {
+  const k = Plan.KINDS[s.kind];
+  return `<h1 tabindex="-1">Lights On</h1>
+<p>Say what you have to do and you get steps of ten minutes or less. Every step you finish turns on a light.</p>
+<form autocomplete="off">
+<label class="field">What's the homework?<input name="name" maxlength="80" placeholder="Essay about The Giver" value="${esc(s.name)}"></label>
+<fieldset><legend>What kind is it?</legend>${chips('kind', Object.entries(Plan.KINDS).map(([key, x]) => [key, x.name]), s.kind)}</fieldset>
+<fieldset><legend>How hard does it feel?</legend>${chips('pace', [[0, 'Easy'], [1, 'Okay'], [2, 'Hard']], s.pace)}</fieldset>
+<div class="pair"><label class="field"><span id="ask">${k.ask}</span><input type="number" name="size" min="1" max="${k.most}" value="${s.size}"></label>
+<label class="field">When is it due?<input type="date" name="due" min="${iso(new Date())}" value="${s.due}"></label></div>
+<div class="row"><button class="go">Make my steps</button><span class="quiet" id="count" role="status"></span></div></form>`;
+}
+function count() {
+  const list = Plan.make(s.kind, s.size, s.pace);
+  $('#count').textContent = `${steps(list.length)}, about ${Plan.say(Plan.minutes(list))}`;
+}
+
+function dayName(day) {
+  const ahead = day - today();
+  if (ahead < 2) return ['Today', 'Tomorrow'][ahead] || 'Done before today';
+  const d = new Date(); d.setDate(d.getDate() + ahead);
+  return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+}
+function list() {
+  const left = s.steps.filter((x) => !x.done), now = left.filter((x) => x.day <= today());
+  const next = s.steps.findIndex((x) => !x.done);
+  let html = `<h1 tabindex="-1">${esc(s.name || Plan.KINDS[s.kind].name)}</h1><p>${!left.length ? 'Every light is on. You did it.'
+    : now.length ? `${steps(now.length)} for today, about ${Plan.say(Plan.minutes(now))}.${left.length > now.length ? ` ${left.length - now.length} after that.` : ''}` : "That's today done. The rest can wait."}</p>`;
+  if (s.moved) html += '<p class="quiet">Some steps were left over from before, so they were spread out again.</p>';
+  if (left.length) html += `<div class="row"><button class="go" data-do="start" data-i="${next}">${left.length === s.steps.length ? 'Start the first step' : 'Start the next step'}</button></div>`;
+  let day = null;
+  s.steps.map((x, i) => ({ x, i, day: x.done && x.day < today() ? -1 : x.day })).sort((a, b) => a.day - b.day || a.i - b.i).forEach(({ x, i, day: d }) => {
+    if (d !== day) html += `${day === null ? '' : '</ol>'}<h2>${dayName(d)}</h2><ol>`;
+    day = d;
+    html += `<li class="${x.done ? 'done' : ''}"><input type="checkbox" data-do="tick" data-i="${i}" aria-label="Step ${i + 1} is done"${x.done ? ' checked' : ''}><textarea rows="1" data-i="${i}" maxlength="200" aria-label="Step ${i + 1}">${esc(x.text)}</textarea><div><small>${x.minutes} min</small>${Plan.canSplit(x) ? `<button data-do="split" data-i="${i}" aria-label="Split step ${i + 1} in two">Split</button>` : ''}<button data-do="drop" data-i="${i}" aria-label="Remove step ${i + 1}">Remove</button></div></li>`;
+  });
+  return `${html}</ol><div class="row"><button data-do="add">Add a step</button><button data-do="print">Print the list</button><button data-do="over">Start over</button></div>`;
+}
+
+function one() {
+  const r = s.run, x = s.steps[r.i], left = s.steps.filter((y) => !y.done), now = left.filter((y) => y.day <= today()).length;
+  const row = (...buttons) => `<div class="row">${buttons.map(([what, text, main]) => `<button data-do="${what}"${main ? ' class="go"' : ''}>${text}</button>`).join('')}</div>`;
+  if (r.mode === 'lit') return `<h1 tabindex="-1">${left.length ? "The light's on." : 'The whole house is lit.'}</h1><p>${!left.length ? 'You finished everything.' : now ? `${steps(now)} left today.` : "That's all for today. You can stop here."}</p>${!left.length ? row(['stop', 'See the list', 1]) : now ? row(['next', 'Next step', 1], ['pause5', 'Take 5 minutes off'], ['stop', 'Stop for now']) : row(['stop', 'Stop for today', 1], ['next', 'Keep going'])}`;
+  if (r.mode === 'back') return `<h1 tabindex="-1">Break's over.</h1><p>The next step is only ${s.steps[next()].minutes} minutes.</p>${row(['next', 'Next step', 1], ['stop', 'Stop for now'])}`;
+  if (r.mode === 'break') return `<h1 tabindex="-1">Get up and move around.</h1><p id="left"></p>${row(['next', 'Skip to the next step', 1], ['stop', 'Stop for now'])}`;
+  const top = `<p class="quiet">Step ${r.i + 1} of ${s.steps.length}</p>`;
+  if (r.mode === 'up') return `${top}<h1 tabindex="-1">Time's up. Did you finish?</h1><p>${esc(x.text)}</p>${row(['done', 'Yes, turn on the light', 1], ['more', '5 more minutes'], ['stop', 'Stop for now'])}`;
+  return `${top}<h1 tabindex="-1">${esc(r.tiny ? x.tiny || 'Do the easiest bit of it for one minute.' : x.text)}</h1>${r.tiny ? "<p>That's enough to get going.</p>" : ''}<p id="left"></p>${row(['done', 'Done', 1], r.tiny ? ['tiny', 'Back to the full step'] : ['tiny', "I'm stuck"], r.ends ? ['hold', 'Pause'] : ['hold', 'Keep going'])}<div class="row"><button data-do="stop">Back to the list</button><button data-do="sound" aria-pressed="${s.sound}">Sound: ${s.sound ? 'on' : 'off'}</button></div>`;
+}
+
+const next = () => s.steps.findIndex((x) => !x.done);
+function draw(move) {
+  if (s.steps.some((x) => !x.done && x.day < today())) { Plan.spread(s.steps, new Date(), date(s.due)); s.moved = true; }
+  if (s.run && !s.steps[s.run.i]) s.run = null;
+  save();
+  scene();
+  $('#panel').className = s.run ? 'now' : '';
+  $('#panel').innerHTML = s.run ? one() : s.steps.length ? list() : form();
+  document.querySelectorAll('textarea').forEach(fit);
+  if ($('#count')) count();
+  tick();
+  if (move) $('h1').focus();  // so a keyboard or screen reader lands on what just changed
+}
+const fit = (box) => { box.style.height = 'auto'; box.style.height = `${box.scrollHeight}px`; };
+
+/* ---------------------------------------------------------------- the clock */
+
+// It keeps the end time, not a countdown, so a closed tab or a sleeping laptop doesn't throw it off.
+const rest = () => Math.min(s.run.total, Math.max(0, s.run.ends ? s.run.ends - Date.now() : s.run.rest));
+function go(i, mode, minutes) { s.run = { i, mode, total: minutes * MINUTE, ends: Date.now() + minutes * MINUTE }; }
+function tick() {
+  const r = s.run;
+  if (!r || (r.mode !== 'work' && r.mode !== 'break')) { document.title = 'Lights On: homework in ten-minute steps'; return; }
+  if (r.ends && !rest()) { r.mode = r.mode === 'break' ? 'back' : 'up'; chime(); draw(true); document.title = "Time's up"; return; }
+  const m = Math.ceil(rest() / MINUTE), text = m > 1 ? `${m} minutes left` : 'Less than a minute left';
+  if ($('#left').textContent !== text) $('#left').textContent = text;
+  document.title = r.ends ? text : 'Paused';
+  moon();
+}
+setInterval(tick, 1000);
+document.addEventListener('visibilitychange', tick);
+
+let audio = null;
+function wake() { if (!audio && window.AudioContext) audio = new AudioContext(); if (audio) audio.resume(); }  // browsers want a click first
+function chime() {
+  if (!audio || !s.sound) return;
+  [[659, 0], [523, 0.35]].forEach(([pitch, wait]) => {
+    const tone = audio.createOscillator(), loud = audio.createGain(), at = audio.currentTime + wait;
+    tone.frequency.value = pitch;
+    loud.gain.setValueAtTime(0.0001, at); loud.gain.exponentialRampToValueAtTime(0.2, at + 0.03); loud.gain.exponentialRampToValueAtTime(0.0001, at + 1.4);
+    tone.connect(loud).connect(audio.destination); tone.start(at); tone.stop(at + 1.5);
+  });
+}
+
+/* ---------------------------------------------------------------- what the buttons do */
+
+const DO = {
+  start(i) { go(i, 'work', s.steps[i].minutes); },
+  next() { DO.start(next()); },
+  done() { s.last = s.run.i; s.steps[s.run.i].done = true; s.run = { i: s.run.i, mode: 'lit' }; },
+  tiny() { s.run.tiny = !s.run.tiny; },
+  hold() { const r = s.run; if (r.ends) { r.rest = rest(); r.ends = 0; } else r.ends = Date.now() + r.rest; },
+  more() { go(s.run.i, 'work', 5); },
+  pause5() { go(s.run.i, 'break', 5); },
+  stop() { s.run = null; },
+  sound() { s.sound = !s.sound; },
+  tick(i) { const x = s.steps[i]; x.done = !x.done; s.last = x.done ? i : null; },
+  split(i) { s.steps.splice(i, 1, ...Plan.split(s.steps[i])); s.last = null; },
+  drop(i) { s.steps.splice(i, 1); s.last = null; },
+  add() { s.steps.push({ minutes: 10, text: 'My own step.', done: false, day: Math.max(today(), ...s.steps.map((x) => x.day)) }); },
+};
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-do]');
+  if (!b) return;
+  wake();
+  const what = b.dataset.do, i = Number(b.dataset.i);
+  if (what === 'print') { window.print(); return; }
+  if (what === 'over') {  // ask first, right on the button
+    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Erase everything?'; return; }
+    s = { ...blank(), sound: s.sound };
+  } else DO[what](i);
+  const inList = ['tick', 'split', 'drop', 'add'].includes(what);
+  s.moved = false;
+  draw(!inList);
+  if (what === 'add') { const box = [...document.querySelectorAll('textarea')].find((x) => Number(x.dataset.i) === s.steps.length - 1); box.focus(); box.select(); }
+  else if (inList && s.steps.length) (document.querySelector(`[data-do="${what}"][data-i="${i}"]`) || $('h1')).focus();
+});
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t.matches('li textarea')) { const x = s.steps[t.dataset.i]; x.text = t.value; delete x.unit; fit(t); save(); return; }
+  if (!t.form) return;
+  if (t.name === 'kind') { s.kind = t.value; s.size = t.form.size.value = Plan.KINDS[s.kind].usual; t.form.size.max = Plan.KINDS[s.kind].most; $('#ask').textContent = Plan.KINDS[s.kind].ask; }
+  else if (t.name === 'pace') s.pace = Number(t.value);
+  else if (t.name === 'size') s.size = Plan.size(s.kind, t.value);
+  else s[t.name] = t.value;
+  save(); scene(); count();
+});
+document.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!s.due) s.due = tomorrow();
+  s.name = s.name.trim();
+  s.steps = Plan.spread(Plan.make(s.kind, s.size, s.pace), new Date(), date(s.due));
+  s.last = null;
+  draw(true);
+  scrollTo(0, 0);
+});
+window.addEventListener('resize', () => document.querySelectorAll('textarea').forEach(fit));
+draw();
+</script>
+</body>
+</html>
