@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 982 446" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1C2420" role="img" aria-label="A spreadsheet with one row for each bad link, what is wrong with it and which page to edit">
+<style>.h{fill:#fff;font-weight:bold}.u{fill:#205F96}.l{stroke:#D5DBD7;fill:none}</style>
+<rect x="-1" y="-1" width="982" height="446" fill="#fff"/>
+<rect width="980" height="28" fill="#1F6B43"/>
+<text x="8" y="18" class="h">What's wrong</text>
+<text x="100" y="18" class="h">Link</text>
+<text x="288" y="18" class="h">Link text</text>
+<text x="386" y="18" class="h">Page to edit</text>
+<text x="554" y="18" class="h">Pages</text>
+<text x="600" y="18" class="h">Details</text>
+<text x="842" y="18" class="h">Use this instead</text>
+<rect y="28" width="92" height="41" fill="#FBE4E2"/><path d="M0 69H980" class="l"/>
+<text x="8" y="46" fill="#B3261E" font-weight="bold">Dead</text>
+<text x="100" y="46" class="u">http://photoclub.example/<tspan x="100" dy="15">members/wander</tspan></text>
+<text x="288" y="46">My photo club</text>
+<text x="386" y="46" class="u">http://wander.example/</text>
+<text x="554" y="46">5</text>
+<text x="600" y="46">The page is gone (404). It sits in the<tspan x="600" dy="15">menu, sidebar or footer.</tspan></text>
+<rect y="69" width="92" height="41" fill="#FBE4E2"/><path d="M0 110H980" class="l"/>
+<text x="8" y="87" fill="#B3261E" font-weight="bold">Dead</text>
+<text x="100" y="87" class="u">http://oldinn.example/rooms</text>
+<text x="288" y="87">The Old Inn</text>
+<text x="386" y="87" class="u">http://wander.example/<tspan x="386" dy="15">lisbon-weekend/</tspan></text>
+<text x="554" y="87">2</text>
+<text x="600" y="87">The site is gone. There's only a<tspan x="600" dy="15">placeholder left.</tspan></text>
+<rect y="110" width="92" height="56" fill="#FBE4E2"/><path d="M0 166H980" class="l"/>
+<text x="8" y="128" fill="#B3261E" font-weight="bold">Dead</text>
+<text x="100" y="128" class="u">http://wander.example/<tspan x="100" dy="15">azores-ferry/</tspan><tspan x="100" dy="15">www.ferry.example/book</tspan></text>
+<text x="288" y="128">book the ferry</text>
+<text x="386" y="128" class="u">http://wander.example/<tspan x="386" dy="15">azores-ferry/</tspan></text>
+<text x="554" y="128">1</text>
+<text x="600" y="128">The start of the address is wrong, so it<tspan x="600" dy="15">goes nowhere.</tspan></text>
+<text x="842" y="128" class="u">https://<tspan x="842" dy="15">www.ferry.example/</tspan><tspan x="842" dy="15">book</tspan></text>
+<rect y="166" width="92" height="41" fill="#FBE4E2"/><path d="M0 207H980" class="l"/>
+<text x="8" y="184" fill="#B3261E" font-weight="bold">Dead</text>
+<text x="100" y="184" class="u">http://cityguide.example/lisbon/<tspan x="100" dy="15">tram-28</tspan></text>
+<text x="288" y="184">tram 28 map</text>
+<text x="386" y="184" class="u">http://wander.example/<tspan x="386" dy="15">lisbon-weekend/</tspan></text>
+<text x="554" y="184">1</text>
+<text x="600" y="184">The page is gone (404).</text>
+<rect y="207" width="92" height="56" fill="#FBE4E2"/><path d="M0 263H980" class="l"/>
+<text x="8" y="225" fill="#B3261E" font-weight="bold">Dead</text>
+<text x="100" y="225" class="u">https://www.youtube.com/<tspan x="100" dy="15">embed/Zz0Zz0Zz0Zz</tspan></text>
+<text x="288" y="225">Embed: Six<tspan x="288" dy="15">bridges in one</tspan><tspan x="288" dy="15">walk</tspan></text>
+<text x="386" y="225" class="u">http://wander.example/<tspan x="386" dy="15">porto-by-train/</tspan></text>
+<text x="554" y="225">1</text>
+<text x="600" y="225">The video was taken down.</text>
+<rect y="263" width="92" height="41" fill="#F1E6F7"/><path d="M0 304H980" class="l"/>
+<text x="8" y="281" fill="#6B3A8F" font-weight="bold">Check by<tspan x="8" dy="15">hand</tspan></text>
+<text x="100" y="281" class="u">http://bookings.example/hotel/<tspan x="100" dy="15">alfama-view</tspan></text>
+<text x="288" y="281">Alfama View</text>
+<text x="386" y="281" class="u">http://wander.example/<tspan x="386" dy="15">lisbon-weekend/</tspan></text>
+<text x="554" y="281">1</text>
+<text x="600" y="281">This site says OK to any address, even a<tspan x="600" dy="15">made-up one. Open it in a browser.</tspan></text>
+<rect y="304" width="92" height="41" fill="#F1E6F7"/><path d="M0 345H980" class="l"/>
+<text x="8" y="322" fill="#6B3A8F" font-weight="bold">Check by<tspan x="8" dy="15">hand</tspan></text>
+<text x="100" y="322" class="u">http://museum.example/whales/<tspan x="100" dy="15">tickets</tspan></text>
+<text x="288" y="322">whale museum<tspan x="288" dy="15">tickets</tspan></text>
+<text x="386" y="322" class="u">http://wander.example/<tspan x="386" dy="15">azores-ferry/</tspan></text>
+<text x="554" y="322">1</text>
+<text x="600" y="322">It opens a home page now, so the page<tspan x="600" dy="15">you linked is probably gone.</tspan></text>
+<rect y="345" width="92" height="71" fill="#E1EDF8"/><path d="M0 416H980" class="l"/>
+<text x="8" y="363" fill="#205F96" font-weight="bold">Moved</text>
+<text x="100" y="363" class="u">http://trains.example/timetable?<tspan x="100" dy="15">partner=wander</tspan></text>
+<text x="288" y="363">train times</text>
+<text x="386" y="363" class="u">http://wander.example/<tspan x="386" dy="15">porto-by-train/</tspan></text>
+<text x="554" y="363">1</text>
+<text x="600" y="363">It moved for good. The old address still<tspan x="600" dy="15">works for now. The new address drops</tspan><tspan x="600" dy="15">"partner=", so check that you still get</tspan><tspan x="600" dy="15">credit if this is an affiliate link.</tspan></text>
+<text x="842" y="363" class="u">http://trains.example/<tspan x="842" dy="15">plan/timetable</tspan></text>
+<path d="M92 28V416" class="l"/>
+<path d="M280 28V416" class="l"/>
+<path d="M378 28V416" class="l"/>
+<path d="M546 28V416" class="l"/>
+<path d="M592 28V416" class="l"/>
+<path d="M834 28V416" class="l"/>
+<rect y="416" width="980" height="28" fill="#EEF1EF"/>
+<rect x="10" y="416" width="54" height="24" fill="#fff"/><path d="M10 440h54" stroke="#1F6B43" stroke-width="2"/>
+<text x="22" y="433" font-weight="bold" fill="#1F6B43">To fix</text>
+<text x="80" y="433" fill="#55605A">Every place</text>
+<text x="171" y="433" fill="#55605A">About</text>
+<rect width="980" height="444" fill="none" stroke="#B9C2BD"/>
+</svg>
