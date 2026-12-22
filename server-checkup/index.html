@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server Checkup: find what's wrong with a Minecraft server</title>
+<meta name="description" content="Drop in a Minecraft server log, configs or Skript files. See what's broken, what's slowing it down and what to change. Nothing is uploaded.">
+<!-- No requests allowed. If this page ever tried to send your files somewhere, the browser would block it. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23274b3a'/%3E%3Cpath d='M3 8h3l1-3 2 6 1-3h3' fill='none' stroke='%23b8f28b' stroke-width='1.5'/%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #eef1ec; --sheet: #fbfcfa; --ink: #18211c; --soft: #536058; --rule: #cfd8d0; --go: #1f6b43; --go-ink: #fff; --code: #e9eeea;
+    --broken: #b3261e; --slow: #935300; --risky: #7b3aa0; --look: #205f96; --ignore: #5d6962;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101512; --sheet: #18201b; --ink: #e5ebe6; --soft: #9daba2; --rule: #2d3932; --go: #7fd6a2; --go-ink: #0d1a12; --code: #111814;
+      --broken: #ff8a80; --slow: #f0b35a; --risky: #cf9bee; --look: #86bff0; --ignore: #94a19a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.05; letter-spacing: -0.025em; margin: 0 0 12px; }
+  .lead { font-size: 1.15rem; max-width: 36em; margin: 0 0 28px; color: var(--soft); }
+  .sheet { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; }
+  #drop { padding: 28px; }
+  #drop.over { outline: 3px solid var(--go); outline-offset: 3px; }
+  #drop h2 { font-size: 1.1rem; margin: 0 0 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  button { font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 5px; border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer; }
+  button:hover { border-color: var(--ink); }
+  button.main { background: var(--go); border-color: var(--go); color: var(--go-ink); }
+  :focus-visible { outline: 3px solid var(--look); outline-offset: 2px; }
+  .small { font-size: 0.9rem; color: var(--soft); margin: 16px 0 0; max-width: 60em; }
+  textarea { width: 100%; min-height: 180px; margin: 16px 0 10px; padding: 12px; font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; background: var(--code); color: var(--ink); border: 1px solid var(--rule); border-radius: 5px; }
+  #result { margin-top: 28px; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 14px; margin-bottom: 14px; }
+  .top h2 { margin: 0; font-size: 1.5rem; letter-spacing: -0.01em; line-height: 1.2; }
+  .top p { margin: 4px 0 0; color: var(--soft); }
+  .group { display: grid; grid-template-columns: 160px minmax(0, 1fr); border-top: 1px solid var(--rule); }
+  .group:first-child { border-top: 0; }
+  .group > h3 { margin: 0; padding: 20px 0 0 20px; font-size: 0.95rem; color: var(--level); }
+  .group > h3 span { display: block; font-size: 1.9rem; line-height: 1.1; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .item { padding: 20px; border-top: 1px solid var(--rule); min-width: 0; }
+  .item:first-child { border-top: 0; }
+  .item h4 { margin: 0 0 4px; font-size: 1.08rem; line-height: 1.35; overflow-wrap: anywhere; }
+  .item p { margin: 0 0 6px; overflow-wrap: anywhere; }
+  .item .do::before { content: "Do this: "; font-weight: 700; }
+  .proof { margin: 12px 0 0; padding: 10px 12px; background: var(--code); border-radius: 4px; overflow-x: auto; font: 12.5px/1.6 ui-monospace, Menlo, Consolas, monospace; white-space: pre; }
+  .proof b { color: var(--soft); font-weight: 400; }
+  footer { margin-top: 40px; color: var(--soft); font-size: 0.95rem; }
+  a { color: var(--look); }
+  [hidden] { display: none !important; }
+  @media (max-width: 640px) {
+    main { padding-top: 32px; }
+    .group { grid-template-columns: minmax(0, 1fr); }
+    .group > h3 { padding-bottom: 0; }
+    .group > h3 span { display: inline; font-size: inherit; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Server Checkup</h1>
+  <p class="lead">Drop in your Minecraft server log, configs or Skript files. You get what's broken, what's slowing the server down, and what to change.</p>
+
+  <section id="drop" class="sheet" aria-labelledby="drop-title">
+    <h2 id="drop-title">Drop files or your whole server folder here</h2>
+    <div class="row">
+      <button class="main" id="pick" type="button">Choose files</button>
+      <button id="folder" type="button">Choose a folder</button>
+      <button id="paste" type="button" aria-expanded="false" aria-controls="paste-box">Paste text</button>
+      <button id="example" type="button">See an example</button>
+    </div>
+    <div id="paste-box" hidden>
+      <textarea id="text" aria-label="Log, config or script text" spellcheck="false" placeholder="Paste part of a log, a config or a script"></textarea>
+      <button class="main" id="check-text" type="button">Check it</button>
+    </div>
+    <p class="small">Your files stay on your computer. Nothing here sends them anywhere, and the browser blocks this page from making requests. It reads latest.log, old .log.gz files, server.properties, .yml configs and .sk scripts. World and player files are skipped.</p>
+    <input id="files" type="file" multiple hidden>
+    <input id="dir" type="file" webkitdirectory hidden>
+  </section>
+
+  <section id="result" aria-live="polite" hidden></section>
+
+  <footer>Made by Rain. <a href="https://github.com/zsdeason/forge-qa/tree/main/server-checkup">Code and tests</a>. Did it get something wrong? <a href="https://github.com/zsdeason/forge-qa/issues/new">Tell me</a> and paste the line it misread.</footer>
+</main>
+<script src="checkup.js"></script>
+<script src="samples.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
