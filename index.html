@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browser tools by Rain</title>
+<meta name="description" content="Three small browser tools: a Minecraft server checkup, a lesson score review and a headset check. Nothing is uploaded.">
+<style>
+  :root { color-scheme: light dark; --bg: #eef1ec; --sheet: #fbfcfa; --ink: #18211c; --soft: #536058; --rule: #cfd8d0; --go: #1f6b43; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #101512; --sheet: #18201b; --ink: #e5ebe6; --soft: #9daba2; --rule: #2d3932; --go: #7fd6a2; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 56px 20px 64px; }
+  h1 { font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.05; letter-spacing: -0.025em; margin: 0 0 10px; }
+  p { margin: 0; color: var(--soft); }
+  ul { list-style: none; margin: 32px 0; padding: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; }
+  li + li { border-top: 1px solid var(--rule); }
+  li a { display: block; padding: 20px 24px; color: inherit; text-decoration: none; }
+  li a:hover strong, li a:focus-visible strong { text-decoration: underline; }
+  strong { color: var(--go); font-size: 1.15rem; }
+  a:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
+  footer a { color: var(--go); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Browser tools by Rain</h1>
+  <p>They run on your own computer. Nothing to install, nothing uploaded.</p>
+  <ul>
+    <li><a href="server-checkup/"><strong>Server Checkup</strong><br>Drop in a Minecraft server's logs, configs or Skript files. See what's broken, what's slowing it down and what to change.</a></li>
+    <li><a href="lesson-review.html"><strong>Lesson review</strong><br>One missing score, one zero and one absence. See what each does to the same class average.</a></li>
+    <li><a href="mic-check.html"><strong>Headset check</strong><br>Compare your voice with the room noise and get setup hints before a call.</a></li>
+  </ul>
+  <footer><a href="https://github.com/zsdeason/forge-qa">Code and tests</a></footer>
+</main>
+</body>
+</html>
