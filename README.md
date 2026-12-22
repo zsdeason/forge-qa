@@ -31,5 +31,3 @@ python3 tests/check_workbook.py
 ```
 
 Use Node 20+ and Python 3.9+. The JavaScript tests run the embedded scripts with simulated audio and permission responses. The Python check recomputes 66 cached spreadsheet values from the register. It reads the shipped workbook format directly and does not run Excel.
-
-Project by Rain, developed with AI assistance.
