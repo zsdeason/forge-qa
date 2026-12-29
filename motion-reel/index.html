@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="A 28-second motion reel by Rain. Six original studies in product animation, short-form editing and sound.">
+<meta property="og:title" content="Rain — Motion &amp; sound">
+<meta property="og:image" content="https://zsdeason.github.io/forge-qa/motion-reel/cover.jpg">
+<meta property="og:image:alt" content="A bright orange rotary phone against a sea-green backdrop">
+<meta property="og:description" content="From a rotary dial to a citrus clock. Six motion studies in 28 seconds.">
+<meta property="og:type" content="website">
+<title>Rain · Motion &amp; sound</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fcf6e8;--ink:#0e3538;--hot:#ac3510;--sub:#466262;--rule:#c0cabb;--tag:#f9dec6}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.46 -apple-system,"Helvetica Neue",Arial,sans-serif}
+main{width:min(1260px,91%);margin:auto}
+header,footer,.meta,.listhead{display:flex;justify-content:space-between;gap:16px;align-items:center}
+header{padding:26px 0 20px;border-bottom:1px solid var(--ink)}
+header strong{font:italic 43px/.96 Baskerville,Georgia,serif;letter-spacing:-.05em}
+header span,.meta,.listhead,footer small{font:500 12px/1.35 "SFMono-Regular",Consolas,monospace;text-transform:uppercase;letter-spacing:.06em}
+header span{margin-right:auto;padding:5px 0 0 18px;color:var(--sub)}
+a{color:inherit;text-underline-offset:.23em;text-decoration-thickness:1px}
+a:hover{color:var(--hot)}
+header a,.links a{font-weight:600;font-size:15px}
+a:focus-visible,button:focus-visible,video:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+h1{font:400 clamp(48px,6.9vw,100px)/.97 Baskerville,Georgia,serif;letter-spacing:-.055em;margin:.39em 0 .35em}
+h1 i{color:var(--hot);font-weight:400}
+.grid{display:grid;grid-template-columns:minmax(0,2.42fr) minmax(274px,1fr);gap:clamp(24px,3.8vw,66px);align-items:start}
+video{background:#0f393a;width:100%;aspect-ratio:16 / 9;height:auto;display:block;border-radius:6px;box-shadow:0 5px 16px #12353918}
+.player{position:relative}
+#start{background:#0e3538;position:absolute;inset:0;overflow:hidden;padding:0;width:100%;height:100%;border-radius:6px;box-shadow:0 2px 0 #12494622}
+#start img{display:block;width:100%;height:100%;object-fit:cover}
+#start span{display:flex;position:absolute;left:4%;bottom:7%;background:var(--ink);color:var(--paper);padding:.72em 1.05em;font:600 clamp(13px,1.3vw,18px)/1 -apple-system,Arial,sans-serif;border:1px solid #fffa;border-radius:60px;align-items:center;gap:.6em}
+#start:hover span,#start:focus-visible span{background:#98300a}
+#start svg{width:.76em;fill:currentColor;margin:0}
+video::cue{color:white;background:#0b2021dd}
+.meta,.listhead{padding:15px 0;color:var(--sub)}
+.meta span:first-child{color:var(--hot)}
+p{margin:0 0 .7em}
+.note{font:400 clamp(20px,2vw,27px)/1.28 Baskerville,Georgia,serif;max-width:41ch;margin:13px 0}
+.panel{border-top:2px solid var(--ink)}
+.listhead{padding:12px 0;font-size:11px;color:var(--ink)}
+ol{padding:0;margin:0;list-style:none;border-bottom:1px solid var(--rule)}
+li{display:flex;align-items:stretch;gap:clamp(10px,1.3vw,20px);padding:6px 0;border-top:1px solid var(--rule)}
+li a{display:grid;grid-template-columns:1fr auto;align-items:center;text-decoration:none;flex:auto;padding:4px 0;column-gap:6px}
+li b{font-size:17px;line-height:1.35;letter-spacing:-.025em}
+li small{grid-column:1;line-height:1.4;color:var(--sub);font-size:14px}
+li span{grid-column:2;grid-row:1/3;font-size:23px;font-weight:400}
+li a:hover b{text-decoration:underline}
+button{color:var(--ink);border:0;border-radius:4px;background:transparent;font:13px ui-monospace,Menlo,monospace;padding:0 8px;min-height:46px;min-width:71px;cursor:pointer}
+button svg{width:10px;fill:var(--hot);margin-left:6px}
+button[aria-current],button:hover{background:var(--tag)}
+button[aria-current]{box-shadow:inset 3px 0 var(--hot)}
+.links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:19px}
+details{max-width:70ch;font-size:15px;color:var(--sub);margin-top:13px}
+summary{cursor:pointer;width:fit-content;padding:6px 0;color:var(--ink)}
+details p{margin-top:.5em}
+footer{border-top:1px solid var(--ink);margin:36px 0 28px;padding-top:22px;flex-wrap:wrap}
+footer p{margin:0;max-width:54ch}
+footer a{display:inline-block;background:var(--ink);color:var(--paper);padding:14px 20px;border-radius:4px;text-decoration:none;font-weight:600}
+footer a:hover{background:var(--hot);color:var(--paper)}
+@media(max-width:850px){
+.grid{grid-template-columns:1fr;gap:21px}main{max-width:720px}.note{max-width:100%}
+header{padding:21px 0 15px}header strong{font-size:35px}header span{padding-left:0}.listhead{padding:11px 0}
+h1{margin:26px 0 22px}footer{font-size:16px;margin:28px 0}li b{font-size:18px}li{gap:16px}
+}
+@media(max-width:540px){header span{display:none}.meta{font-size:10px;gap:8px;letter-spacing:.025em;padding:12px 0}h1{font-size:clamp(34px,11.2vw,58px)}header a{font-size:14px}.note{margin:6px 0}.grid{gap:17px}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>Rain</strong><span>Independent work</span><a href="mailto:rain.devmain@gmail.com">rain.devmain@gmail.com</a></header>
+<h1>Motion <i>&amp;</i> sound</h1>
+<div class="grid">
+<section aria-label="Showreel">
+<div class="player">
+<video id="reel" aria-label="Rain’s motion reel" aria-describedby="desc" width="1280" height="720" controls playsinline preload="metadata" poster="cover.jpg" src="reel.mp4"><track kind="captions" srclang="en" label="English" src="sound.vtt"> <a href="reel.mp4">Play MP4</a> </video>
+<button id="start" type="button" aria-label="Play 28-second motion reel with sound" hidden><img width="1280" height="720" alt="" src="cover.jpg"><span><svg aria-hidden="true" viewBox="0 0 10 10"><path d="M1 0l8 5-8 5Z"/></svg>Play reel</span></button>
+</div>
+<div class="meta"><span>Reel &nbsp; / &nbsp; 00:28</span><span>06 projects &nbsp; · &nbsp; Stereo</span></div>
+<p class="note" id="desc">Follow the dial into a clock. Listen for the moment a pump click turns into a drop of water.</p>
+<details><summary>Picture and sound description</summary>
+<p>A black rotary phone turns orange. The dial fills the frame and becomes a ticking citrus clock. Paper slices pull apart to reveal a pump. A white drop falls, turns amber and sends a ripple past a glass bottle.</p>
+<p>A gold collar gives way to a lid that twists off a blue jar. Three product films play side by side. Paper rustles as a player spots the number on a suitcase and marks train 418. A folded lamp opens, clicks on and collapses. The dial tone returns. The orange handset lands next to Rain’s name and email.</p>
+</details>
+</section>
+<section class="panel" aria-label="Scene playback and original projects">
+<div class="listhead"><span>Jump to scene</span><span>Full project ↗</span></div>
+<ol>
+<li><button hidden type="button" data-second="0" aria-label="Play Off Hook at 0 seconds">00:00<svg aria-hidden="true" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4Z"/></svg></button><a href="https://zsdeason.github.io/forge-qa/off-hook/"><b>Off Hook</b><small>3D tracking & color</small><span aria-hidden="true">↗</span></a></li>
+<li><button hidden type="button" data-second="2" aria-label="Play Half Peel at 2 seconds">00:02<svg aria-hidden="true" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4Z"/></svg></button><a href="https://zsdeason.github.io/forge-qa/skin-studies/#half-peel"><b>Half Peel</b><small>Paper animation</small><span aria-hidden="true">↗</span></a></li>
+<li><button hidden type="button" data-second="6.834" aria-label="Play Ebb 07 at 6.834 seconds">00:07<svg aria-hidden="true" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4Z"/></svg></button><a href="https://zsdeason.github.io/forge-qa/skin-studies/#ebb"><b>Ebb 07</b><small>CG liquids</small><span aria-hidden="true">↗</span></a></li>
+<li><button hidden type="button" data-second="11" aria-label="Play Blue Hour at 11 seconds">00:11<svg aria-hidden="true" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4Z"/></svg></button><a href="https://zsdeason.github.io/forge-qa/skin-studies/#blue-hour"><b>Blue Hour</b><small>Materials & light</small><span aria-hidden="true">↗</span></a></li>
+<li><button hidden type="button" data-second="16.75" aria-label="Play The Wrong Train at 16.75 seconds">00:17<svg aria-hidden="true" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4Z"/></svg></button><a href="https://zsdeason.github.io/forge-qa/ticket-cut/"><b>The Wrong Train</b><small>Gameplay edit</small><span aria-hidden="true">↗</span></a></li>
+<li><button hidden type="button" data-second="19.334" aria-label="Play Lantern at 19.334 seconds">00:19<svg aria-hidden="true" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4Z"/></svg></button><a href="https://zsdeason.github.io/forge-qa/Lantern.mp4"><b>Lantern</b><small>Product film</small><span aria-hidden="true">↗</span></a></li>
+</ol>
+<div class="links"><a href="reel.mp4">Open MP4</a><a href="studies.pdf">Four studies · PDF</a></div>
+<noscript>Use the player to watch the reel. Project titles open the individual pieces.</noscript>
+</section>
+</div>
+<footer><p>Have a paid brief? Send the shot, the running time and the date you need it. I’ll reply with a quote.</p><a href="mailto:rain.devmain@gmail.com?subject=Motion%20brief">Email Rain ↗</a></footer>
+</main>
+<script>
+const reel=document.getElementById("reel");
+const start=document.getElementById("start");
+start.hidden=false;
+reel.tabIndex=-1;
+function showVideo(){
+ start.hidden=true;
+ reel.tabIndex=0;
+}
+reel.addEventListener("play",showVideo);
+start.addEventListener("click",()=>{
+ showVideo();
+ reel.focus({preventScroll:true});
+ reel.play().catch(()=>{reel.controls=true});
+});
+const cuts=[...document.querySelectorAll("[data-second]")];
+function syncCue(){
+ const index=cuts.filter(c=>Number(c.dataset.second)<=reel.currentTime+.001).length-1;
+ cuts.forEach((c,i)=>{
+  if(i===index&&!reel.ended)c.setAttribute("aria-current","time");
+  else c.removeAttribute("aria-current");
+ });
+}
+for(const c of cuts){
+ c.hidden=false;
+ c.addEventListener("click",()=>{
+  showVideo();
+  reel.currentTime=Number(c.dataset.second);
+  syncCue();
+  reel.play().catch(()=>{reel.focus({preventScroll:true})});
+  const box=reel.getBoundingClientRect();
+  if(box.top<0||box.bottom>innerHeight)reel.scrollIntoView({block:"center"});
+ });
+}
+for(const ev of ["timeupdate","loadedmetadata","seeked","ended"])reel.addEventListener(ev,syncCue);
+syncCue();
+</script>
+</body>
+</html>
