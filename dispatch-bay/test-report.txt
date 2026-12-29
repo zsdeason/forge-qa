@@ -1,0 +1,35 @@
+Dispatch Bay · Local test results
+2026-12-29 13:12 UTC · Node.js v24.24.0 · macOS WebKit
+
+The preview uses simulated APIs. HTTP checks use two separate 127.0.0.1
+servers and fictional orders. A dropped reply closes the warehouse
+connection after the shipment is saved. No live orders were sent.
+
+Order adapter and delivery checks
+PASS  Quote handoff | 3 ground cartons = $15.00 | 12 air cartons = $91.75
+PASS  Order mapping | DB-2408 | 3 packages | GND | 1500 cents
+PASS  Preview | DB-2408 | 201 created → 200 reused | S-0001 | 1 shipment
+PASS  Preview | DB-2409 | 503 after commit → 200 on retry | S-0002 | 1 shipment
+PASS  Preview | 409 on conflicting order | 422 on invalid price | no new shipment
+PASS  Preview | DB-2411 | 4 simultaneous deliveries | 1 shipment
+PASS  HTTP | DB-2408 | 201 created → 200 reused | S-0001 | 1 shipment
+PASS  HTTP | DB-2409 | 503 after commit → 200 on retry | S-0002 | 1 shipment
+PASS  HTTP | 409 on conflicting order | 422 on invalid price | no new shipment
+PASS  HTTP | DB-2411 | 4 simultaneous deliveries | 1 shipment
+
+Offscreen browser checks
+PASS  WebKit | preview | 1366 × 768 | Quote
+PASS  WebKit | preview | 390 × 844 | Quote
+PASS  WebKit | preview | 320 × 1060 | Quote → Live frame changes → Replay → Missing reply → Recovery → Fresh order
+PASS  WebKit | preview | 820 × 990 | Quote → Live frame changes → Replay → Missing reply → Recovery → Fresh order
+PASS  WebKit | preview | 1280 × 755 | Quote → Live frame changes → Replay → Missing reply → Recovery
+PASS  WebKit | preview | 375 × 1000 | Quote → Live frame changes → Replay → Missing reply
+PASS  WebKit | preview | 1120 × 1260 | Quote → Live frame changes → Replay → Missing reply → Recovery
+PASS  WebKit | loopback | 1200 × 760 | Quote → Live frame changes → Replay → Missing reply → Recovery → Fresh order
+PASS  WebKit | loopback | 360 × 1050 | Quote → Live frame changes → Replay → Missing reply → Recovery → Fresh order
+
+The listed widths and heights are WebKit viewports in CSS pixels.
+Loopback runs use both HTTP fixtures. All runs use a sandboxed iframe.
+Reproduction steps and source are in README.md inside dispatch-bay.zip.
+
+Rain · rain.devmain@gmail.com

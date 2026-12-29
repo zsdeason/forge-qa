@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en" data-mode="preview">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dispatch Bay · Quote and order integrations by Rain</title>
+<meta name="description" content="Change a parcel quote, send an order and retry a missing reply. A live iframe and a simulated fulfillment API, with a downloadable local HTTP demo.">
+<style>
+:root{color-scheme:dark;--night:#081123;--pale:#f6f9ff;--accent:#78f2da;--rule:#33435d;--sub:#b8c6dd;--mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--pale);background:radial-gradient(80% 600px at 85% -40px,#1d2954,transparent),var(--night);font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;min-height:100vh}
+main,header,footer{width:min(1064px,92%);margin:auto}main footer{width:100%}
+header,footer,.row,.brand,.status,.actions,.counts,.links,.intro{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{min-height:78px;border-bottom:1px solid var(--rule)}
+.brand{gap:11px;font-size:21px;letter-spacing:-.6px;font-weight:710}
+.brand svg{width:35px;color:var(--accent)}
+.status,.eyebrow,.counter,.ref,.step,.trace code,summary,.preview{font:600 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.status{gap:9px;color:#c6d5f1;font-size:11px}
+.status:before,.signal:before{content:"";display:inline-block;width:8px;height:8px;background:var(--accent);border-radius:50%;box-shadow:0 0 12px #68ffe84d}
+.intro{align-items:end;margin:36px 0 25px;gap:30px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(34px,4.4vw,56px);letter-spacing:-.043em;line-height:1.04;font-weight:670}
+h1 span{color:var(--accent)}
+.intro p{max-width:365px;color:var(--sub);font-size:16px;line-height:1.45}
+.panels{display:grid;grid-template-columns:.96fr 1.04fr;gap:18px;align-items:stretch}
+.vendor,.dock{border-radius:22px;min-width:0;overflow:hidden}
+.vendor{background:#f4f6fb;color:#172a48;display:grid;align-content:center}
+iframe{border:0;display:block;width:100%;height:386px}
+.dock{display:flex;flex-direction:column;justify-content:space-between;padding:29px 32px 26px;gap:15px;border:1px solid #354664;background:linear-gradient(115deg,#15253e,#101b31)}
+.eyebrow,.step{color:var(--accent)}
+.ref{color:var(--sub);font-size:12px}
+h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.035em;line-height:1.16;margin-bottom:5px}
+#quoteLine{color:var(--sub);font-size:15px}
+.counts{padding:16px 0;border-block:1px solid var(--rule)}
+.counts>div{width:50%;display:flex;align-items:center;gap:12px}
+.counts>div+div{border-left:1px solid var(--rule);padding-left:25px}
+.counts b{font-size:38px;line-height:1;letter-spacing:-.055em;font-variant-numeric:tabular-nums;font-weight:610}
+.counts b#shipments{color:var(--accent)}
+.counter{color:#c8d7f2;font-size:11px}
+button,a,summary,label,input{touch-action:manipulation}
+a{color:inherit;text-decoration-color:#687d9c;text-underline-offset:4px}
+button{font:inherit;font-weight:650;cursor:pointer;min-height:48px;border:0;border-radius:11px;padding:10px 19px;background:var(--accent);color:#082638}
+button:hover{background:#b4ffef}
+button:disabled{opacity:.62;cursor:wait}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffd481;outline-offset:4px}
+.actions{gap:12px}
+#send{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#send svg{width:20px;flex-shrink:0}
+#new{background:transparent;color:#d9e6ff;padding-inline:14px;border:1px solid #526580;font-size:15px}
+#new:hover{background:#1f3250}
+#new:disabled{opacity:.55}
+#explain{display:flex;align-items:center;min-height:45px;color:#d5dff0;font-size:14px;line-height:1.4}
+#option{display:flex;align-items:center;gap:10px;cursor:pointer;padding:8px 0;min-height:44px}
+#option input{margin:0;width:20px;height:20px;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
+#option[hidden],#note[hidden],[hidden]{display:none!important}
+[data-tone="amber"] #headline,[data-tone="amber"] #note{color:#ffd38f}
+[data-tone="green"] #headline{color:var(--accent)}
+details{border-block:1px solid var(--rule);margin-top:20px}
+summary{display:flex;align-items:center;gap:15px;cursor:pointer;min-height:58px;color:#c7d9f9;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";font-size:18px;margin-left:auto}
+details[open] summary:after{content:"−"}
+.signal{display:flex;align-items:center;gap:10px}
+.preview{font-size:11px;letter-spacing:0;text-transform:none;color:var(--sub);font-weight:500}
+.trace{padding:0;margin:0;list-style:none}
+.trace li{display:flex;align-items:baseline;gap:20px;padding:10px 0;border-top:1px solid #293958;color:var(--sub);font-size:15px}
+.trace code{color:var(--accent);font-size:12px;min-width:75px}
+.payloads{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;padding-block:18px}
+.payloads>div{min-width:0}
+pre{font:13px/1.5 var(--mono);padding:14px;background:#111d35;color:#deecff;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.scope{color:var(--sub);font-size:14px;margin:16px 0 22px;max-width:82ch}
+footer{padding:20px 0 27px;align-items:baseline;flex-wrap:wrap;font-size:14px;color:var(--sub)}
+.links{gap:20px;flex-wrap:wrap}
+footer a:hover{color:var(--accent)}
+footer strong{color:var(--pale);margin-right:7px}
+@media(max-width:960px){
+.dock{padding:24px}
+.intro{display:block;margin:30px 0 20px}
+.intro p{max-width:60ch;margin-top:10px}
+.counts>div{gap:8px}.counts>div+div{padding-left:15px}
+.counter{font-size:10px}.counts b{font-size:33px}
+}
+@media(max-width:790px){
+header,main,footer{width:min(540px,92%)}
+header{min-height:63px}
+.brand{font-size:18px;gap:7px}.brand svg{width:28px}
+.status{font-size:10px;gap:6px}
+.intro{margin:18px 0 14px}
+.intro p{font-size:15px}
+.panels,.payloads{grid-template-columns:1fr;gap:14px}
+.vendor,.dock{border-radius:18px}
+.dock{padding:24px;gap:15px}
+.counts{padding:12px 0}.counts b{font-size:34px}
+.payloads{gap:0}.preview{display:none}
+footer{display:grid;gap:18px}
+.links{justify-content:start}
+}
+@media(max-width:430px){
+header{gap:5px}
+.status{font-size:9px}.status:before{width:6px;height:6px}
+.brand{font-size:17px}
+.eyebrow,.ref,summary{font-size:11px}
+.dock{padding:20px;gap:11px}
+button{font-size:15px;padding:9px 13px}#new{font-size:14px;padding:9px 11px}
+}
+@media(max-width:360px){
+.status{font-size:8.5px;letter-spacing:0}
+.brand{font-size:16px}
+h1{font-size:31px}
+.dock{padding:17px}
+#send svg{display:none}
+#send{justify-content:center}
+#new{padding:9px}
+.counts>div+div{padding-left:8px}
+.counter{font-size:9px;letter-spacing:.02em}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 36 35" fill="none" aria-hidden="true"><path d="M18 2 34 10 18 18 2 10Z" fill="currentColor"/><path d="M2 14v6l14 7v-6zm32 0v6l-14 7v-6zM2 24v4l14 7v-4zm32 0v4l-14 7v-4z" fill="currentColor"/></svg>Dispatch Bay</div>
+  <div class="status" id="mode">APIs simulated in browser</div>
+</header>
+<main>
+  <div class="intro">
+    <h1>Will a retry <span>ship twice?</span></h1>
+    <p>Drop a warehouse reply and resend the order. Watch the shipment count.</p>
+  </div>
+  <noscript>Enable JavaScript to run this interactive demonstration.</noscript>
+  <div class="panels">
+    <section class="vendor" aria-label="Vendor quote calculator">
+      <iframe id="vendor" title="Parcel quote calculator" sandbox="allow-scripts"></iframe>
+    </section>
+    <section aria-label="Order webhook" class="dock" id="dock">
+      <div class="row"><span class="eyebrow">02 / Order webhook</span><span class="ref" id="ref"></span></div>
+      <div aria-live="polite" aria-atomic="true">
+        <h2 id="headline">Loading quote…</h2>
+        <p id="quoteLine">Waiting for the calculator.</p>
+      </div>
+      <div class="counts">
+        <div><b id="attempts">0</b><span class="counter" id="attemptLabel">Attempts</span></div>
+        <div><b id="shipments">0</b><span class="counter" id="shipmentLabel">Shipments</span></div>
+      </div>
+      <div id="explain">
+        <label id="option"><input type="checkbox" id="drop">Drop the first warehouse reply</label>
+        <p id="note" role="status" hidden></p>
+      </div>
+      <div class="actions">
+        <button id="send" disabled><span id="action">Send order</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
+        <button id="new" disabled>New order</button>
+      </div>
+    </section>
+  </div>
+  <details>
+    <summary><span class="signal">Inspect messages</span><span class="preview" id="latest">Waiting for the iframe</span></summary>
+    <ol class="trace" id="trace"></ol>
+    <div class="payloads">
+      <div><span class="step">iframe → order</span><pre id="quotePayload"></pre></div>
+      <div><span class="step">POST /webhooks/orders</span><pre id="orderPayload"></pre></div>
+      <div><span class="step">Warehouse record</span><pre id="record">Awaiting delivery</pre></div>
+    </div>
+    <p class="scope" id="scope"></p>
+  </details>
+  <footer>
+    <div><strong>Rain</strong> <a href="mailto:rain.devmain@gmail.com">rain.devmain@gmail.com</a></div>
+    <nav class="links" id="downloads" aria-label="Reproduce the demo">
+      <a href="test-report.txt">Test results</a>
+      <a id="download" href="dispatch-bay.zip" download>Run locally ↓ ZIP</a>
+    </nav>
+  </footer>
+</main>
+<template id="calculator">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;font:16px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#102342}
+body{margin:0;background:#f4f6fb}
+article{position:relative;isolation:isolate;padding:30px 32px 25px;display:grid;gap:21px}
+.eyebrow,.tag{font:650 12px/1.4 ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;color:#465987}
+h2{font-size:32px;line-height:1.15;letter-spacing:-.042em;margin:9px 0 0}
+h2,.eyebrow{position:relative;width:max-content}
+.parcel{position:absolute;width:152px;right:10px;top:0;z-index:-1}
+.qty,.price,fieldset>div,.stepper,label{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.qty{margin-top:7px}
+strong,legend{font:620 15px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.stepper{gap:0;background:#fff;border:1px solid #bdc9de;border-radius:11px}
+button,input,label{cursor:pointer;touch-action:manipulation}
+button{border:0;border-radius:10px;width:44px;height:44px;font-size:22px;color:#1d3154;background:transparent}
+button:hover{background:#dce4fb}
+button:disabled{opacity:.35}
+button:focus-visible,label:has(input:focus-visible){outline:3px solid #4855df;outline-offset:3px}
+output{font-weight:660;font-size:20px;min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
+fieldset{padding:0;border:0;margin:0;min-width:0}
+legend{padding:0;margin:0 0 8px}
+fieldset>div{gap:10px}
+label{flex:1;gap:9px;justify-content:center;background:white;border:1px solid #bdc9de;color:#24395d;border-radius:11px;min-height:46px;font-weight:600;font-size:15px}
+input{accent-color:#3447a8;margin:0;width:17px;height:17px}
+label:has(input:checked){background:#e5e9ff;border-color:#5364be;box-shadow:inset 0 0 0 1px #5364be;color:#21398e}
+.price{border-top:1px dashed #98a8be;padding-top:18px;gap:8px}
+#calc{color:#52607a;font-size:14px;line-height:1.45;margin:4px 0 0;font-variant-numeric:tabular-nums}
+#price{font-weight:675;font-size:36px;letter-spacing:-.05em}
+@media(max-width:440px){
+article{padding:24px;gap:17px}
+h2{font-size:29px}.parcel{width:128px;right:5px}
+#price{font-size:32px}
+}
+@media(max-width:370px){
+article{padding:20px;gap:15px}
+h2{font-size:26px}
+.eyebrow,.tag{font-size:11px}
+.parcel{width:110px;right:2px}
+#calc{font-size:13px}
+#price{font-size:29px}
+}
+@media(max-width:315px){
+article{padding:17px}
+.parcel{width:93px}
+h2{font-size:23px}
+.eyebrow,.tag{font-size:10px}
+}
+</style>
+<article>
+  <svg class="parcel" viewBox="0 0 170 122" aria-hidden="true" fill="none">
+    <path d="m12 80 63 33 84-44M7 69l76 39 78-41M35 86l77-40m-53 52 80-42" stroke="#c5cce8" stroke-dasharray="3 4"/>
+    <path d="m29 84 53-28 67 30-55 29z" fill="#d8ddf0"/>
+    <g stroke="#192c4e" stroke-linejoin="round" stroke-width="1.6">
+      <path d="m44 39 46-22 46 22-46 23z" fill="#ffdc94"/>
+      <path d="m44 39 46 23v46L44 84z" fill="#ffb855"/>
+      <path d="M90 62l46-23v45l-46 24z" fill="#e9974c"/>
+      <path d="m60 31 13-6 46 22v17l-13 6V54z" fill="#fff0cc"/>
+      <path d="m52 54 24 12v17L52 71z" fill="#fff"/>
+      <path d="M56 60v9m3-8v10m4-8v10m3-8v9m4-7v9m3-7v8m25 12v8m5-11v8m17-13 10-5" stroke-width="1.3"/>
+    </g>
+    <path d="M21 45h16M14 54h21M24 63h12M133 23h15m-7-8v16" stroke="#5365cf" stroke-linecap="round" stroke-width="2.5"/>
+  </svg>
+  <div><div class="eyebrow">01 / Vendor iframe</div><h2>Parcel quote</h2></div>
+  <div class="qty">
+    <strong id="cartonLabel">Cartons</strong>
+    <div class="stepper" role="group" aria-labelledby="cartonLabel">
+      <button id="less" aria-label="Remove a carton">−</button>
+      <output id="count" aria-label="Cartons">3</output>
+      <button id="more" aria-label="Add a carton">+</button>
+    </div>
+  </div>
+  <fieldset><legend>Shipping service</legend>
+    <div>
+      <label><input type="radio" id="ground" name="service" checked> Ground</label>
+      <label><input type="radio" id="air" name="service"> Air</label>
+    </div>
+  </fieldset>
+  <div class="price">
+    <div><div class="tag">Freight / USD</div><p id="calc"></p></div>
+    <output id="price" aria-label="Freight price"></output>
+  </div>
+</article>
+<script>
+'use strict';
+const find = id => document.getElementById(id);
+const post = data => parent.postMessage(data, '__TARGET__');
+const dollars = cents => '$' + (cents / 100).toFixed(2);
+let cartons = 3;
+function update() {
+  find('count').value = String(cartons);
+  find('less').disabled = cartons <= 1;
+  find('more').disabled = cartons >= 12;
+  const isAir = find('air').checked;
+  const base = isAir ? 1750 : 850;
+  const addOn = isAir ? 675 : 325;
+  const cents = base + (cartons - 1) * addOn;
+  find('calc').textContent = cartons > 1 ? dollars(base) + ' + ' + (cartons - 1) + ' × ' + dollars(addOn) : 'First carton';
+  find('price').value = dollars(cents);
+  post({ type: 'parcel.quote.v1', quote: { cartons, service: isAir ? 'air' : 'ground', currency: 'USD', cents } });
+}
+find('less').onclick = () => { cartons--; update(); };
+find('more').onclick = () => { cartons++; update(); };
+document.querySelector('fieldset').onchange = update;
+const layout = () => post({ type: 'parcel.height.v1', px: Math.ceil(document.querySelector('article').getBoundingClientRect().height) });
+new ResizeObserver(layout).observe(document.querySelector('article'));
+update();
+layout();
+</script>
+</template>
+<script src="bridge.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const frame = $('vendor');
+const loopback = document.documentElement.dataset.mode === 'loopback';
+const pretty = data => JSON.stringify(data, null, 2);
+const money = cents => '$' + (cents / 100).toFixed(2);
+const transport = loopback ? {
+  async deliver(event, drop) {
+    const response = await fetch('/webhooks/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Demo-Drop': drop ? '1' : '0' },
+      body: JSON.stringify(event)
+    });
+    return response.json();
+  },
+  async inspect(id) {
+    const response = await fetch('/shipments/' + id);
+    return response.json();
+  }
+} : Dispatch.simulate();
+
+if (location.protocol === 'file:') $('download').hidden = true;
+if (loopback) {
+  $('mode').textContent = 'Local HTTP · Test APIs';
+  $('downloads').hidden = true;
+}
+$('scope').textContent = 'The sandboxed calculator sends a real postMessage when the quote changes. ' +
+  (loopback ? 'Two local HTTP servers handle the order and shipment.' :
+   'This page simulates both APIs in memory. The download runs two local HTTP servers.') +
+  ' Each order ID can create one shipment. Editing the quote after sending starts a fresh order. All prices and orders are fictional.';
+
+let order, attempts = 0, serial = 2408, busy = false, latestQuote;
+const session = loopback ? crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase() : '';
+function trace(code, detail) {
+  const row = document.createElement('li');
+  const label = document.createElement('code');
+  label.textContent = code;
+  row.append(label, document.createTextNode(detail));
+  $('trace').prepend(row);
+  if ($('trace').children.length > 8) $('trace').lastChild.remove();
+  $('latest').textContent = code + ' · ' + detail;
+}
+function state(headline, action, message = '', tone = '') {
+  $('headline').textContent = headline;
+  $('action').textContent = action;
+  $('note').textContent = message;
+  $('dock').dataset.tone = tone;
+  $('option').hidden = Boolean(message);
+  $('note').hidden = !message;
+}
+function compose(quote, reset = false) {
+  if (reset || attempts) {
+    serial++;
+    attempts = 0;
+    $('drop').checked = false;
+  }
+  order = Dispatch.order('DB-' + session + serial, quote);
+  $('ref').textContent = order.orderId;
+  $('quoteLine').textContent = quote.cartons + (quote.cartons === 1 ? ' carton' : ' cartons') +
+    (quote.service === 'ground' ? ' · Ground · ' : ' · Air · ') + money(quote.cents) + ' freight';
+  $('quotePayload').textContent = pretty({ type: 'parcel.quote.v1', quote });
+  $('orderPayload').textContent = pretty(order);
+  $('record').textContent = 'Awaiting delivery';
+  $('attemptLabel').textContent = 'Attempts';
+  $('shipmentLabel').textContent = 'Shipments';
+  $('shipments').textContent = '0';
+  $('attempts').textContent = '0';
+  $('send').disabled = false;
+  $('new').disabled = true;
+  state('Ready to send', 'Send order');
+  $('trace').replaceChildren();
+  trace(reset ? 'order' : 'iframe', (reset ? 'Quote reused · ' : 'Quote received · ') + money(quote.cents) + ' for ' + order.orderId);
+}
+window.addEventListener('message', event => {
+  if (event.source !== frame.contentWindow || event.origin !== 'null') return;
+  if (event.data?.type === 'parcel.height.v1') {
+    const h = event.data.px;
+    if (Number.isInteger(h) && h >= 200 && h <= 2000) frame.style.height = h + 'px';
+    return;
+  }
+  const quote = Dispatch.fromFrame(event, frame.contentWindow);
+  if (!quote) return;
+  if (busy) latestQuote = quote;
+  else compose(quote);
+});
+$('new').onclick = () => {
+  compose(order.quote, true);
+  $('drop').focus({ preventScroll: true });
+};
+$('send').onclick = async () => {
+  if (!order || busy) return;
+  busy = true;
+  frame.inert = true;
+  $('new').disabled = $('send').disabled = true;
+  const drop = $('drop').checked && !attempts;
+  $('attempts').textContent = String(++attempts);
+  $('attemptLabel').textContent = attempts === 1 ? 'Attempt' : 'Attempts';
+  state('Sending order…', 'Sending…', 'Checking the warehouse receipt.');
+  try {
+    const result = await transport.deliver(order, drop);
+    const record = await transport.inspect(order.orderId);
+    $('shipments').textContent = String(record.count);
+    $('shipmentLabel').textContent = record.count === 1 ? 'Shipment' : 'Shipments';
+    $('record').textContent = pretty(record);
+    if (result.status === 503) {
+      state('Reply missing', 'Retry order', record.count === 1 ?
+        'The warehouse saved ' + record.shipmentId + '. Retry with the same order ID to confirm.' :
+        'No shipment recorded. Retry with the same order ID.', 'amber');
+      trace('503', 'No reply · ' + record.count + (record.count === 1 ? ' shipment recorded' : ' shipments recorded'));
+    } else if (result.status === 201 && record.count === 1) {
+      state('Shipment created', 'Replay webhook', result.shipmentId + ' confirmed. Replay the same order to check for duplicates.', 'green');
+      trace('201', 'Created ' + result.shipmentId + ' · 1 shipment');
+    } else if (result.status === 200 && record.count === 1 && result.shipmentId === record.shipmentId) {
+      state('Still one shipment', 'Replay again', 'The warehouse recognized ' + order.orderId + ' and returned the original shipment ' + result.shipmentId + '.', 'green');
+      trace('200', 'Reused ' + result.shipmentId + ' · 1 shipment');
+    } else {
+      state('Order on hold', 'Retry order', 'The order did not match the warehouse record. Start a new order to change it.', 'amber');
+      trace(String(result.status), 'Review order · ' + result.result);
+    }
+  } catch {
+    $('record').textContent = 'Status unavailable';
+    $('shipments').textContent = '?';
+    state('Status unknown', 'Retry order', 'Check the local HTTP servers and retry with the same order ID.', 'amber');
+    trace('offline', 'No warehouse status available');
+  } finally {
+    frame.inert = false;
+    $('new').disabled = $('send').disabled = false;
+    busy = false;
+    if (latestQuote) { compose(latestQuote); latestQuote = null; }
+  }
+};
+frame.srcdoc = '<!doctype html><html lang="en">' +
+  $('calculator').innerHTML.replace('__TARGET__', location.protocol === 'file:' ? '*' : location.origin) + '</html>';
+</script>
+</body>
+</html>
