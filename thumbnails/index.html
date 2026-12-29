@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Three thumbnail and title pairs for an imagined channel about habits. Compare at full width and at 168 pixels, with or without a duration badge.">
+<meta property="og:image" content="https://zsdeason.github.io/forge-qa/thumbnails/clock.jpg">
+<title>Everyday habits · Thumbnail design by Rain</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#f8f3e8;--page:#131315;--warm:#ff9b49;--rule:#464345;--faint:#c1bbc0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+body.light{color-scheme:light;--ink:#1c1c20;--page:#faf7f1;--warm:#aa4107;--rule:#bdbaba;--faint:#4b4443}
+header,main,footer{width:min(1320px,92%);margin:auto}
+header,footer,.tools,.settings,.switch{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+header,footer{padding:22px 0;font-size:14px}
+header{border-bottom:1px solid var(--rule)}
+.brand{font-size:23px;font-weight:850;letter-spacing:-.04em}
+.brand b{font-size:12px;letter-spacing:.05em;vertical-align:3px;color:var(--warm);margin-left:8px}
+a{color:inherit;text-underline-offset:4px}
+a:hover{color:var(--warm)}
+:focus-visible{outline:3px solid var(--warm);outline-offset:5px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(40px,5.4vw,76px);line-height:1;letter-spacing:-.058em;margin:42px 0 16px;font-weight:800}
+p{color:var(--faint);max-width:66ch}
+.tools{padding:26px 0}
+.settings{gap:20px}
+.switch{gap:3px;border:1px solid var(--rule);border-radius:12px;padding:3px}
+button{border:0;padding:10px 15px;border-radius:9px;cursor:pointer;font:600 14px/1.5 system-ui;color:inherit;background:transparent}
+button[aria-pressed="true"]{background:var(--ink);color:var(--page)}
+label{cursor:pointer;padding:8px 0;display:inline-flex;align-items:center;gap:8px;font-size:14px}
+input{accent-color:var(--warm);margin:0;width:18px;height:18px}
+#row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,35px);align-items:start}
+article a{display:block;position:relative;border-radius:12px}
+img{width:100%;height:auto;display:block;border-radius:12px}
+#row.badge a::after{content:"10:08";position:absolute;right:2%;bottom:4%;background:#080808e6;font:650 12px/1.4 system-ui;color:white;letter-spacing:.02em;padding:1px 5px;border-radius:4px}
+h2{font-size:clamp(18px,1.48vw,22px);line-height:1.29;letter-spacing:-.015em;margin:15px 0 8px}
+article p{font-size:15px}
+#row.mini{display:flex;flex-wrap:wrap;gap:24px;justify-content:flex-start}
+.mini article{width:168px}
+.mini img,.mini article a{border-radius:8px}
+.mini h2{font-size:14px;margin:8px 0}
+.mini p{font-size:13px}
+#row.mini.badge a::after{font-size:10px;right:4px;bottom:4px}
+small{display:block;color:var(--faint);margin:20px 0 38px}
+footer{border-top:1px solid var(--rule);gap:16px;padding:26px 0 40px}
+footer a:first-child{font-weight:700;color:var(--warm)}
+@media(max-width:790px){
+#row{grid-template-columns:1fr;gap:36px}
+#row.mini{justify-content:center;gap:22px 12px}
+header,main,footer{width:91%}
+h1{margin:28px 0 14px}
+h2{font-size:20px}
+.tools{gap:10px;padding:20px 0}
+.settings{gap:16px}
+.settings label{font-size:13px}
+.brand b{display:none}
+.switch{width:100%}button{flex:1;padding:10px 3px}
+}
+</style>
+</head>
+<body>
+<header><div class="brand">Rain <b>/ &nbsp; THUMBNAIL DESIGN</b></div><a href="mailto:rain.devmain@gmail.com?subject=Thumbnail%20brief">Send a video topic ↗</a></header>
+<main>
+<h1>Everyday habits</h1>
+<p>Three thumbnail and title pairs for an imagined channel. A ringing alarm, a missed day and the first lift of a workout.</p>
+<div class="tools">
+<div class="switch" role="group" aria-label="Preview size"><button id="wide" aria-pressed="true">Gallery</button><button id="mini" aria-pressed="false">168 px preview</button></div>
+<div class="settings"><label><input type="checkbox" id="stamp">Duration badge</label><label><input id="light" type="checkbox">Light background</label></div>
+</div>
+<div id="row">
+<article>
+<a href="clock.jpg" aria-label="Open the full alarm clock thumbnail"><img src="clock.jpg" alt="5 more minutes? A ringing orange alarm clock." width="1280" height="720"></a>
+<h2>Where to Put Your Alarm Tonight If You Keep Hitting Snooze</h2>
+<p>The tilted clock points back toward the question. The orange line picks up the color of its bells.</p>
+</article>
+<article>
+<a href="calendar.jpg" aria-label="Open the full calendar thumbnail"><img src="calendar.jpg" alt="Missed a day? A red X marks a folded calendar page." width="1280" height="720"></a>
+<h2>How to Restart a Habit After Breaking Your Streak</h2>
+<p>One big mark makes the missed day easy to recognize on a small screen.</p>
+</article>
+<article>
+<a href="weight.jpg" aria-label="Open the full dumbbell thumbnail"><img src="weight.jpg" alt="Just one rep. An orange dumbbell on a diagonal." width="1280" height="720"></a>
+<h2>How to Start a Workout on the Days You Want to Skip It</h2>
+<p>The upward angle puts the weight in motion before the video starts.</p>
+</article>
+</div>
+<small>Open an image for the 1280 × 720 file. The optional duration is a placement guide.</small>
+</main>
+<footer><a href="mailto:rain.devmain@gmail.com?subject=Thumbnail%20and%20title">Discuss a title and thumbnail ↗</a><a href="https://zsdeason.github.io/forge-qa/selected-work/">Other work by Rain ↗</a></footer>
+<script>
+const $=id=>document.getElementById(id);
+function resize(small){
+ $('row').classList.toggle('mini',small);
+ $('mini').setAttribute('aria-pressed',String(small));
+ $('wide').setAttribute('aria-pressed',String(!small));
+}
+$('wide').onclick=()=>resize(false);
+$('mini').onclick=()=>resize(true);
+function options(){
+ document.body.classList.toggle('light',$('light').checked);
+ $('row').classList.toggle('badge',$('stamp').checked);
+}
+$('light').onchange=options;
+$('stamp').onchange=options;
+window.addEventListener('pageshow',options);
+</script>
+</body>
+</html>
