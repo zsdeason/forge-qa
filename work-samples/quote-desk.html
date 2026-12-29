@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Quote desk · Rain</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f4f7ff;--dim:#a9bad0;--line:#2c3d55;--cyan:#6ef0de;--gold:#ffc878;--lilac:#c0b4ff;--panel:#101c2c;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+body{margin:0;background:radial-gradient(ellipse at 83% 0%,#1c2850 0,transparent 52%),#09111e;color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,dl,dd{margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid white;outline-offset:3px;z-index:2}
+main{width:min(1110px,92%);margin:0 auto;padding:28px 0}
+header,.logo,.context,.line,footer,.summary,.row,.key,.pair{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{gap:13px;justify-content:start}
+h1{font-size:clamp(1.7rem,3vw,2.15rem);font-weight:640;line-height:1.16;letter-spacing:-.045em}
+.mark{width:36px;color:var(--cyan)}
+.context,footer{color:var(--dim);font-size:.88rem;flex-wrap:wrap}
+.context{gap:9px 16px;justify-content:end}
+.context time{color:var(--ink)}
+.badge,.number{font-family:var(--mono)}
+.badge{font-size:.78rem;color:var(--lilac);border:1px solid #645d8f;padding:4px 8px;border-radius:5px}
+.summary{gap:0;margin:23px 0 24px;padding:19px 0;border-top:1px solid #405068;border-bottom:1px solid #405068}
+.metric{flex:1;padding:0 26px;border-left:1px solid var(--line)}
+.metric:first-child{padding-left:0;border:0}
+.metric:last-child{padding-right:0}
+.metric dt{font-size:.89rem;color:var(--dim)}
+.metric dd{font-size:clamp(1.75rem,2.6vw,2.15rem);font-weight:580;letter-spacing:-.04em;line-height:1.17;margin-top:3px}
+.follow{color:var(--cyan)}
+.hold{color:var(--gold)}
+.queue{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.24fr);grid-template-rows:auto;gap:0 20px;align-items:start}
+.queue>h2{grid-column:1;font-size:1.05rem;letter-spacing:-.015em;align-self:center;padding:1px 0 12px}
+.queue>h2 span{font: .8rem var(--mono);color:var(--dim)}
+.row{grid-column:1;text-align:left;width:100%;background:#101c2cee;border:1px solid var(--line);position:relative;margin-bottom:8px;border-radius:11px;padding:15px 17px;min-height:80px;scroll-margin-top:12px}
+.row:last-of-type{margin-bottom:0}
+.row[aria-pressed=true]{border-color:var(--cyan);background:#16333e;box-shadow:inset 3px 0 var(--cyan)}
+.row:hover{background:#193043}
+.row>span{display:grid;gap:4px}
+.row>span:last-child{text-align:right}
+.name{font-size:1rem;font-weight:610;letter-spacing:-.01em}
+.sub,.help,.item,.pair dt{color:var(--dim);font-size:.87rem}
+.number{font-size:.8rem}
+.status{font-size:.86rem;font-weight:550}
+.status.delay{color:#ffaf9c}
+.status.due{color:var(--cyan)}
+.status.later{color:var(--dim)}
+.status.logged{color:var(--lilac)}
+.panel{grid-column:2;grid-row:1 / span 6;align-self:stretch;border:1px solid #394c6a;border-radius:16px;background:var(--panel);padding:21px 24px;display:flex;flex-direction:column;gap:15px}
+.key{gap:8px;font-size:.85rem;flex-wrap:wrap}
+.key .number{color:var(--dim)}
+.panel h2{font-size:1.42rem;line-height:1.2;letter-spacing:-.025em;margin-top:5px}
+.item{margin-top:4px}
+figure{margin:0;background:linear-gradient(100deg,#122943,#172448);border:1px solid #364e6d;border-radius:10px;overflow:hidden;position:relative}
+figure svg{display:block;width:100%;height:110px}
+figcaption{position:absolute;top:10px;left:13px;font: .77rem var(--mono);color:#becfe6}
+.compare{display:flex;gap:22px}
+.pair{display:block;flex:1}
+.compare .pair+.pair{border-left:1px solid var(--line);padding-left:22px}
+.pair dd{margin-top:3px;font-size:1rem;font-weight:600}
+h3{font-size:1.09rem;line-height:1.24;letter-spacing:-.01em;margin-bottom:5px}
+.why{color:#c6d6ea;font-size:.95rem}
+.action{margin-top:auto}
+.action button{background:var(--cyan);color:#052621;border:1px solid var(--cyan);font-size:.96rem;font-weight:650;border-radius:8px;padding:12px 15px;line-height:1.3;min-height:46px;width:100%}
+.action button:hover{filter:brightness(1.09)}
+.action .undo{background:transparent;color:var(--cyan)}
+.help{text-align:center;margin-top:7px;font-size:.81rem}
+footer{padding:20px 0 0;font-size:.82rem;gap:6px 22px}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+@media(max-width:930px){
+main{width:94%}.queue{gap:0 13px}.panel{padding:18px}.row{padding:12px}.metric{padding:0 18px}
+}
+@media(max-width:790px){
+main{max-width:580px;width:92%;padding:18px 0}header{align-items:start}.context{display:grid;justify-items:end;gap:4px}.context time{font-size:.84rem}
+.mark{width:29px}.logo{gap:8px}.queue{display:block}.panel{margin:0 0 16px;border-radius:10px;gap:14px}
+.row[aria-pressed=true]{margin-bottom:5px}
+.summary{flex-wrap:wrap;padding:0;margin:16px 0;row-gap:13px;border:0}
+.metric,.metric:first-child{flex:0 0 50%;padding:0 0 0 14px;border-left:1px solid var(--line)}
+.metric:nth-child(odd){border:0;padding:0}.metric dd{font-size:1.6rem}.metric dt{font-size:.83rem}
+.row{gap:5px;min-height:70px;padding:12px 14px}
+.compare{gap:13px}.compare .pair+.pair{padding-left:13px}.panel h2{font-size:1.26rem}
+figure svg{height:102px}.pair dd{font-size:.95rem}
+footer{display:block}footer span{display:block;margin-top:5px}
+}
+@media(max-width:440px){
+header{display:block}.context{display:flex;justify-content:space-between;gap:9px;margin-top:10px}
+figure svg{height:auto;min-height:83px}figcaption{font-size:.69rem;top:7px;left:8px}
+.row .name,.row strong{font-size:.94rem}.sub,.status,.number,.pair dt{font-size:.78rem}.row{gap:8px}
+.panel{padding:14px}.compare .pair+.pair{padding-left:10px}.compare{gap:10px}.pair dd{font-size:.89rem}
+}
+@media(max-width:359px){.row{display:grid;gap:5px}.row>span:last-child{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.compare{display:grid}.compare .pair+.pair{padding-left:0;border:0}.metric dt{font-size:.76rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="logo">
+    <svg class="mark" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 30V11l9-7h18l7 7v18l-7 7H12z"/><circle cx="20" cy="20" r="8"/><path d="M25 25l12 12"/></svg>
+    <h1>Quote desk</h1>
+  </div>
+  <div class="context"><span class="badge">Fictional orders</span><time id="date"></time></div>
+</header>
+<dl class="summary" aria-label="Daily totals">
+  <div class="metric"><dt>Ready for follow-up</dt><dd id="value" class="follow"></dd></div>
+  <div class="metric"><dt>Overdue</dt><dd id="late"></dd></div>
+  <div class="metric"><dt>Due today</dt><dd id="today"></dd></div>
+  <div class="metric"><dt>Revision holds</dt><dd id="holds" class="hold"></dd></div>
+</dl>
+<noscript>Open this file in a browser with JavaScript enabled to try the sample.</noscript>
+<section class="queue" id="queue" aria-label="Select a quote to review its next action"></section>
+<div class="sr" id="notice" role="status" aria-live="polite" aria-atomic="true"></div>
+<footer><span>Sample by Rain · USD · Fixed review date · Calendar days</span><span>Offline demo. Reload to reset all changes.</span></footer>
+</main>
+<script id="model">
+'use strict';
+const REVIEW = '2026-12-29';
+const DAY = 86400000;
+function serial(iso){
+  const time = Date.parse(iso + 'T00:00:00Z');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(iso) || !Number.isFinite(time) ||
+     new Date(time).toISOString().slice(0,10) !== iso) throw new Error('Invalid calendar date');
+  return time / DAY;
+}
+function plusDays(iso,n){
+  return new Date((serial(iso)+n)*DAY).toISOString().slice(0,10);
+}
+// Amounts represent whole US dollars. Each revision is a replacement quote.
+const quotes = [
+  {id:4186, client:'Harborline Pumps', part:'Motor mount', qty:120, owner:'Elena', due:'2026-12-24',
+    revisions:[{rev:'C',usd:8640,pitch:84},{rev:'B',usd:7920,pitch:78}],
+    po:{id:7361,rev:'B',usd:7920}},
+  {id:4179, client:'Summit Conveyors', part:'Bearing plate', qty:80, owner:'Marcus', due:'2026-12-23',
+    revisions:[{rev:'A',usd:4300,pitch:72},{rev:'B',usd:5120,pitch:80}],
+    ask:'Ask whether the new hole spacing clears the roller housing.'},
+  {id:4191, client:'Vale Toolworks', part:'Jig plate', qty:60, owner:'Elena', due:'2026-12-28',
+    revisions:[{rev:'A',usd:3360,pitch:72}],
+    ask:'Confirm whether the buyer still needs all 60 plates in one shipment.'},
+  {id:4203, client:'Juniper Drives', part:'Guide bracket', qty:150, owner:'Owen', due:REVIEW,
+    revisions:[{rev:'A',usd:6900,pitch:76}],
+    ask:'Check whether purchasing has approved the 150-piece lot.'},
+  {id:4207, client:'Eastbank Milling', part:'Spacer plate', qty:40, owner:'Marcus', due:'2027-01-04',
+    revisions:[{rev:'A',usd:1840,pitch:70}],
+    ask:'Confirm the requested finish before reserving machine time.'}
+];
+function review(q,logged,asOf=REVIEW){
+  const latest = q.revisions.reduce((a,b)=>a.rev>b.rev ? a : b);
+  const hold = !!q.po && (q.po.rev !== latest.rev || q.po.usd !== latest.usd);
+  const due = logged ? plusDays(asOf,2) : q.due;
+  const days = serial(asOf)-serial(due);
+  const state = hold ? 'hold' : q.po ? 'matched' : days > 0 ? 'delay' : days === 0 ? 'due' : 'later';
+  return {...q,latest,hold,due,days,state,logged,ready:!q.po && days>=0};
+}
+function totals(rows){
+  return {
+    value:rows.filter(x=>x.ready).reduce((sum,x)=>sum+x.latest.usd,0),
+    late:rows.filter(x=>x.state==='delay').length,
+    today:rows.filter(x=>x.state==='due').length,
+    holds:rows.filter(x=>x.hold).length
+  };
+}
+function logAction(q,entries,undo){
+  const row=review(q,entries.has(q.id));
+  if(undo) return entries.delete(q.id);
+  if(row.logged || (!row.ready && !row.hold)) return false;
+  entries.add(q.id);
+  return true;
+}
+</script>
+<script>
+'use strict';
+const get = id => document.getElementById(id);
+const money = n => '$' + n.toLocaleString('en-US');
+const stamp = (iso,year=false) => new Date(serial(iso)*DAY).toLocaleDateString('en-US',
+  {month:'short',day:'numeric',year:year?'numeric':undefined,timeZone:'UTC'});
+const entries = new Set();
+const queue=get('queue');
+let chosen=quotes[0].id;
+get('date').dateTime=REVIEW;
+get('date').textContent='Review date · '+stamp(REVIEW,true);
+function label(r){
+  if(r.hold) return 'Revision hold';
+  if(r.state==='matched') return 'Order matched';
+  if(r.logged) return 'Logged · '+stamp(r.due);
+  if(r.state==='delay') return r.days+' day'+(r.days===1?'':'s')+' overdue';
+  return r.ready ? 'Due today' : 'Due '+stamp(r.due);
+}
+function plate(r){
+  const d=r.latest.pitch*1.13;
+  const a=200-d, b=200+d;
+  return `<figure>
+    <svg viewBox="0 0 400 116" aria-hidden="true" fill="none" stroke-width="1.25">
+      <defs>
+        <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse">
+          <path d="M12 0H0V12" stroke="#4978a1" stroke-opacity=".28" fill="none"/>
+        </pattern>
+        <linearGradient id="face" x2="1" y2="1"><stop stop-color="#215467"/><stop offset="1" stop-color="#192f4e"/></linearGradient>
+      </defs>
+      <rect width="400" height="116" fill="url(#grid)"/>
+      <path d="M85 36h230l12 12v40l-12 12H85L73 88V48Z" transform="translate(0 6)" fill="#09192c" stroke="#628daa"/>
+      <path d="M85 36h230l12 12v40l-12 12H85L73 88V48Z" fill="url(#face)" stroke="#9df4e9"/>
+      <rect x="160" y="58" rx="10" width="80" height="20" fill="#0d203b" stroke="#9df4e9"/>
+      <path d="M56 68H344" stroke="#6eacc8" stroke-dasharray="12 3 2 3"/>
+      ${[a,b].map(x=>`<g transform="translate(${x} 68)">
+        <circle r="12" fill="#0b1c36" stroke="#9df4e9"/>
+        <path d="M-17 0h34M0 -58V18" stroke="#8eb4d1" stroke-dasharray="5 2"/>
+      </g>`).join('')}
+      <g stroke="#80f5e3" stroke-width="1.2">
+        <path d="M${a} 18H163M237 18H${b}M${a+6} 15l-6 3 6 3M${b-6} 15l6 3-6 3"/>
+      </g>
+      <text x="200" y="23" fill="#a6fff2" text-anchor="middle" font-size="15" font-family="monospace">${r.latest.pitch} mm</text>
+    </svg>
+    <figcaption>Rev ${r.latest.rev}</figcaption>
+  </figure>`;
+}
+function detail(r){
+  const v=r.latest;
+  const prev=r.po && r.revisions.find(x=>x.rev===r.po.rev);
+  const next=stamp(r.due,r.due.slice(0,4)!==REVIEW.slice(0,4));
+  let title,why,info,button;
+  if(r.state==='matched'){
+    title='Ready for a production review';
+    why='The purchase order matches the latest quote. Check the production schedule before confirming the ship date.';
+    info=`<div class="pair"><dt>Purchase order ${r.po.id}</dt><dd>Rev ${r.po.rev} · ${money(r.po.usd)}</dd></div>`;
+  }else if(r.hold){
+    const gap=Math.abs(v.usd-r.po.usd);
+    title=r.logged ? 'Keep production on hold' : 'Confirm the order before cutting';
+    const reason=prev && prev.pitch!==v.pitch ? `Hole spacing changed from ${prev.pitch} to ${v.pitch} mm. ` : '';
+    const difference=reason+(gap ? `The totals differ by ${money(gap)}.` : 'The revisions differ.');
+    why=r.logged ? `Confirmation request logged. Check again on ${next}. The purchase order still differs from the latest quote.` :
+      difference+' Ask purchasing for a matching order or a revised quote.';
+    info=`<div class="pair"><dt>Purchase order ${r.po.id}</dt><dd class="hold">Rev ${r.po.rev} · ${money(r.po.usd)}</dd></div>`;
+    button='Log a clarification request';
+  }else{
+    title=r.logged ? 'Follow-up recorded' : r.ready ? 'Follow up today' : 'Wait until '+next;
+    const dueNote=r.ready ? `The quote is open with no purchase order. ${r.ask}` : `The next check is scheduled for ${next}. ${r.ask}`;
+    why=r.logged ? `Check for a reply on ${next}. This quote is out of today’s total until the next check.` : dueNote;
+    info=`<div class="pair"><dt>${r.logged?'Next check':'Follow-up date'}</dt><dd>${next}</dd></div>`;
+    button=r.ready?'Log follow-up':'';
+  }
+  if(r.logged) button='Undo log';
+  return `<article class="panel" id="detail" aria-labelledby="current">
+    <div><div class="key"><span class="number">Q-${r.id} · ${r.owner}</span>
+      <span class="status ${r.logged && !r.hold?'logged':r.state}">${label(r)}</span></div>
+      <h2 id="current">${r.client}</h2>
+      <p class="item">${r.part} · Qty ${r.qty} · ${v.pitch} mm hole spacing</p>
+    </div>
+    ${plate(r)}
+    <dl class="compare">
+      ${info}
+      <div class="pair"><dt>Latest quote</dt><dd>Rev ${v.rev} · ${money(v.usd)}</dd></div>
+    </dl>
+    <div><h3>${title}</h3><p class="why">${why}</p></div>
+    <div class="action">
+      ${button?`<button type="button" id="act" class="${r.logged?'undo':''}">${button}</button>`:''}
+      <p class="help">${button?'Demo log only. No message is sent.':'No follow-up due yet.'}</p>
+    </div>
+  </article>`;
+}
+function render(){
+  const rows=quotes.map(q=>review(q,entries.has(q.id)));
+  const stats=totals(rows);
+  for(const [id,n] of Object.entries(stats))get(id).textContent=id==='value'?money(n):n;
+  queue.innerHTML=`<h2 class="line">Work queue <span>${rows.length} quotes · Select one</span></h2>`+
+    rows.map(r=>`<button type="button" class="row" id="q${r.id}" data-id="${r.id}" aria-pressed="${r.id===chosen}" aria-controls="detail">
+      <span><span class="name">${r.client}</span><span class="sub"><span class="number">Q-${r.id}</span> · ${r.part}</span></span>
+      <span><strong>${money(r.latest.usd)}</strong><span class="status ${r.logged && !r.hold?'logged':r.state}">${r.logged && r.hold?'Held · logged':label(r)}</span></span>
+    </button>`+(r.id===chosen?detail(r):'')).join('');
+}
+queue.addEventListener('click',e=>{
+  const button=e.target.closest('button');
+  if(!button)return;
+  if(button.id==='act'){
+    const quote=quotes.find(q=>q.id===chosen);
+    const undo=entries.has(chosen);
+    if(!logAction(quote,entries,undo))return;
+    render();
+    get('act').focus({preventScroll:true});
+    get('notice').textContent=quote.client+'. '+(undo?'Log undone. ':get('detail').querySelector('.why').textContent+' ')+
+      get('value').textContent+' ready for follow-up.';
+  }else{
+    chosen=Number(button.dataset.id);
+    render();
+    const selected=get('q'+chosen);
+    selected.focus({preventScroll:true});
+    if(matchMedia('(max-width:790px)').matches)selected.scrollIntoView({block:'start'});
+    get('notice').textContent=get('current').textContent+'. '+get('detail').querySelector('h3').textContent;
+  }
+});
+render();
+</script>
+</body>
+</html>
