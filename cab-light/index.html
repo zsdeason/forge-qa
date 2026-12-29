@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Second Signal. An original nine-second character study by Rain. A train driver looks up from the dials on a wet night.">
+<title>Second Signal · Rain</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;background:#0a131b;color:#f1e7d4;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{margin:0;min-height:100svh;display:grid;align-items:center;background:radial-gradient(ellipse at 18% 26%,#23404a57,transparent 68%),radial-gradient(ellipse at 90% 82%,#5d352420,transparent 58%)}
+main{margin:0 auto;width:min(92%,1200px,calc((100svh - 225px)*1.778));min-width:min(92%,690px);padding:clamp(20px,4svh,62px) 0}
+header,footer,.credits{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header{align-items:flex-end;margin-bottom:clamp(15px,2vh,30px)}
+h1{font:normal clamp(38px,4.5vw,68px)/1.03 Georgia,serif;letter-spacing:-.04em;margin:.16em 0 0;color:#fcf0d9}
+.eyebrow{display:flex;align-items:center;gap:.65em;text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:610;color:#e6b981}
+.eyebrow:before{content:"";width:.66em;height:.66em;border-radius:50%;background:#ff7850;box-shadow:0 0 14px #fc643e88}
+.credits{justify-content:flex-end;gap:.7rem;margin-bottom:.33em;color:#c3d3d4;font-size:14px}
+.credits span{width:3px;height:3px;background:#a38261;border-radius:50%}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#101e28;box-shadow:0 22px 70px #02080e80;outline:1px solid #bfd9d119;border-radius:5px}
+a,summary{color:#e6c18d;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer}
+a:hover,summary:hover{color:white}
+:focus-visible{outline:2px solid #f5bd7a;outline-offset:5px}
+footer{margin-top:1rem;align-items:baseline;font-size:15px;line-height:1.55}
+nav{display:flex;gap:1.25em;align-items:baseline;white-space:nowrap}
+summary{color:#bdd1d3}
+details{max-width:56ch}
+p{margin:.5em 0;color:#ced9d8}
+@media(max-width:640px){body{align-items:start}main{padding:13svh 0 2rem}header{display:block}.credits{justify-content:flex-start;margin:.85em 0 0}h1{font-size:clamp(38px,11vw,57px)}.eyebrow{font-size:10px}footer{flex-direction:column;gap:1.1rem}nav{order:-1;width:100%;justify-content:space-between;gap:8px;font-size:14px}}
+@media(max-height:520px) and (orientation:landscape){main{padding:12px 0;min-width:0;width:min(92%,calc(150svh - 95px))}h1{font-size:28px}.eyebrow{display:none}header{display:flex;margin-bottom:10px}.credits,footer{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div>
+<div class="eyebrow">Independent animation</div>
+<h1>Second Signal</h1>
+</div>
+<div class="credits">Rain <span></span> 2D character study <span></span> 9 seconds</div>
+</header>
+<video width="1920" height="1080" controls playsinline preload="metadata" poster="poster.jpg" aria-label="Second Signal, a fictional scene in a train cab" aria-describedby="scene">
+<source src="cab.mp4" type="video/mp4">
+<a href="cab.mp4">Play Second Signal</a>
+</video>
+<footer>
+<details>
+<summary>Scene description</summary>
+<p id="scene">Raindrops hit the glass as a train driver checks the gauges. A relay clicks. Red light catches the edge of his cap. His eyes move first, then his head follows. The signal goes dark. He glances down just as it lights again. He leans in and narrows his eyes.</p>
+<p>Rain, a low mechanical rumble and three relay clicks. No dialogue.</p>
+</details>
+<nav aria-label="Film and contact">
+<a href="cab.mp4" type="video/mp4">Open MP4</a>
+<a href="mailto:rain.devmain@gmail.com">Email Rain</a>
+</nav>
+</footer>
+</main>
+</body>
+</html>
