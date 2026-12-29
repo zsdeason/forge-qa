@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Two sisters, one ferry crossing. Watch Rain’s 33-second illustrated podcast cut, compare the dialogue edit and try the caption tool.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="The Last Ferry · Rain">
+<meta property="og:description" content="A fictional interview in 33 seconds. Listen for the two rings.">
+<meta property="og:image" content="https://zsdeason.github.io/forge-qa/podcast/poster.jpg">
+<title>The Last Ferry · Podcast editing by Rain</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fff4df;--gold:#ffcd9e;--air:#9cdce4;--muted:#bbc6dc;--rule:#a9bde633;--night:#0c152a;--small:600 11px/1.5 system-ui;--book:Baskerville,"Iowan Old Style",Georgia,serif}
+body{margin:0;background:radial-gradient(ellipse at 22% 28%,#392c4a 0,transparent 48%),radial-gradient(ellipse at 82% 16%,#192846 0,transparent 60%),var(--night);background-repeat:no-repeat;color:var(--paper);font:16px/1.56 system-ui,sans-serif}
+a{color:var(--air);text-decoration-thickness:1px;text-underline-offset:4px}a:hover,button:hover{color:var(--paper)}:focus-visible{outline:3px solid var(--air);outline-offset:4px}
+.wrap{max-width:1080px;width:90%;margin:auto}
+header,footer,.row,.links,.pair{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{min-height:82px;border-bottom:1px solid var(--rule)}
+header a,footer a,.links a{font-size:14px;font-weight:540}
+.brand{display:flex;gap:13px;align-items:center;font:28px/1 var(--book);letter-spacing:.005em}
+.brand svg{color:var(--gold)}
+main{display:grid;grid-template-columns:min(40%,38vh) minmax(0,1fr);gap:clamp(36px,7vw,100px);padding:44px 0 48px;align-items:start;max-width:990px;margin:auto}
+figure{margin:0;position:sticky;top:18px}
+video{display:block;width:100%;aspect-ratio:9/16;border-radius:14px;box-shadow:0 22px 55px #04071670,0 0 0 1px #ffdbb82e;background:#111d39}
+figcaption{margin-top:17px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.kicker,.eyebrow{font:var(--small);text-transform:uppercase;letter-spacing:.17em;color:var(--gold)}
+.kicker{display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:34px;height:1px;background:var(--gold)}
+h1,h2,p{margin:0}h1,h2{font-family:var(--book);font-weight:400;letter-spacing:-.035em}
+h1{font-size:clamp(46px,6.5vw,80px);line-height:1.09;margin:13px 0}
+h2{font-size:33px;line-height:1.16}
+p{color:var(--muted);max-width:54ch}
+.lead{font-size:clamp(18px,1.7vw,21px);color:#e1dded;line-height:1.45}
+section,.content>details{border-top:1px solid var(--rule);margin-top:24px;padding-top:20px}
+section p{margin:9px 0 15px}
+.links,.pair{justify-content:flex-start;gap:10px 22px}
+button,summary{font:inherit;cursor:pointer;border:0;color:var(--air);background:transparent}
+summary{font-weight:570;min-height:36px}
+summary::marker{color:var(--gold)}
+button{padding:0}
+.pair{gap:10px;margin:9px 0 11px}
+.pair button{padding:10px 15px;background:#22324d;color:#e7edf8;font-size:14px;min-height:44px;border:1px solid #abbdde45;border-radius:8px}
+.pair button[aria-pressed=true]{color:#152035;background:var(--gold);border-color:var(--gold)}
+.pair button:hover{border-color:var(--air)}
+audio{width:100%;display:block;height:44px;accent-color:var(--air)}
+small{display:block;margin-top:7px;font-size:13px;line-height:1.5;color:var(--muted)}
+.line{padding:12px 3px;display:grid;text-align:left;grid-template-columns:39px 50px 1fr;gap:8px;width:100%;font-size:15px;border-top:1px solid var(--rule);color:#eeeef5}
+.line[aria-current=true]{background:#6691c627}
+.line b,.at{font:600 13px/1.85 system-ui;color:var(--air);font-variant-numeric:tabular-nums}
+.at{color:var(--muted);font-weight:400}
+[data-role=Mara] b{color:#ffc49c}[data-role=June] b{color:#dfc4ff}[data-role=Sound]{font-style:italic;color:var(--gold)}
+[data-role=Sound] b{color:var(--gold)}
+aside{margin-top:27px;line-height:1.4;font-size:15px}
+aside a{display:inline-block;color:#172139;background:var(--gold);font-weight:650;text-decoration:none;padding:14px 19px;border-radius:8px}
+aside a:hover{background:#ffe1bc;color:#172139}
+footer{border-top:1px solid var(--rule);color:var(--muted);padding:24px 0 44px;font-size:14px}
+#status:empty{display:none}
+@media(min-width:741px) and (max-height:620px){figure{position:static}main{grid-template-columns:36% 1fr}}
+@media(max-width:740px){
+header{min-height:64px}.brand{font-size:24px}
+main{display:flex;flex-direction:column;gap:29px;padding:23px 0 34px}
+figure{position:static;width:min(100%,320px,34svh);min-width:min(240px,100%);margin:auto}
+.content{width:100%}h1{font-size:clamp(44px,12.5vw,64px);margin:9px 0 10px}
+.kicker{font-size:10px}.line{grid-template-columns:35px 42px 1fr;gap:6px}.pair button{flex:1;font-size:13px;padding:10px 7px}
+figcaption.row{gap:6px}.links{gap:10px 17px}footer{gap:8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="brand"><svg width="37" height="32" viewBox="0 0 37 32" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M6 16a12 12 0 0 1 24 0M1 16h35M6 20h14m4 0h6M11 24h15m-12 4h7" stroke-width="1.7"/></svg>Rain</span>
+<a href="mailto:rain.devmain@gmail.com?subject=Podcast%20edit">Discuss an edit ↗</a>
+</header>
+<main>
+<figure>
+<video id="film" playsinline controls preload="metadata" poster="poster.jpg" src="ferry.mp4" aria-label="The Last Ferry, illustrated interview with open captions" aria-describedby="desc">The film needs a browser that supports MP4.</video>
+<figcaption class="row"><span>00:33 · 9:16 · English</span><a href="ferry.mp4">Open video ↗</a></figcaption>
+</figure>
+<div class="content">
+<div class="kicker">Podcast edit · Fictional interview</div>
+<h1>The Last Ferry</h1>
+<p class="lead" id="desc">Mara spent a week recording a ferry crossing for her sister. What was she waiting to hear?</p>
+<section>
+<h2>Listen for two rings</h2>
+<p>I kept Mara’s “Honestly?” and cut the repeated phrase. After “Listen,” I took out a click and left two seconds for the bicycle bell.</p>
+<div class="pair">
+<button data-jump="0" aria-pressed="false">▷ Original take</button>
+<button data-jump="12.77" aria-pressed="false">▷ Finished mix</button>
+</div>
+<audio id="ab" controls preload="metadata" src="compare.mp3" aria-label="Before and after dialogue edit"></audio>
+<small>Original first, with a sharp click. The mix starts at 12.77 seconds.</small>
+<small id="status" role="status"></small>
+</section>
+<details id="transcript">
+<summary>Read the transcript or play a line</summary>
+<button class="line" data-time="0.04" data-end="4.871" data-role="Host"><span class="at">0:00</span><b>Host</b><span>You spent a week recording one ferry crossing? What were you waiting for?</span></button>
+<button class="line" data-time="4.956" data-end="11.776" data-role="Mara"><span class="at">0:04</span><b>Mara</b><span>Honestly? I was waiting for the ramp to hit the dock. Right after that, you hear two little rings. Listen.</span></button>
+<button class="line" data-time="11.776" data-end="13.776" data-role="Sound"><span class="at">0:11</span><b>Sound</b><span>A bicycle bell rings twice.</span></button>
+<button class="line" data-time="13.791" data-end="15.017" data-role="Host"><span class="at">0:13</span><b>Host</b><span>Who’s on the bike?</span></button>
+<button class="line" data-time="15.192" data-end="19.987" data-role="June"><span class="at">0:15</span><b>June</b><span>That’s my dad. He had this old silver bell on his handlebars.</span></button>
+<button class="line" data-time="20.067" data-end="23.83" data-role="Mara"><span class="at">0:20</span><b>Mara</b><span>We used to race each other down to the end of the pier to meet him.</span></button>
+<button class="line" data-time="23.942" data-end="27.394" data-role="Host"><span class="at">0:23</span><b>Host</b><span>So you weren’t really recording the ferry.</span></button>
+<button class="line" data-time="27.784" data-end="30.614" data-role="Mara"><span class="at">0:27</span><b>Mara</b><span>I just wanted my sister to hear that bell again.</span></button>
+<button class="line" data-time="30.614" data-end="33.254" data-role="Sound"><span class="at">0:30</span><b>Sound</b><span>One more bell fades over the water.</span></button>
+</details>
+<div class="links"><a href="interview.mp3">Audio only</a><a href="ferry.srt" download="Ferry.srt">SRT ↓</a><a href="ferry.vtt" download="Ferry.vtt">WebVTT ↓</a></div>
+<section>
+<h2>Repair the captions</h2>
+<p>I built Cue Check to catch problems before export. Try it on this interview. Trim the two overlaps, rewrap the lines and listen back.</p>
+<div class="links"><a href="cue-check.html">Try Cue Check ↗</a><a href="cue-check.mp4">Watch the 17s demo ↗</a></div>
+</section>
+<aside><a href="mailto:rain.devmain@gmail.com?subject=Podcast%20clip%20brief">Request a clip quote ↗</a><small>Include the episode length, target platform and deadline.</small></aside>
+</div>
+</main>
+<footer><a href="mailto:rain.devmain@gmail.com">rain.devmain@gmail.com</a><a href="https://zsdeason.github.io/forge-qa/selected-work/">More work by Rain ↗</a></footer>
+</div>
+<script>
+const film=document.querySelector('#film'),ab=document.querySelector('#ab');
+const lines=[...document.querySelectorAll('.line')], jumps=[...document.querySelectorAll('[data-jump]')];
+const note=document.querySelector('#status');
+function sync() {
+  for(const b of jumps) b.setAttribute('aria-pressed',String(!ab.paused && (ab.currentTime>=12.77)===(+b.dataset.jump>0)));
+  for(const l of lines) l.setAttribute('aria-current',String(!film.paused && film.currentTime>=+l.dataset.time && film.currentTime<+l.dataset.end));
+}
+for(const el of [film,ab]) {
+  el.addEventListener('play',()=>{(el===film?ab:film).pause();note.textContent='';sync()});
+  for(const name of ['timeupdate','pause','ended','seeked']) el.addEventListener(name,sync);
+}
+async function start(el,t){
+  try{el.currentTime=t;await el.play()}
+  catch(e){if(e.name!=='AbortError')note.textContent='Press play in the media controls to start.'}
+}
+for(const b of jumps)b.addEventListener('click',()=>start(ab,+b.dataset.jump));
+for(const l of lines)l.addEventListener('click',()=>{
+  start(film,+l.dataset.time);
+  if(film.getBoundingClientRect().top<0)film.scrollIntoView({block:'center'});
+});
+</script>
+</body>
+</html>
