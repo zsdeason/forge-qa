@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Two thumbnail and title pairs for English and maths lessons. Compare at full width and at 168 pixels, with or without a duration badge.">
+<meta property="og:image" content="https://zsdeason.github.io/forge-qa/lessons/english.jpg">
+<title>Lessons in a glance · Thumbnail design by Rain</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#f8f3e8;--page:#10121e;--warm:#7ae2d2;--rule:#464345;--faint:#c1bbc0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+body.light{color-scheme:light;--ink:#1c1c20;--page:#faf7f1;--warm:#006c5e;--rule:#bdbaba;--faint:#4b4443}
+header,main,footer{width:min(1100px,92%);margin:auto}
+header,footer,.tools,.settings,.switch{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+header,footer{padding:22px 0;font-size:14px}
+header{border-bottom:1px solid var(--rule)}
+.brand{font-size:23px;font-weight:850;letter-spacing:-.04em}
+.brand b{font-size:12px;letter-spacing:.05em;vertical-align:3px;color:var(--warm);margin-left:8px}
+a{color:inherit;text-underline-offset:4px}
+a:hover{color:var(--warm)}
+:focus-visible{outline:3px solid var(--warm);outline-offset:5px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(40px,5.4vw,76px);line-height:1;letter-spacing:-.058em;margin:42px 0 16px;font-weight:800}
+p{color:var(--faint);max-width:66ch}
+.tools{padding:26px 0}
+.settings{gap:20px}
+.switch{gap:3px;border:1px solid var(--rule);border-radius:12px;padding:3px}
+button{border:0;padding:10px 15px;border-radius:9px;cursor:pointer;font:600 14px/1.5 system-ui;color:inherit;background:transparent}
+button[aria-pressed="true"]{background:var(--ink);color:var(--page)}
+label{cursor:pointer;padding:8px 0;display:inline-flex;align-items:center;gap:8px;font-size:14px}
+input{accent-color:var(--warm);margin:0;width:18px;height:18px}
+#row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,35px);align-items:start}
+article a{display:block;position:relative;border-radius:12px}
+img{width:100%;height:auto;display:block;border-radius:12px}
+#row.badge a::after{content:"10:08";position:absolute;right:2%;bottom:4%;background:#080808e6;font:650 12px/1.4 system-ui;color:white;letter-spacing:.02em;padding:1px 5px;border-radius:4px}
+h2{font-size:clamp(18px,1.48vw,22px);line-height:1.29;letter-spacing:-.015em;margin:15px 0 8px}
+article p{font-size:15px}
+#row.mini{display:flex;flex-wrap:wrap;gap:24px;justify-content:flex-start}
+.mini article{width:168px}
+.mini img,.mini article a{border-radius:8px}
+.mini h2{font-size:14px;margin:8px 0}
+.mini p{font-size:13px}
+#row.mini.badge a::after{font-size:10px;right:4px;bottom:4px}
+small{display:block;color:var(--faint);margin:20px 0 38px}
+footer{border-top:1px solid var(--rule);gap:16px;padding:26px 0 40px}
+footer a:first-child{font-weight:700;color:var(--warm)}
+@media(max-width:790px){
+#row{grid-template-columns:1fr;gap:36px}
+#row.mini{justify-content:center;gap:22px 12px}
+header,main,footer{width:91%}
+h1{margin:28px 0 14px}
+h2{font-size:20px}
+.tools{gap:10px;padding:20px 0}
+.settings{gap:16px}
+.settings label{font-size:13px}
+.brand b{display:none}
+.switch{width:100%}button{flex:1;padding:10px 3px}
+}
+details{margin-top:16px;border-top:1px solid var(--rule);padding:12px 0}
+summary{font-weight:650;font-size:14px;color:var(--warm);cursor:pointer}
+.choices{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.choices button{min-width:42px;padding:8px 10px;border:1px solid var(--rule)}
+details p{margin-top:12px;color:var(--ink)}
+.mini summary{font-size:13px}
+.mini .choices button{padding-inline:7px}
+</style>
+</head>
+<body>
+<header><div class="brand">Rain <b>/ &nbsp; THUMBNAIL DESIGN</b></div><a href="mailto:rain.devmain@gmail.com?subject=Thumbnail%20brief">Send a video topic ↗</a></header>
+<main>
+<h1>Lessons in a glance</h1>
+<p>Two ideas for education channels. Each thumbnail poses a question you can answer in the first few seconds of the lesson.</p>
+<div class="tools">
+<div class="switch" role="group" aria-label="Preview size"><button id="wide" aria-pressed="true">Gallery</button><button id="mini" aria-pressed="false">168 px preview</button></div>
+<div class="settings"><label><input type="checkbox" id="stamp">Duration badge</label><label><input id="light" type="checkbox">Light background</label></div>
+</div>
+<div id="row">
+<article id="english">
+<a href="english.jpg" aria-label="Open the full English thumbnail"><img src="english.jpg" alt="Bored or boring? A tired mug listens to a very talkative book." width="1280" height="720"></a>
+<h2>What Changes When You Say “I’m Boring”?</h2>
+<p>The mug feels bored. The book is boring. The two expressions show who feels it and what causes it.</p>
+<details><summary>Try the opening question</summary>
+<p>“I’ve heard this story five times. I’m so …”</p>
+<div class="choices"><button data-mood="bored" aria-pressed="false">bored</button><button data-mood="boring" aria-pressed="false">boring</button></div>
+<p id="answer" role="status">Which word describes how the listener feels?</p>
+</details>
+</article>
+<article id="maths">
+<a href="maths.jpg" aria-label="Open the full maths thumbnail"><img src="maths.jpg" alt="One root? The parabola y equals x squared minus 4x plus 4 touches the horizontal axis at x equals 2." width="1280" height="720"></a>
+<h2>When Do Two Quadratic Roots Become One?</h2>
+<p>The curve touches the axis at x = 2. The ring singles out that point so a learner can see the puzzle before reading the equation.</p>
+<details><summary>Try the opening question</summary>
+<p>How many distinct real roots does x² − 4x + <strong id="shift">4</strong> = 0 have?</p>
+<div class="choices" role="group" aria-label="Change the constant term"><button data-constant="3" aria-pressed="false">+3</button><button data-constant="4" aria-pressed="true">+4</button><button data-constant="5" aria-pressed="false">+5</button></div>
+<p id="roots" role="status">One. The equation is (x − 2)² = 0, so x = 2 is a repeated root.</p>
+</details></article>
+</div>
+<small>Open an image for the 1280 × 720 file. The optional duration is a placement guide.</small>
+</main>
+<footer><a href="mailto:rain.devmain@gmail.com?subject=Thumbnail%20and%20title">Discuss a title and thumbnail ↗</a><a href="https://zsdeason.github.io/forge-qa/thumbnails/">More thumbnail examples ↗</a></footer>
+<script>
+const $=id=>document.getElementById(id);
+function resize(small){
+ $('row').classList.toggle('mini',small);
+ $('mini').setAttribute('aria-pressed',String(small));
+ $('wide').setAttribute('aria-pressed',String(!small));
+}
+$('wide').onclick=()=>resize(false);
+$('mini').onclick=()=>resize(true);
+function options(){
+ document.body.classList.toggle('light',$('light').checked);
+ $('row').classList.toggle('badge',$('stamp').checked);
+}
+$('light').onchange=options;
+$('stamp').onchange=options;
+function select(group,click,callback){
+ const buttons=document.querySelectorAll(group);
+ for(let btn of buttons)btn.addEventListener('click',()=>{
+   for(let b of buttons)b.setAttribute('aria-pressed',String(btn===b));
+   callback(btn.dataset[click]);
+ });
+}
+select('[data-mood]','mood',m=>$('answer').textContent=m==='bored'?'Yes. “I’m bored” describes how the listener feels.':'“I’m boring” means you think you make other people lose interest. Try the other ending.');
+select('[data-constant]','constant',c=>{
+ $('shift').textContent=c;
+ $('roots').textContent={
+   3:'Two. The equation is (x − 2)² = 1, so x = 1 or x = 3.',
+   4:'One. The equation is (x − 2)² = 0, so x = 2 is a repeated root.',
+   5:'None. The equation is (x − 2)² = −1. The square of a real number cannot be negative.'
+ }[c];
+});
+window.addEventListener('pageshow',options);
+</script>
+</body>
+</html>
