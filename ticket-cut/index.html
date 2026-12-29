@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b3030">
+<title>The wrong train · A gameplay edit by Rain</title>
+<meta name="description" content="A fourteen-second short from Rain’s browser mystery. A wrong guess, a tiny clue and one suitcase that won't cool down.">
+<meta property="og:image" content="https://zsdeason.github.io/forge-qa/ticket-cut/poster.jpg">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#093130;--dark:#071f22;--paper:#fff1cf;--gold:#ffb35f;--muted:#b7cebe;--rule:#55766a;--small:650 12px/1.45 ui-monospace,monospace;color-scheme:dark}
+body{margin:0;background:radial-gradient(ellipse at 75% 35%,#15493d 0%,var(--ink) 55%,var(--dark) 100%);color:var(--paper);font:17px/1.52 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;min-height:100vh}
+main{width:min(1030px,92%);margin:auto;display:grid;align-items:center;grid-template-columns:1fr clamp(320px,43vh,465px);column-gap:clamp(40px,7vw,118px);grid-template-rows:auto 1fr auto;min-height:100svh;padding:clamp(24px,5vh,70px) 0;grid-template-areas:"mark clip" "intro clip" "nav clip"}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{grid-area:mark;padding:0 0 20px;border-bottom:1px solid var(--rule);font:var(--small);letter-spacing:.12em}
+header svg{width:44px;flex:none;color:var(--gold)}
+.row{justify-content:start}
+section{grid-area:intro;padding:44px 0}
+h1,h2,p{margin:0}
+h1{font:700 clamp(55px,7.5vw,103px)/.97 Georgia,'Times New Roman',serif;letter-spacing:-.068em;margin:12px 0 24px}
+h1 i{color:var(--gold);display:block;font-weight:400;letter-spacing:-.05em}
+p{color:#daeadc;max-width:390px}
+.label{font:var(--small);letter-spacing:.13em;color:var(--gold)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.28em}
+a:hover{color:white}
+a:focus-visible,summary:focus-visible,video:focus-visible{outline-offset:5px;outline:3px solid var(--gold)}
+.play{display:inline-flex;gap:22px;align-items:center;background:var(--gold);border-radius:5px;color:var(--dark);text-decoration:none;font-size:16px;font-weight:720;padding:11px 18px;margin-top:27px}
+.play:hover{background:var(--paper);color:var(--dark)}
+figure{grid-area:clip;margin:0;min-width:0}
+.film{position:relative}
+#watch{position:absolute;inset:0;width:100%;height:100%;border:0;background:#082d2d;color:var(--ink);padding:0;cursor:pointer;overflow:hidden;border-radius:11px}
+#watch img{width:100%;height:100%;display:block}
+#watch span{position:absolute;bottom:14%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:var(--paper);white-space:nowrap;border-radius:28px;padding:13px 23px;font:700 16px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;box-shadow:0 3px 25px #0005}
+#watch:hover span{background:var(--gold)}
+#watch:focus-visible{outline:3px solid var(--gold);outline-offset:6px}
+[hidden]{display:none!important}
+video{display:block;background:#031f22;aspect-ratio:9/16;width:100%;border-radius:11px;box-shadow:0 12px 55px #020b0c45;outline:1px solid #89af8a66;outline-offset:4px}
+figcaption{margin:18px 0 0;display:flex;justify-content:space-between;align-items:center;font:var(--small);letter-spacing:.04em;color:var(--muted)}
+footer{grid-area:nav;padding-top:20px;border-top:1px solid var(--rule);font-size:15px;color:var(--muted);flex-wrap:wrap}
+summary{cursor:pointer;color:var(--muted)}
+details{font-size:15px;margin-top:23px}
+details p{font-size:15px;margin-top:10px}
+@media(max-width:770px){
+main{max-width:510px;display:flex;flex-direction:column;align-items:stretch;padding:14px 0 23px}
+header{padding-bottom:12px}header svg{width:33px}
+figure{margin:18px auto 0;width:min(100%,40vh);width:min(100%,max(230px,40svh))}
+figcaption{font-size:11px;margin-top:13px}
+h1{font-size:clamp(37px,10vw,53px);margin:5px 0 14px}h1 i{display:inline}
+section{padding:20px 0 22px}p{font-size:16px;max-width:100%}
+.play{margin-top:18px}.label{font-size:11px}header{font-size:11px}
+footer{font-size:14px}details{margin-top:18px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="row"><svg aria-hidden="true" viewBox="0 0 64 35" fill="currentColor"><path fill-rule="evenodd" d="M2 2h60v31H2ZM9 17a5 5 0 1 0 10 0 5 5 0 1 0-10 0Zm16-4h12v8H25Zm18 0h12v8H43Z"/></svg>RAIN &nbsp;/&nbsp; EDITS</div>
+<span>9:16 &nbsp;·&nbsp; 14 SEC</span>
+</header>
+<figure>
+<div class="film">
+<video aria-label="Gameplay short with English captions and paper sound effects" src="highlight.mp4" poster="poster.jpg" controls playsinline preload="metadata" width="1080"></video>
+<button type="button" id="watch" hidden><img src="poster.jpg" width="1080" height="1920" alt=""><span><svg aria-hidden="true" width="13" height="14" viewBox="0 0 13 14"><path d="M0 0v14l13-7z" fill="currentColor"/></svg>Play 14s</span></button>
+</div>
+<figcaption><span>THE WARM SUITCASE</span><a href="highlight.mp4">Open MP4 ↗</a></figcaption>
+</figure>
+<section>
+<p class="label">GAMEPLAY &nbsp;/&nbsp; SHORT</p>
+<h1>The wrong <i>train.</i></h1>
+<p>I left the first mistake in. That gives you a second to spot the number on the luggage tag before the player does.</p>
+<a class="play" href="../left-luggage/">Play the mystery <span>→</span></a>
+<details>
+<summary>What happens in these 14 seconds?</summary>
+<p>A punched ticket scrapes down a timetable. A pencil crosses out train 416. The luggage tag reads 418. Three holes line up over the right train, platform and time. Sixteen hours and 24 minutes later, the suitcase is still warm.</p>
+<p>I staged a replay in my own browser game, reframed the action for a phone and added captions, ink marks and sound effects.</p>
+</details>
+</section>
+<footer><span>Have a clip in mind?</span><a href="mailto:rain.devmain@gmail.com?subject=Gaming%20edit">rain.devmain@gmail.com</a></footer>
+</main>
+<script>
+const button=document.getElementById('watch');
+const player=document.querySelector('video');
+function expose(){button.hidden=true;player.tabIndex=0}
+button.onclick=()=>{
+  expose();
+  player.focus({preventScroll:true});
+  player.play().catch(()=>{player.controls=true});
+};
+if(player.paused&&player.canPlayType('video/mp4')){
+  player.tabIndex=-1;
+  button.hidden=false;
+  player.addEventListener('play',expose);
+}
+</script>
+</body>
+</html>
