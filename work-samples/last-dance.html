@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100f20">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Last Dance · An interactive short by Rain</title>
+<style>
+:root{color-scheme:dark;--paper:#fff3e8;--ink:#100f20;--rose:#ffc1b4;--mute:#b8b2c5;--rule:#403b52;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--serif:Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box}
+body,h1,h2,p,figure{margin:0}
+body{background:var(--ink);color:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button{appearance:none;background:none;border:none;padding:0;font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #9af5ff;outline-offset:4px}
+button:disabled{color:#837c92;cursor:default}
+button svg{height:1.06em;width:1.06em;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+main{display:grid;grid-template-columns:48% 52%;min-height:100vh;min-height:100svh;background:radial-gradient(ellipse at 0% 45%,#251a36 0%,transparent 68%),var(--ink)}
+#art{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;container-type:inline-size;background:#251e48;box-shadow:1px 0 0 #ffffff0a}
+#art>svg{display:block;height:100%;width:100%;position:absolute;inset:0}
+#art:after{content:'';pointer-events:none;position:absolute;inset:0;background:linear-gradient(0deg,#0c0b20c9 0%,transparent 17%,transparent 83%,#12102b44),linear-gradient(90deg,#19163542 0%,transparent 75%)}
+#art[data-shot="dawn"]:after{background:linear-gradient(150deg,#16133177,transparent 49%),linear-gradient(0deg,#0d0b22dc,transparent 23%)}
+#titleBlock{position:absolute;top:7%;left:8%;z-index:2;color:#fff1da;text-shadow:0 2px 12px #07082988,0 3px 27px #07082966;pointer-events:none}
+h1{font-family:'Times New Roman',Times,serif;font-style:italic;font-size:min(8vw,13.8vh);font-size:min(16.7cqw,13.8vh);line-height:.77;font-weight:400;letter-spacing:-.056em;margin-left:-.056em}
+h1 span{display:block;margin-left:.18em}
+#by{display:flex;align-items:center;gap:.65em;font:500 .68rem/1.4 var(--sans);letter-spacing:.19em;text-transform:uppercase;margin-bottom:1.6rem;color:var(--paper)}
+#by:before{content:'';width:1.9em;height:1px;background:currentColor}
+#feed{position:absolute;left:8%;right:8%;bottom:max(5.3%,env(safe-area-inset-bottom));z-index:3;display:flex;align-items:center;gap:.8em;font:500 .74rem/1.2 var(--mono);letter-spacing:.155em;text-transform:uppercase;color:#fff4ec}
+#feed:before{content:'';width:7px;height:7px;border-radius:50%;background:#ff755f;box-shadow:0 0 9px #ff5555}
+#feed:after{content:'';display:block;width:2.6em;height:1px;background:#ede9ff99}
+#feed span{margin-left:auto;letter-spacing:.12em}
+#art.final #feed:before{background:#bef9f1;box-shadow:0 0 9px #63eeed}
+#panel{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(1rem,4.5vh,3.75rem) 9% max(1.65rem,5.2vh) 9%;gap:1.75rem}
+#panel>*{width:100%;max-width:33.75rem}
+nav{display:flex;align-items:center;gap:clamp(1rem,2.35vw,2.2rem);color:#d0cad8;font-size:.89rem;line-height:1.3}
+nav button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:.46em;white-space:nowrap}
+#font{font-family:var(--serif);min-width:44px;font-size:1.3rem;margin-left:auto}
+#font[aria-pressed="true"]{color:var(--rose);text-decoration:underline;text-underline-offset:5px}
+#restart{min-width:4.15rem}
+#meta{display:flex;align-items:center;gap:1rem;color:var(--rose);font:500 .76rem/1.5 var(--mono);letter-spacing:.13em;text-transform:uppercase;margin-bottom:1.15rem;font-variant-numeric:tabular-nums}
+#meta i{flex:1;height:1px;background:linear-gradient(90deg,#e6989688,#58466944)}
+#meta span:last-child{color:var(--mute);font-size:.69rem}
+h2{font:400 clamp(2.35rem,min(3.55vw,6.1vh),3.65rem)/1.065 var(--serif);letter-spacing:-.033em;text-wrap:balance;outline:0}
+#prose{font:400 clamp(1.15rem,1.47vw,1.325rem)/1.49 var(--serif);color:#e1dbe6;margin-top:1.35rem;letter-spacing:.002em}
+#prose p{margin-top:.74em;text-wrap:pretty}
+#prose p:first-child{margin-top:0}
+#prose .cue{font:500 .83em/1.5 var(--mono);border-left:2px solid #eaa798;padding-left:1em;color:var(--rose)}
+#choices{display:grid;gap:.73rem;margin-top:clamp(1.6rem,4vh,2.75rem)}
+#choices button{display:flex;align-items:center;gap:1rem;text-align:left;background:linear-gradient(105deg,#ffb5ad0d,transparent 80%);border:1px solid #786478;border-radius:4px;min-height:4.25rem;padding:.92rem 1.16rem;font:500 clamp(1rem,1.2vw,1.09rem)/1.35 var(--sans);letter-spacing:.003em;transition:background-color .2s,border-color .2s}
+#choices button span{font:500 .78em/1 var(--mono);color:#ffb9ab}
+#choices svg{flex:none;margin-left:auto;font-size:1.22em;color:var(--rose)}
+#choices button:active{background-color:#463047;border-color:var(--rose)}
+@media (hover:hover){#choices button:hover{background-color:#40293c;border-color:#ffb7a6}nav button:enabled:hover{color:var(--rose)}}
+footer{display:flex;align-items:center;gap:1rem;color:var(--mute);font-size:.78rem;letter-spacing:.01em;line-height:1.35}
+#trail{display:flex;align-items:center;gap:.4rem}
+#trail i{display:block;background:#51475e;width:1.8rem;height:2px}
+#trail i.done{background:var(--rose)}
+#trail i.now{background:linear-gradient(90deg,#ffb3a6 48%,#51475e 48%)}
+#help{margin-left:auto}
+#panel.large #prose{font-size:1.55rem;line-height:1.53}
+#panel.large #choices button{font-size:1.2rem}
+#panel.large h2{font-size:clamp(2.4rem,4vw,4rem)}
+noscript{display:block;background:#f8ddd4;color:#161228;padding:1em}
+.enter{animation:arrive .35s ease-out both}
+@keyframes arrive{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:901px) and (max-height:800px){
+ #panel{padding-top:1rem;padding-bottom:1.25rem;gap:1.2rem}
+ #choices{margin-top:1.6rem}#choices button{min-height:3.6rem}
+ #prose{margin-top:1rem;line-height:1.42}#prose p{margin-top:.59em}
+}
+@media(max-width:1050px) and (min-width:901px){main{grid-template-columns:45% 55%}#panel{padding-left:7%;padding-right:7%}h1{font-size:7.2vw}#titleBlock{left:7%}}
+@media(max-width:900px),(orientation:portrait){
+ main{display:flex;flex-direction:column}
+ #art{position:relative;top:auto;height:clamp(13rem,34svh,26rem);flex:none}
+ #art:after{background:linear-gradient(90deg,#0e0c2b85,transparent 64%),linear-gradient(0deg,#100f20 0,transparent 28%)}
+ #titleBlock{top:17%;left:8%}
+ h1{font-size:clamp(4.6rem,min(14vw,11.6svh),7.5rem)}
+ #by{font-size:.61rem;margin-bottom:1rem;letter-spacing:.13em}
+ #feed{bottom:7%;left:8%;right:8%;font-size:.66rem}
+ #panel{padding:0 max(6.1%,env(safe-area-inset-left)) max(1.6rem,env(safe-area-inset-bottom));gap:1.2rem;flex:1;justify-content:flex-start}
+ #panel>*{max-width:37rem}
+ nav{gap:1.35rem}
+ #meta{margin-bottom:.72rem}
+ #prose{font-size:1.2rem;margin-top:1.06rem}
+ h2{font-size:2.45rem}
+ #choices{margin-top:1.5rem;gap:.65rem}
+ #choices button{min-height:3.75rem}
+ footer{margin-top:auto}
+}
+@media(max-width:560px){
+ #art{height:clamp(10.4rem,26svh,17.2rem)}
+ #titleBlock{top:17%;left:6.2%}
+ h1{font-size:clamp(3.2rem,min(15.8vw,8.35svh),5.35rem)}
+ #by{font-size:.56rem;letter-spacing:.12em;gap:.5em;margin-bottom:.78rem}
+ #by:before{width:1.15em}
+ #feed{left:6.4%;right:6.4%;font-size:.594rem;letter-spacing:.115em;gap:.57em;bottom:6.2%}
+ #feed:after{width:1.6em}
+ #feed:before{height:5px;width:5px}
+ #panel{gap:.98rem;padding-bottom:max(1.2rem,env(safe-area-inset-bottom))}
+ #meta{font-size:.71rem;margin-bottom:.7rem}
+ #meta span:last-child{font-size:.645rem}
+ h2{font-size:clamp(1.85rem,7.8vw,2.43rem);line-height:1.09}
+ #prose{font-size:1.105rem;line-height:1.425;margin-top:.96rem}
+ #prose p{margin-top:.6em}
+ #choices{margin-top:1.35rem;gap:.625rem}
+ #choices button{gap:.75rem;padding:.76rem .88rem;min-height:3.55rem;font-size:.985rem}
+ nav{font-size:.86rem;gap:1.25rem}
+ #font{font-size:1.2rem}
+ #panel.large #prose{font-size:1.36rem}
+ #panel.large #choices button{font-size:1.1rem}
+ footer{font-size:.72rem;gap:.5rem}
+ #trail{gap:.25rem}#trail i{width:1.12rem}
+}
+@media(max-width:375px){#panel{padding-left:5.5%;padding-right:5.5%;gap:.75rem}#by{font-size:.54rem;margin-bottom:.55rem}#feed{font-size:.575rem}#prose{font-size:1.04rem}#choices button{font-size:.95rem}#help{max-width:13rem;text-align:right}}
+@media(max-height:490px) and (orientation:landscape){main{display:grid;grid-template-columns:38% 62%}#art{position:sticky;height:100svh}#panel{padding:1% 6% 4%}h1{font-size:min(6.4vw,13.8vh)}h2{font-size:1.8rem}#prose{font-size:1.1rem}#by{font-size:.5rem}#feed{font-size:.53rem}#titleBlock{top:9%}}
+@media(min-width:901px) and (orientation:landscape){
+ #art[data-shot="kit"] h1{font-size:min(6.6vw,12vh)}
+ #art[data-shot="kit"] #titleBlock{top:6%}
+}
+@media(prefers-reduced-motion:reduce){.enter{animation:none}#choices button{transition:none}}
+</style>
+</head>
+<body>
+<noscript>Open this story in a browser with JavaScript enabled to make choices.</noscript>
+<main>
+<figure id="art" aria-labelledby="title">
+<svg id="poster" viewBox="0 0 1000 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="#0c0d27"/><stop offset=".25" stop-color="#1a2150"/><stop offset=".46" stop-color="#453f7e"/><stop offset=".6" stop-color="#bb608a"/><stop offset=".705" stop-color="#fe9679"/><stop offset=".81" stop-color="#624075"/><stop offset="1" stop-color="#12102b"/>
+  </linearGradient>
+  <linearGradient id="sunrise" x2="0" y2="1"><stop stop-color="#222448"/><stop offset=".42" stop-color="#9978a1"/><stop offset=".68" stop-color="#ffbc8e"/><stop offset="1" stop-color="#502b63"/></linearGradient>
+  <radialGradient id="shine"><stop stop-color="#ffaf81" stop-opacity=".8"/><stop offset=".42" stop-color="#ff8382" stop-opacity=".36"/><stop offset="1" stop-color="#fd5f7b" stop-opacity="0"/></radialGradient>
+  <linearGradient id="orb" x1=".2" x2=".7" y2="1"><stop stop-color="#fff4c9"/><stop offset=".67" stop-color="#ffb688"/><stop offset="1" stop-color="#ff887c"/></linearGradient>
+  <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#201e4e"/><stop offset=".34" stop-color="#7365a8"/><stop offset=".62" stop-color="#dc769a"/><stop offset="1" stop-color="#231735"/></linearGradient>
+  <linearGradient id="dark" x2=".65" y2="1"><stop stop-color="#0a0c22"/><stop offset=".69" stop-color="#171435"/><stop offset="1" stop-color="#332051"/></linearGradient>
+  <linearGradient id="water" x2="0" y2="1"><stop stop-color="#a5557f"/><stop offset=".12" stop-color="#543968"/><stop offset=".68" stop-color="#141637"/><stop offset="1" stop-color="#131329"/></linearGradient>
+  <linearGradient id="veil" x1="0" x2=".65" y2="1"><stop stop-color="#ffe9c2" stop-opacity=".92"/><stop offset=".34" stop-color="#ffafaa" stop-opacity=".57"/><stop offset="1" stop-color="#aba5ff" stop-opacity=".13"/></linearGradient>
+  <linearGradient id="gown" x1=".14" y1="0" x2=".72" y2="1"><stop stop-color="#fff1cb"/><stop offset=".24" stop-color="#ffc2b7"/><stop offset=".54" stop-color="#ad81b2"/><stop offset="1" stop-color="#554781"/></linearGradient>
+  <linearGradient id="skin" x1="0" y1=".3" x2="1" y2=".9"><stop stop-color="#ffad83"/><stop offset=".21" stop-color="#ce6c63"/><stop offset=".61" stop-color="#733a58"/><stop offset="1" stop-color="#3b2446"/></linearGradient>
+  <linearGradient id="gold" x2="1" y2=".5"><stop stop-color="#ffba78"/><stop offset=".4" stop-color="#ffc297"/><stop offset=".62" stop-color="#a96377"/><stop offset="1" stop-color="#5d3762"/></linearGradient>
+  <radialGradient id="lamp"><stop stop-color="#fff5c2"/><stop offset=".21" stop-color="#ffb96a" stop-opacity=".78"/><stop offset="1" stop-color="#ff6c55" stop-opacity="0"/></radialGradient>
+  <g id="spark"><path d="M0 -14 Q1 -1 10 0 Q1 1 0 14 Q-1 1 -10 0 Q-1 -1 0 -14" fill="#fff4cd"/></g>
+  <g id="bulb"><circle r="23" fill="url(#lamp)"/><circle r="4" fill="#ffedb2"/></g>
+  <pattern id="lights" width="30" height="39" patternUnits="userSpaceOnUse">
+    <path fill="#ffc385" d="M1 1h3v9H1zM9 12h3v10H9zM24 18h3v10h-3zM16 25h3v8h-3z"/>
+    <path fill="#83d6e6" d="M9 1h3v9H9zM24 3h3v6h-3zM1 25h3v7H1z"/>
+  </pattern>
+  <pattern id="tiles" width="21" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(11)"><path fill="#ffd6bd" d="M1 1h17v14H1z" opacity=".37"/><path fill="#fff1d6" d="M2 2h14v2H2z"/></pattern>
+  <pattern id="fence" width="168" height="160" patternUnits="userSpaceOnUse"><path d="M0 0h168M0 0v160m84 0V0m0 0L0 128l84 32 84-32L84 0Z" fill="none" stroke="#16102f" stroke-width="6"/></pattern>
+  <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".59" numOctaves="2" stitchTiles="stitch"/></filter>
+  <g id="swallow"><path d="M-36 1Q-14 -15 0 2 Q13 -12 36 -9Q15 -5 1 10Q-10 -2 -36 1" fill="#241936"/></g>
+  <g id="garden">
+    <path d="M-60 367Q-108 185-231 17M-90 232Q-149 137-111 -38M-46 273Q-20 122 64 71M-57 148Q-61 48 -13 15" stroke="#1b1337" stroke-width="5" fill="none"/>
+    <path fill="#171430" d="M-122 180Q-165 112-236 146Q-192 190-122 180M-71 201Q-65 103 17 90Q5 146-71 201M-106 98Q-152 18-104-26Q-68 13-106 98M-122 111Q-150 51-214 50Q-198 114-122 111M-28 152Q46 120 71 163Q38 192-28 152M-97 251Q-116 197-207 194Q-188 236-97 251M-51 236Q-7 160 65 204Q7 261-51 236M-100 296Q-180 223-266 256Q-161 331-100 296"/>
+    <path fill="#4d325e" d="M-123 175Q-165 112-236 146Q-179 149-123 175M-68 191Q-65 103 17 90Q-37 109-68 191M-97 245Q-116 197-207 194Q-140 208-97 245"/>
+  </g>
+</defs>
+<rect x="-200" y="-200" width="1400" height="1600" fill="url(#sky)"/>
+<rect id="day" x="-200" y="-200" width="1400" height="1600" fill="url(#sunrise)" visibility="hidden"/>
+<g id="stars"></g>
+<g id="world">
+<circle cx="710" cy="485" r="538" fill="url(#shine)"/>
+<circle cx="710" cy="480" r="176" fill="url(#orb)"/>
+<circle cx="710" cy="480" r="184" stroke="#ffc88c" opacity=".48" fill="none"/>
+<path d="M-10 526Q68 530 140 502T323 497Q228 484 115 544T-10 549Z M450 459Q610 430 745 457Q628 438 450 459M676 426Q807 408 942 361T1130 320Q928 358 887 367Q800 412 676 426" fill="#f4bca4" opacity=".29"/>
+<path d="M434 547Q534 520 656 527T940 488Q792 538 660 536T434 547M632 569Q782 564 986 501Q914 543 632 569M520 549Q639 527 767 545" fill="#b66788" opacity=".55"/>
+<path d="M-50 671 Q184 601 300 669L455 636Q520 596 643 686Q697 661 784 674Q893 603 1052 641V830H-50Z" fill="#754481"/>
+<g id="towers"></g>
+<path d="M0 737H1000V1200H0Z" fill="url(#water)"/>
+<g id="waves"></g>
+<g fill="#231936">
+ <path d="M50 769V584H92V531H135V449H149V415H154V372H158V415H163V449H176V531H212V591H226V754Z"/>
+ <path d="M124 533h59v220h-59z" fill="url(#lights)" opacity=".7"/>
+ <path d="M144 463H167V747H144Z" fill="#ff9185" opacity=".42"/>
+ <path d="M154 458v215M133 541v114m46-120v101" fill="none" stroke="#ef9074" stroke-width="2"/>
+ <path d="M0 776V633h88v150M237 761V617H295V755Z"/>
+ <path fill="url(#lights)" opacity=".42" d="M0 776V633h88v150M237 761V617H295V755Z"/>
+ <path d="M870 758V488H905V471H970V518H1000V783Z"/>
+ <path d="M881 496H924V757H881Z" fill="url(#lights)" opacity=".62"/>
+ <path d="M921 478v279M928 478v279M936 478v279" stroke="#e17e7d" opacity=".68" stroke-width="2"/>
+</g>
+<use href="#bulb" x="156" y="376"/>
+<g id="rail">
+ <path d="M-20 855H1030v162H-20z" fill="url(#fence)"/>
+ <path d="M0 845H1000v12H0Z M0 990H1000V1200H0Z" fill="url(#dark)"/>
+ <path d="M0 845H1000M0 986H1000M0 995H1000" stroke="url(#gold)" stroke-width="4"/>
+ <path d="M320 990 0 1124M454 990 228 1200M579 990 599 1200M744 990 982 1200" stroke="#6d4a70" stroke-width="2"/>
+</g>
+<g id="festoon"></g>
+<g id="bride">
+ <!-- A loose veil stretches from the comb into the bay wind. -->
+ <path d="M787 409Q869 433 903 552T1118 748L1152 1146Q984 1078 833 788L717 511Z" fill="url(#veil)"/>
+ <path d="M798 422Q882 475 890 570T1061 785M805 443Q839 474 870 604T1059 892M836 578Q874 756 987 885M848 719Q939 959 1111 1007" fill="none" stroke="#ffdbc1" stroke-width="3" opacity=".53"/>
+ <path d="M784 408Q829 414 870 480T950 597T1110 662" fill="none" stroke="#fff1da" stroke-width="3"/>
+ <!-- Far shoulder, forearm and fingers against the earpiece. -->
+ <path fill="url(#skin)" d="M663 536Q631 551 621 587L601 671Q576 637 558 566L579 535Q583 525 576 525L558 542L572 503Q574 495 568 496L548 537L551 497Q551 486 545 491L536 536L532 504Q530 496 526 501L524 541L515 522Q510 516 508 523L516 559Q521 574 529 585Q528 672 574 728Q594 744 608 731L663 655Z"/>
+ <path fill="#ffb988" d="M539 582Q530 640 580 722Q551 698 537 642L528 583Z"/>
+ <!-- Fitted bodice, train, box pleats. -->
+ <path fill="url(#gown)" d="M638 568Q634 598 607 639Q592 667 619 689L645 735Q649 754 616 797Q583 830 574 886Q552 966 463 1028Q383 1082 222 1126L134 1179Q501 1129 752 1172L1117 1236Q908 1081 877 952Q851 842 776 786L728 733Q703 688 749 612L765 554Z"/>
+ <path d="M644 716Q641 760 602 815T553 963Q495 1015 458 1032L300 1113Q527 1033 594 939Q598 843 655 746M632 695Q708 723 732 708L751 747L651 754L661 799Q635 917 513 1070Q622 987 694 810Q698 905 631 1050Q685 984 734 841Q775 1043 878 1154L1061 1190Q898 1030 875 939Q867 867 743 751L738 729Z" fill="#5f427d" opacity=".45"/>
+ <path d="M653 765Q606 831 599 866M597 884Q586 962 482 1027M701 766Q673 889 631 914M790 849Q830 977 881 1034M646 795Q626 908 573 994" stroke="#ffe0c8" stroke-width="4" fill="none" opacity=".72"/>
+ <path d="M650 745Q694 731 739 730L754 752Q683 744 643 764Z" fill="#fff1c8"/>
+ <!-- Neck and three-quarter profile. -->
+ <path fill="url(#skin)" d="M639 432Q636 404 658 378Q701 322 759 371Q808 413 754 474L734 493Q725 512 747 527Q786 546 788 588L774 668Q761 704 743 717Q739 646 708 613L678 635Q649 603 632 609Q627 564 664 541Q689 526 686 493L667 491Q648 489 646 477L645 464L637 459L642 453L637 449L639 439L626 436Q621 433 625 429L640 410Z"/>
+ <path d="M641 412L624 431L638 436L638 447L643 451L638 457L646 462Q645 491 674 489L686 493Q686 525 660 543Q630 566 631 608" stroke="#ffcf90" stroke-width="3.3" fill="none"/>
+ <path d="M646 410Q665 407 674 418Q661 413 646 410M639 449Q651 453 657 449Q647 456 640 454M641 399Q658 388 678 405L657 397ZM684 491Q712 489 722 460L692 522Z" fill="#3e223c"/>
+ <path d="M642 407Q659 418 672 412Q665 424 642 407Z" fill="#28132c"/>
+ <path d="M644 436L653 431L653 435Z" fill="#8c4452"/>
+ <path d="M637 606Q646 588 675 596L700 613Q673 578 644 584" fill="#ffac82" opacity=".85"/>
+ <!-- Hair, swept chignon and loose strands. -->
+ <path d="M668 377Q639 394 632 410Q619 377 663 343Q726 298 785 344Q813 360 805 408Q793 457 739 488Q731 501 745 516Q719 504 719 466L700 428Q690 405 668 377Z" fill="url(#dark)"/>
+ <path d="M780 374Q803 353 828 378Q861 413 829 441Q803 463 779 438Q761 423 780 374" fill="#19102b"/>
+ <path d="M690 356Q677 395 715 426Q746 451 740 483Q797 423 782 384Q767 342 721 336M795 379Q819 386 826 417Q840 385 795 379" fill="#311d40"/>
+ <path d="M634 388Q660 338 720 333M654 373Q695 332 744 341M704 367Q728 420 778 414M721 377Q750 405 781 398M747 468Q782 439 785 422" stroke="#6e3956" stroke-width="3" fill="none"/>
+ <path d="M671 370Q610 384 616 440T583 493M658 352Q603 390 604 425T564 484M690 356Q732 375 764 353Q821 317 837 372M805 401Q875 382 866 453Q860 495 896 511M732 441Q786 479 766 520Q748 553 774 565" fill="none" stroke="#291735" stroke-width="3"/>
+ <path fill="#ef9174" d="M713 426Q699 407 693 423Q691 443 706 446Q715 440 713 426"/>
+ <circle cx="705" cy="443" r="5" fill="#fff3c7"/>
+ <path d="M705 444V472" stroke="#ffdda1" stroke-width="2"/>
+ <path d="M705 464l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1Z" fill="#ffcf64"/>
+ <use href="#spark" transform="translate(709 471) scale(.64)"/>
+ <path d="M784 413Q784 382 816 368M787 406L814 400M780 417L770 382" stroke="#ffe5b2" stroke-width="2" fill="none"/>
+ <g fill="#fff3d8"><circle cx="815" cy="370" r="5"/><circle cx="814" cy="399" r="6"/><circle cx="770" cy="383" r="4"/><circle cx="779" cy="415" r="7"/><circle cx="795" cy="402" r="5"/></g>
+ <!-- Near arm cradles a trailing ribbon. -->
+ <path d="M751 542Q787 554 784 592Q773 691 749 739Q732 775 695 784L579 799L557 818L543 830Q539 831 540 825L550 811L529 820Q523 823 523 818L544 803L525 809Q518 808 528 800L549 787L530 788Q523 785 530 782L568 773L675 735L698 721L710 593Q718 535 751 542Z" fill="url(#skin)"/>
+ <path d="M720 562Q683 609 685 647M636 553Q643 584 668 611" fill="none" stroke="#ffebca" stroke-width="6"/>
+ <path d="M725 553Q704 581 705 634L698 721L668 739L573 772" fill="none" stroke="#f9b083" stroke-width="3"/>
+ <path d="M576 766L590 806M583 764L597 804" stroke="#ffcf8c" stroke-width="4"/>
+ <path d="M549 797Q485 810 497 879Q512 929 466 981Q517 942 512 870Q502 819 549 797M549 797Q517 855 554 943L569 972Q533 856 549 797" fill="#ffd2bb"/>
+ <use href="#spark" transform="translate(589 776) scale(.9)"/>
+</g>
+<g id="groom" visibility="hidden">
+ <path d="M631 496L629 450Q576 351 666 322Q744 288 777 374L775 400L793 429L778 434L775 472Q775 496 740 493L737 549L640 573Z" fill="url(#skin)"/>
+ <path d="M623 471Q548 420 592 337Q634 300 697 309Q754 315 787 300Q820 371 751 366Q676 359 685 430L669 419Q639 411 654 449L634 479Z" fill="#15112b"/>
+ <path d="M597 349Q632 322 688 325T788 312M669 363Q742 344 761 354" fill="none" stroke="#633553" stroke-width="6"/>
+ <path d="M732 397L772 400L750 391M744 408L772 412L759 418M778 451L750 454L775 456M629 475Q664 463 666 447L731 476L773 470Q779 505 732 501Z" fill="#291732"/>
+ <path d="M534 992L603 496L723 531L827 773L854 1053Z" fill="#ffdfc0"/>
+ <path d="M604 467L724 527L676 593L594 527ZM719 522L743 497L768 568Z" fill="#dc94a0"/>
+ <path d="M679 522L714 537L751 519L762 574L720 556L683 579Z" fill="#1a102a"/>
+ <path d="M604 473L660 555L794 898L763 546L841 645L946 1217L336 1200L427 664Q430 597 488 567L565 528Z" fill="url(#dark)"/>
+ <path d="M597 477L510 608L582 623L552 668L784 885ZM763 550L797 660L775 665L815 706L788 865Z" fill="#38204d"/>
+ <path d="M599 473L661 559L775 843M762 557L788 838" fill="none" stroke="#a45673" stroke-width="4"/>
+ <path d="M898 872L816 640L871 623L981 887Q1013 1029 904 1018Q829 1006 782 918Z" fill="url(#dark)"/>
+ <path d="M855 665L800 579Q760 550 776 534L826 561L832 541L789 511Q773 497 799 501L857 530L878 563L907 633Z" fill="url(#skin)"/>
+ <path d="M807 671L890 624L903 645L824 691Z" fill="#ffe1c9"/>
+ <path d="M863 407V528M811 530H891M819 360H903L885 426Q859 453 836 425Z" stroke="#ffdeb7" fill="none" stroke-width="4"/>
+ <path d="M835 420L830 399H888L881 420Q860 445 835 420" fill="#f99561"/>
+ <use href="#spark" transform="translate(899 359) scale(1.5)"/>
+ <g transform="translate(589 639)"><path d="M0 82L8 0M2 65L36 17" fill="none" stroke="#798d92" stroke-width="10"/><circle r="26" fill="#fca787"/><circle cx="-5" cy="-9" r="19" fill="#ffd9a9"/><circle cx="4" cy="1" r="12" fill="#d46f76"/></g>
+</g>
+<g id="booth" visibility="hidden">
+ <path d="M342 -30L345 770M893 -10V811M0 517H1111" stroke="#1a112d" stroke-width="16"/>
+ <path d="M-20 893L1121 668V1260H-20Z" fill="url(#dark)"/>
+ <path d="M-10 917L1111 685M-10 991L1111 762M-10 1139L1111 896" stroke="#764366" stroke-width="4"/>
+ <g transform="translate(714 483)">
+   <circle r="177" fill="#211630" stroke="url(#gold)" stroke-width="12"/>
+   <circle r="158" fill="#ffc58f" stroke="#774051" stroke-width="5"/>
+   <circle r="138" stroke="#63344b" fill="none" stroke-width="14" stroke-dasharray="4.2 68.05" transform="rotate(-1)"/>
+   <path d="M-40 -119L0 0L-8 -95" stroke="#201127" stroke-width="11" fill="none" stroke-linecap="round"/>
+   <circle r="36" fill="#562443"/><circle r="28" fill="#0e122d"/><circle r="19" fill="#423c72"/><circle r="13" fill="#141327"/><circle cx="-9" cy="-8" r="6" fill="#fff5dc"/>
+   <circle cx="0" cy="85" r="10" fill="#ff3728"/><use href="#bulb" x="0" y="85"/>
+ </g>
+ <g transform="translate(120 683) rotate(-11)">
+   <rect width="370" height="184" rx="10" fill="#17112b" stroke="#694965" stroke-width="4"/>
+   <rect x="21" y="21" width="328" height="142" fill="url(#glass)"/>
+   <path d="M21 145L121 118L143 136L205 117L251 88L349 131V163H21Z" fill="#352044"/>
+   <path d="M31 27V151M338 27V151M91 21V163M256 21V163" stroke-width="2" stroke="#ffddad"/>
+ </g>
+ <g id="desk"></g>
+</g>
+<g id="lift" visibility="hidden">
+ <path d="M0 0H1000V1200H0Z" fill="url(#dark)"/>
+ <path d="M0 20L950 197V1100L0 1300Z" fill="#322043"/>
+ <path d="M184 1016V232L901 302V918L714 898V325L280 300V997Z" fill="url(#gold)" opacity=".45"/>
+ <path d="M203 1024V252L876 317V933L845 928V339L243 285V1024Z" fill="#1b102a"/>
+ <path d="M249 1004V303L867 354V900Z" fill="url(#glass)"/>
+ <path d="M287 202L400 226V1013L287 1018ZM643 235L922 286V963L643 1003Z" fill="url(#dark)" stroke="url(#gold)" stroke-width="7"/>
+ <path d="M303 209V991M333 215V991M676 244V997M702 246V981M858 274V963M892 282V960" stroke="#cf846d" stroke-width="4"/>
+ <path d="M601 285L864 367V893L732 933L614 681Z" fill="#c07e94" opacity=".14"/>
+ <g transform="translate(762 420)"><circle r="79" fill="#17112d" stroke="url(#gold)" stroke-width="6"/><circle r="61" fill="#080d24"/><circle r="43" fill="#382450"/><circle r="28" fill="#100f25"/><circle cx="-12" cy="-13" r="9" fill="#8bb4dc"/><circle cy="36" r="7" fill="#ff6045"/><use href="#bulb" transform="translate(0 36) scale(1.25)"/></g>
+ <path d="M440 995V788Q440 749 478 716L491 683Q451 650 475 599Q513 532 569 598L575 649L589 669L578 675Q580 714 540 711L550 733Q606 744 631 812L769 1023Z" fill="#1d1537"/>
+ <path d="M470 634Q480 599 524 591Q488 568 468 604M490 716Q419 739 421 907L389 970L459 893L459 777Z" fill="#ffdbb5"/>
+ <use href="#spark" x="540" y="678"/>
+</g>
+<g id="ball" visibility="hidden">
+ <path d="M711 -20V307" stroke="#191233" stroke-width="8"/>
+ <circle cx="709" cy="477" r="172" fill="url(#glass)"/>
+ <circle cx="709" cy="477" r="171" fill="url(#tiles)"/>
+ <path d="M578 370Q782 364 856 520M552 516Q733 490 781 631M701 308Q582 422 642 632M764 322Q856 467 734 645" stroke="#311a53" fill="none" stroke-width="5" opacity=".52"/>
+ <use href="#spark" transform="translate(599 389) scale(2.8)"/><use href="#spark" transform="translate(772 589) scale(2.3)"/><use href="#spark" x="755" y="419"/>
+ <path d="M-20 852L1000 825V1222H-20Z" fill="url(#dark)"/>
+ <g id="dots"></g>
+ <path d="M34 0L163 790M968 0L903 850M32 842L912 806M0 590L1000 590" stroke="#271532" stroke-width="12" fill="none" opacity=".75"/>
+</g>
+<g id="taxi" visibility="hidden">
+ <path d="M-20 724H1030V1260H-20Z" fill="url(#dark)"/>
+ <path d="M0 768L1000 741M0 880L1045 806M0 1121L1123 932" stroke="#a4798c" stroke-width="7"/>
+ <path d="M730 760V362Q736 283 830 323L880 353" fill="none" stroke="#221836" stroke-width="17"/>
+ <path d="M806 342L929 384Q926 310 872 310Q828 308 806 342Z" fill="#27142f"/>
+ <ellipse cx="860" cy="361" rx="45" ry="10" transform="rotate(19 860 361)" fill="#fff2c5"/>
+ <use href="#bulb" transform="translate(848 371) scale(4)"/>
+ <path d="M880 367L578 907L982 883L903 378Z" fill="#ffca8d" opacity=".18"/>
+ <g transform="translate(167 594) rotate(-3)">
+  <path d="M-30 233Q-12 189 118 167L287 62L549 60Q584 62 602 86L672 164L784 183Q816 204 811 275L782 306H-33Z" fill="url(#gold)"/>
+  <path d="M164 166L297 76L404 75L394 163ZM432 164L436 75L558 77L632 158Z" fill="#251737"/>
+  <path d="M195 158L306 87L387 83L299 147ZM448 143V84L524 84Z" fill="#584777"/>
+  <path d="M1 250H774M409 167V266M653 165V272" stroke="#693358" stroke-width="4"/>
+  <path d="M32 215H709" stroke="#251734" stroke-dasharray="14 14" stroke-width="15"/>
+  <path d="M374 57L382 21L467 22L483 57Z" fill="#ffeeb2"/>
+  <g fill="#12102a" stroke="#53334b" stroke-width="12"><circle cx="136" cy="296" r="73"/><circle cx="674" cy="296" r="73"/></g>
+  <g fill="#805780"><circle cx="136" cy="296" r="38"/><circle cx="674" cy="296" r="38"/></g>
+  <use href="#bulb" transform="translate(14 223) scale(3.9)"/>
+ </g>
+</g>
+<g id="birds" visibility="hidden"><use href="#swallow" x="645" y="451"/><use href="#swallow" transform="translate(747 405) scale(.6)"/><use href="#swallow" transform="translate(765 508) scale(1.35)"/><use href="#swallow" transform="translate(656 561) scale(.54)"/></g>
+<g id="foliage"><use href="#garden" transform="translate(-34 803) scale(-1.3 1.3)"/><use href="#garden" transform="translate(1015 727) scale(1.1)"/></g>
+</g>
+<rect x="0" y="0" width="1000" height="1200" filter="url(#grain)" opacity=".105" style="mix-blend-mode:screen"/>
+</svg>
+<div id="titleBlock"><p id="by">A story by Rain</p><h1 id="title">Last <span>Dance</span></h1></div>
+<figcaption id="feed"><b id="camera"></b><span id="place"></span></figcaption>
+</figure>
+<section id="panel" aria-label="Interactive story">
+<nav aria-label="Reading controls">
+<button id="undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5-6 6 6 6M4 11h10q6 0 6 5v3"/></svg>Back</button>
+<button id="font" aria-label="Larger type" title="Larger type" aria-pressed="false">Aa</button>
+<button id="restart" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 2 8"/></svg>Restart</button>
+</nav>
+<article id="story">
+<div id="meta"><span id="moment"></span><i></i><span id="beat"></span></div>
+<h2 id="line" tabindex="-1" aria-describedby="meta"></h2>
+<div id="prose"></div>
+<div id="choices" role="group" aria-label="Choose what happens"></div>
+</article>
+<footer><span id="trail" aria-hidden="true"></span><span id="help"></span></footer>
+</section>
+</main>
+<script>
+"use strict";
+// A path is the sequence of left (0) and right (1) branches taken so far.
+const scenes = {
+  "": [
+    "roof", "“June, can you lose me for sixty seconds?”",
+    "The bride is whispering in your headset. On Camera One she’s waving to the crowd.",
+    "At midnight Kit marries Theo on live TV. You’re directing the wedding.",
+    "She still wears the little gold star you gave her. The ring came back in the mail.",
+    ["Talk to Kit on a private line", "Check the producer’s cue sheet"]
+  ],
+  "0": [
+    "kit", "“They want me to kiss you.”",
+    "Kit turns her back to the crowd. “There’s a camera in your booth. I’m supposed to run in, kiss you and let Theo catch us. They just told me.”",
+    "“What do you want?”",
+    "“A minute to get to the freight lift. And if you still love me, come down in it.”",
+    ["Ask Theo to buy you a minute", "Send Sal, your camera lead, to the lift"]
+  ],
+  "1": [
+    "booth", "They’ve scripted your kiss.",
+    "A new page drops into the running order. You save a copy before the producer can pull it.",
+    "11:59 — Bride runs to June. Take booth camera. Hold on kiss until Theo walks in.",
+    "There’s a lens in the clock above your desk. You cover it with tape. How long has Kit known?",
+    ["Ask Theo who wrote the kiss", "Have Sal find Kit a way off camera"]
+  ],
+  "00": [
+    "theo", "“I’m good for a minute.”",
+    "Theo taps a spoon against his glass. “I said I’d play the fool. They swore you both knew.”",
+    "He looks straight into your lens. “I can toast her all the way to the street. Or give me a live mic and I’ll tell them what I just told you.”",
+    "Kit has one foot in the lift.",
+    ["Cue his toast and run to Kit", "Stay at the desk for Theo’s confession"]
+  ],
+  "01": [
+    "lift", "“June. They wired the lift.”",
+    "Sal tilts her camera. In the brass above the doors you spot the red pinprick of another lens.",
+    "“Pull the feed and they’ll know it was you,” Sal says. “I can get Kit down the kitchen stairs instead. Room for one in the laundry cart.”",
+    "Kit’s laugh comes down the wire. You’d forgotten the snort at the end.",
+    ["Kill the feed and take the lift together", "Keep the show live while Sal wheels Kit out"]
+  ],
+  "10": [
+    "theo", "“I wrote that bit.”",
+    "Theo ducks behind a pillar. “They were going to cancel the special. I pitched a twist. I gave them your name.”",
+    "“And Kit?”",
+    "“She thinks it was the producer’s idea.” He covers his lapel mic. “Let me tell her before you put that page on screen.”",
+    ["Show the cue sheet on live TV", "Give him one minute off air with Kit"]
+  ],
+  "11": [
+    "kit", "“She wants to see the page.”",
+    "Sal finds Kit on the fire escape, picking rice out of her eyelashes. You send the screenshot to Sal’s phone.",
+    "Kit reads it twice. “I told them about you in a fitting. I thought we were just talking.”",
+    "She looks up. “I’d like to direct the last minute. Can I?”",
+    ["Give Kit the live feed", "Protect her exit with a minute of old footage"]
+  ],
+  "000": [
+    "lift", "“To my remarkable wife,” Theo begins.",
+    "Your assistant takes the desk. As the doors close, Kit drapes her veil over a little lens in the ceiling.",
+    "Kit’s fingers find yours. “When I said come with me, I meant tonight. I don’t know about tomorrow.”",
+    "As she leans into you, the little star catches on your collar. Once, you’d have called that a sign.",
+    ["Ask for tomorrow anyway", "Offer her a ride home, nothing more"]
+  ],
+  "001": [
+    "floor", "“Nobody’s going to kiss anybody.”",
+    "Theo names the producer. He names himself. For once, the audience gets the whole story.",
+    "You watch Kit go down alone on the security monitor. At the street door she turns and waves at the camera.",
+    "Your phone lights up. “I waited six floors for you to change your mind.”",
+    ["Text her the address of your old diner", "Tell her why you stayed"]
+  ],
+  "010": [
+    "lift", "The lift goes dark.",
+    "You pull the lift’s video lead and make it through the doors sideways. Your phone buzzes. The producer has dropped you from tomorrow’s call sheet.",
+    "Kit presses the lobby button with her knuckle. “You just lost your job for me.”",
+    "“I lost it for me.”",
+    ["Kiss her when she leans in", "Ask for the real reason she left you"]
+  ],
+  "011": [
+    "floor", "A shoe drops out of the laundry.",
+    "Sal keeps rolling the cart. On air, you follow the shoe. A flower girl picks it up and recruits half the ballroom to hunt for its owner.",
+    "By the time they get to the kitchens, Kit is three blocks away and you’ve been offered a job directing the reunion.",
+    ["Take it on condition Kit gets the final cut", "Turn it down and ask Sal for a favor"]
+  ],
+  "100": [
+    "booth", "The page fills every screen.",
+    "Including the one above the cake. Kit reads her cue along with the rest of the country.",
+    "She takes off the star. Your producer is pounding on the locked door. “Run the tape of Theo pitching it,” he shouts. “He sold us the whole thing.”",
+    "On your monitor Kit mouths one word. Enough.",
+    ["Roll the tape and clear your name", "Listen to Kit and cut to black"]
+  ],
+  "101": [
+    "roof", "You hold on the skyline.",
+    "Through the glass you see Theo confess. Kit takes his face in her hands. For one wild second you think she’s going to forgive him.",
+    "She takes out his earpiece. Now he can’t hear the producer.",
+    "“June,” she says into his mic. “How do we end this?”",
+    ["Offer them one unscripted dance", "Take the blame for a technical fault"]
+  ],
+  "110": [
+    "kit", "“Camera One, find the women in blue.”",
+    "Kit’s three aunts have been sitting in the back row since four. Their first time in the city. The show cut them from the rehearsal.",
+    "“We’re going to dance,” Kit says. “June, put it on the big screen. Then you can let the folks at home see it too. If you like.”",
+    ["Broadcast the dance in one unbroken shot", "Keep it inside the ballroom"]
+  ],
+  "111": [
+    "booth", "It’s a beautiful fake.",
+    "“Go,” you tell Kit, and roll the dress rehearsal. Theo smiles. Kit walks down the aisle again. Outside, Sal flags a cab for the real bride.",
+    "Then the director in you spots it. The clock on the wall says three in the afternoon.",
+    "Your assistant reaches for the zoom. “I can crop that out.”",
+    ["Leave the clock in plain sight", "Hide the clock and get Kit clear"]
+  ]
+};
+const endings = {
+  "0000": [
+    "dawn", "Breakfast for two",
+    "“Tomorrow’s in about eight seconds,” Kit says. “How about pancakes?”",
+    "She orders coffee for you out of habit. You’ve taken it black since she left. She slides the little jug of cream back to her side.",
+    "“All right,” she says. “What else have I missed?”"
+  ],
+  "0001": [
+    "street", "The long way home",
+    "You drive the long way because her dress takes up the passenger seat and she wants to talk to you from the back like a movie star.",
+    "At her door she hands you a twenty. For a tip, she says. On the back she’s drawn a very bad map to her new apartment.",
+    "You keep it in the glove box for a year before you use it."
+  ],
+  "0010": [
+    "dawn", "Table six",
+    "Kit gets there first. She’s changed into a cab driver’s softball jersey. A slice of pie is waiting on your side of the booth.",
+    "“I’d like to start with something true,” you say.",
+    "“Okay.” She pushes the pie across. “That was my second piece.”"
+  ],
+  "0011": [
+    "floor", "On the record",
+    "“If I’d gone with you, they’d have sold our escape as the ending.”",
+    "Your message sits unread until Tuesday. By then the network has pulled the special and Theo has sent you a little silver spoon.",
+    "Kit finally writes back. “I know. I still wish you’d come.”"
+  ],
+  "0100": [
+    "street", "Between floors",
+    "She tastes like the peppermint she used to chew before a take. The lift dings. Neither of you moves.",
+    "Months later, the network offers a small fortune for footage of that kiss.",
+    "You frame the offer next to the only picture you have of that night. Two pairs of feet in a lobby photo booth."
+  ],
+  "0101": [
+    "dawn", "The missing scene",
+    "“You kept asking me to do things again so you could get a better shot.”",
+    "You remember her birthday. You made her walk into her own surprise party twice.",
+    "At the curb she takes your hand. A blue heron lands on the hood of a cab and you both stand there until it flies away."
+  ],
+  "0110": [
+    "booth", "Final cut",
+    "Kit sends the reunion back eleven minutes short. Every mention of you is gone.",
+    "The network screams. You deliver her cut.",
+    "In the mail, a week later, comes a drive marked ELEVEN MINUTES. Just inside the envelope she’s written, “I thought we could watch them together.”"
+  ],
+  "0111": [
+    "street", "Lost property",
+    "Sal gets the shoe back. You post it to Kit in a box big enough for a refrigerator, because that’s the only box left on the loading dock.",
+    "A month later the box comes back. Inside it is a pair of battered roller skates and a note.",
+    "“Thursday. Couples skate. I’ll be the one with two shoes.”"
+  ],
+  "1000": [
+    "booth", "The correction",
+    "On tape, Theo says you’ll do anything for Kit. Off camera the producer asks if you know. “Of course not,” Theo says. “You want real tears, right?”",
+    "The network clears you in a statement. Kit never speaks to you again.",
+    "You see her mouth that one word every year when they rerun the clip."
+  ],
+  "1001": [
+    "floor", "One clean cut",
+    "For the last minute of your career in live television, you broadcast absolute black.",
+    "The wedding is off. The clip of the page goes everywhere. For weeks strangers ask you if you would have kissed her.",
+    "Years later, on your first date, your future wife asks a better question. “Did you want to?”"
+  ],
+  "1010": [
+    "theo", "One last dance",
+    "Theo holds out his hand. Kit takes it. They do the awkward little shuffle of two people at a school dance, leaving a foot of air between them.",
+    "When the clock strikes twelve she gives him back his ring.",
+    "This time you’re close enough to see how much it costs her."
+  ],
+  "1011": [
+    "street", "Technical difficulties",
+    "You put up the station card. In your incident report you write, “Failure to establish a connection.”",
+    "Theo goes home with his mother. Kit walks you to the bus stop. Neither of you has a job in the morning.",
+    "She reads your report over your shoulder and asks for a pen. Under the last line she adds, “Intermittent.”"
+  ],
+  "1100": [
+    "floor", "The fourth aunt",
+    "The youngest aunt hauls Theo’s mother onto the floor. Kit laughs so hard she has to sit down. You let the camera run.",
+    "They cancel the wedding. By spring the four women have a Saturday dance show.",
+    "Every Saturday at five, Kit brings you coffee in the booth. She knocks first."
+  ],
+  "1101": [
+    "kit", "For the room",
+    "The country gets a shot of the moon. In the ballroom, three women in blue bustle Kit out of her veil and into a circle.",
+    "At midnight she holds out a hand to the dark glass of your booth.",
+    "For the first time in your life you walk into a shot without checking how you look."
+  ],
+  "1110": [
+    "dawn", "Three in the afternoon",
+    "A night nurse spots the clock. By dawn a thousand strangers have picked the special apart, frame by frame.",
+    "You give Kit the saved page to tell the rest herself. She sells the story and buys a tiny cinema by the sea.",
+    "There’s a clock over the box office. It’s always three."
+  ],
+  "1111": [
+    "street", "Out of frame",
+    "You crop the clock. The cab makes the bridge. At midnight, instead of vows, you roll credits over an empty aisle.",
+    "For years people argue about the exact second Kit slipped away. Even you get it wrong.",
+    "She sent Sal a postcard from Lisbon. On the back she wrote, “I left him at the rehearsal.”"
+  ]
+};
+const el = id => document.getElementById(id);
+const append = (parent, tag, attrs) => {
+  const element = document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const [key,val] of Object.entries(attrs))element.setAttribute(key,val);
+  el(parent).appendChild(element);
+};
+let seed = 18;
+function rand(n=1){seed = (seed * 16807) % 2147483647; return seed / 2147483647 * n}
+for(let i=0; i<206; i++)append("stars","circle",{cx:rand(1000),cy:rand(595),r:rand(1.75)+.4,fill:"#fff1dd",opacity:.24+rand(.65)});
+for(const [x,y] of [[131,132],[694,183],[390,423],[480,319],[849,278],[239,524],[578,498],[848,100],[521,81]])append("stars","use",{href:"#spark",transform:"translate("+x+" "+y+") scale("+(.45+rand(.55))+")"});
+for(let layer=0;layer<3;layer++){
+  for(let x=-10;x<1000;){
+    const width = 12+rand(51), top = 660 + layer*30 - rand(136);
+    const props={x,y:top,width,height:740-top};
+    append("towers","rect",{...props,fill:["#754370","#573661","#37254f"][layer]});
+    if(rand()>.66)append("towers","rect",{x:x+width/2,y:top-32,width:2,height:33,fill:"#503056"});
+    append("towers","rect",{...props,fill:"url(#lights)",opacity:.3+rand(.53)});
+    x+=width+rand(7);
+  }
+}
+for(let i=0;i<245;i++){
+  const x=rand(1000);
+  append("waves","rect",{x,y:738+rand(215),width:rand(40)+4,height:rand(3)+1,fill:Math.abs(x-680)<106?"#ffd795":rand()<.48?"#d59db1":"#8abbd4",opacity:rand(.76)});
+}
+for(const [x,y,next,end,n] of [[0,424,546,460,9],[460,546,583,304,7],[764,583,411,258,6]]){
+  const dip=x===0?60:42;
+  append("festoon","path",{d:"M"+x+" "+y+" q"+end/2+" "+((next-y)/2+2*dip)+" "+end+" "+(next-y),fill:"none",stroke:"#281932","stroke-width":3});
+  for(let i=0;i<n;i++){
+    const u=i/n;
+    append("festoon","use",{href:"#bulb",x:x+u*end,y:y+(next-y)*u+4*dip*u*(1-u)+4});
+  }
+}
+for(let i=0;i<50;i++){
+  append("desk","rect",{x:130+i%10*73,y:941+Math.floor(i/10)*38-i%10*14,width:51,height:22,rx:4,transform:"skewX(-3)",fill:["#685881","#4c4376","#ff8867","#8bc9d5","#514572"][Math.floor(rand(5))]});
+}
+for(let i=0;i<100;i++)append("dots","ellipse",{cx:rand(1000),cy:842+rand(322),rx:7+rand(12),ry:2+rand(4),fill:["#ec9fae","#feccad","#9cb3fe"][i%3],opacity:rand(.64)});
+const feeds = {
+  roof:["Cam 01","Rooftop",["bride","rail","foliage","festoon"]],
+  kit:["Cam 03","Close-up",["bride","rail","festoon"]],
+  theo:["Cam 02","Ballroom",["groom","rail","foliage","festoon"]],
+  lift:["Cam 06","Freight lift",["lift"]],
+  booth:["Cam 07","Control booth",["booth"]],
+  floor:["Cam 04","Dance floor",["ball","festoon","foliage"]],
+  street:["Exterior","The avenue",["taxi"]],
+  dawn:["Exterior","The bay",["day","birds","rail","foliage"]]
+};
+const layers = new Set(Object.values(feeds).flatMap(feed=>feed[2]));
+function reframe(){
+  const {width,height}=el("art").getBoundingClientRect();
+  const aspect=width/height;
+  const sourceWidth=Math.min(1000,aspect*1200);
+  const sourceHeight=sourceWidth/aspect;
+  const top=Math.max(0,Math.min(1200-sourceHeight,552-sourceHeight*.5));
+  const left=(1000-sourceWidth)*.47;
+  el("poster").setAttribute("viewBox",[left,top,sourceWidth,Math.min(1200,sourceHeight)].join(" "));
+  el("poster").setAttribute("preserveAspectRatio","xMidYMid slice");
+}
+window.addEventListener("resize",reframe);
+function frame(shot,final){
+  const [camera,place,visible]=feeds[shot];
+  el("camera").textContent=final?"Afterward":camera;
+  el("place").textContent=place;
+  el("art").dataset.shot=shot;
+  el("art").classList.toggle("final",final);
+  for(const layer of layers)el(layer).setAttribute("visibility",visible.includes(layer)?"visible":"hidden");
+  el("world").setAttribute("transform",shot==="kit"?"translate(-234 -99) scale(1.42)":"");
+  reframe();
+}
+let route="",previous=null;
+const arrow='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>';
+const restart = () => {if(route){previous=route;route="";draw()}};
+const stepBack = () => {
+  if(route)route=route.slice(0,-1);
+  else if(previous!==null){route=previous;previous=null}
+  else return;
+  draw();
+};
+el("restart").onclick=restart;
+el("undo").onclick=stepBack;
+el("font").onclick=()=>el("font").setAttribute("aria-pressed",String(el("panel").classList.toggle("large")));
+function draw(initial=false){
+  const final = Object.hasOwn(endings,route);
+  const n=route.length;
+  const [shot,line,...paragraphs]=(final?endings:scenes)[route];
+  const labels=final?["Try another ending","Start over"]:paragraphs.pop();
+  frame(shot,final);
+  el("undo").disabled=!route&&previous===null;
+  el("undo").lastChild.textContent=!route&&previous!==null?"Restore run":"Back";
+  el("restart").disabled=!route;
+  el("moment").textContent=final?"The end":"11:"+(56+n)+" PM";
+  el("beat").textContent=final?"Ending "+String(parseInt(route,2)+1).padStart(2,"0")+" / 16":"Choice "+(n+1)+" / 4";
+  el("help").textContent=final?"Your choices led here.":"No timer. Choose at your own pace.";
+  el("trail").replaceChildren();
+  for(let i=0;i<4;i++){
+    const tick=document.createElement("i");
+    tick.className=i<n?"done":i===n?"now":"";
+    el("trail").appendChild(tick);
+  }
+  el("line").textContent=line;
+  el("prose").replaceChildren();
+  for(const text of paragraphs){
+    const para=document.createElement("p");
+    para.textContent=text;
+    if(text.startsWith("11:59"))para.className="cue";
+    el("prose").appendChild(para);
+  }
+  el("choices").replaceChildren();
+  labels.forEach((label,index)=>{
+    const button=document.createElement("button");
+    button.setAttribute("aria-keyshortcuts",index?"B":"A");
+    button.innerHTML='<span aria-hidden="true">'+(index?"B":"A")+'</span>'+label+arrow;
+    button.onclick=final?(index?restart:stepBack):()=>{route+=index;draw()};
+    el("choices").appendChild(button);
+  });
+  if(!initial){
+    el("story").classList.remove("enter");
+    void el("story").offsetWidth;
+    el("story").classList.add("enter");
+    window.scrollTo(0,0);
+    el("line").focus({preventScroll:true});
+  }
+}
+document.addEventListener("keydown",event=>{
+  if(event.repeat||event.altKey||event.ctrlKey||event.metaKey||event.isComposing)return;
+  const index=["a","b"].indexOf(event.key.toLowerCase());
+  if(index!==-1)el("choices").children[index].click();
+});
+draw(true);
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Flight 72 · A science fact-check by Rain</title>
+<style>
+:root{color-scheme:dark;--bg:#080f20;--paper:#0f1b34;--ink:#f5f8ff;--muted:#b4bfd9;--rule:#2b3c5d;--cyan:#78ebed;--violet:#c0adff;--peach:#ffb79f}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.44 system-ui,-apple-system,sans-serif}
+main{width:min(94%,930px);margin:auto;padding:28px 16px}
+header,footer,.strip{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--rule);padding-bottom:14px}
+.tag,.count,time,.num{font:600 11px/1.45 ui-monospace,Menlo,monospace;letter-spacing:.11em;text-transform:uppercase}
+.tag,.num{color:var(--cyan)}
+time,.count{color:var(--muted)}
+.hero{display:grid;grid-template-columns:1fr 225px;align-items:center;gap:10px;margin:18px 0}
+.hero svg{width:100%;display:block}
+h1,p,h2,h3{margin:0}
+h1{font:normal clamp(35px,5.8vw,59px)/1.06 Georgia,serif;letter-spacing:-.04em;margin:9px 0 13px;text-wrap:balance}
+h2{font-size:19px;letter-spacing:-.02em}
+h3{font-size:15px;line-height:1.35}
+.deck{color:var(--muted);max-width:50ch}
+strong{color:var(--ink)}
+.copy{border:1px solid var(--rule);background:var(--paper);border-radius:14px;padding:19px 24px 22px}
+fieldset{position:relative;margin:0;padding:0;border:0;min-width:0}
+legend{position:absolute;clip-path:inset(100%)}
+input{position:absolute;opacity:0;width:1px;height:1px}
+label{display:inline-block;cursor:pointer;color:var(--muted);font-size:13px;font-weight:600;min-height:36px;padding:8px 13px;border:1px solid var(--rule);border-radius:8px}
+#edit:checked+label{color:var(--cyan);border-color:var(--cyan)}
+#draft:checked+label{color:var(--peach);border-color:var(--peach)}
+input:focus-visible+label,a:focus-visible{outline:3px solid var(--violet);outline-offset:4px}
+label:hover{color:var(--ink)}
+.version{font:normal clamp(18px,2.55vw,23px)/1.42 Georgia,serif;letter-spacing:.003em;padding-top:13px}
+#edit:checked~.before,#draft:checked~.after{display:none}
+em{font-style:normal;color:var(--cyan);border-bottom:1px dotted currentColor}
+.before em{color:var(--peach)}
+.strip{margin:26px 0 8px}
+ol{padding:0;list-style:none;margin:0}
+li{border-top:1px solid var(--rule);display:grid;grid-template-columns:24px minmax(130px,1fr) 2.4fr 144px;gap:14px;padding:14px 0;align-items:baseline;font-size:14px}
+li p,footer{color:var(--muted)}
+a{color:var(--violet);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--ink)}
+li a{font-size:13px;font-weight:600}
+small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.change{color:var(--peach)}
+footer{font-size:12px;line-height:1.55;border-top:1px solid var(--rule);padding-top:13px}
+@media(max-width:720px){
+main{padding:18px 9px;width:95%}.hero{grid-template-columns:1fr 132px}.copy{padding:16px}
+li{grid-template-columns:23px 1fr;gap:6px}li p,li a{grid-column:2}small{display:inline;margin-left:7px}
+}
+@media(max-width:510px){
+.hero{display:block;position:relative;margin:26px 0 18px}.hero svg{position:absolute;width:92px;right:0;top:-15px}
+h1{max-width:calc(100% - 98px);font-size:35px}.tag,.count,time{font-size:10px}.deck{font-size:15px}
+header,footer,.strip{gap:6px}.strip{margin-top:22px}.version{font-size:19px}
+}
+@media(max-width:363px){.hero svg{display:none}h1{max-width:none}.copy{padding:13px}label{padding:8px 9px}}
+@media print{
+@page{size:letter;margin:13mm}
+:root{color-scheme:light;--bg:#fff;--paper:#fff;--ink:#121a2e;--muted:#37415b;--cyan:#065f64;--violet:#413470;--rule:#a6b0be;--peach:#922f1f}
+main{padding:0;width:100%}.hero{display:block;margin:14px 0}.hero svg,fieldset>label,fieldset>input{display:none}
+h1{font-size:31px;margin:5px 0}body,.deck{font-size:13px}.copy{padding:12px}
+.version{font-size:16px;padding-top:0}fieldset .version{display:block!important}
+.before:before,.after:before{display:block;font:600 11px/1.5 system-ui}
+.before:before{content:"Invented draft"}.after:before{content:"Suggested edit";margin-top:8px}
+.strip{margin:14px 0 6px}li{grid-template-columns:20px 125px 1fr 133px;gap:10px;padding:10px 0;font-size:12px;break-inside:avoid}
+li p,li a{grid-column:auto}h3,li a{font-size:12px}small{display:block;margin-left:0;font-size:11px}footer{font-size:11px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span class="tag">Rain &nbsp; / &nbsp; Science fact-check</span><time datetime="2026-12-29">Checked 29 Dec 2026</time></header>
+<div class="hero">
+<div>
+<div class="tag">Flight 72 &nbsp; · &nbsp; Mars</div>
+<h1>When did Ingenuity last fly?</h1>
+<p class="deck">A week separates the helicopter’s final flight from NASA’s announcement. Which date belongs in the story?</p>
+</div>
+<svg viewBox="0 0 230 165" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="sun" cx="35%" cy="4%" r="93%"><stop stop-color="#ffd0a9"/><stop offset=".43" stop-color="#cd705c"/><stop offset=".78" stop-color="#643f68"/><stop offset="1" stop-color="#281f48"/></radialGradient>
+<clipPath id="rim"><circle cx="114" cy="83" r="68"/></clipPath>
+</defs>
+<circle cx="114" cy="83" r="78" fill="none" stroke="#3a3861" stroke-dasharray="1 5"/>
+<g clip-path="url(#rim)"><circle cx="114" cy="83" r="68" fill="url(#sun)"/>
+<path fill="#6d3c58" opacity=".35" d="M35 81L76 71 100 74 136 54 153 58 171 47 201 55V160H20Z"/>
+<path fill="#48294b" opacity=".6" d="M30 83L64 93 98 89 114 97 133 94 158 108 190 97V160H19Z"/>
+<path fill="#191836" opacity=".7" d="M40 116L76 104 126 122 149 118 190 129V169H40Z"/>
+<g stroke="#ffe3d2" fill="none" opacity=".35"><path d="M29 70Q69 60 86 64T136 51T206 39M30 76Q69 66 86 70T136 57T206 45M39 103Q67 90 94 99T146 109T194 111"/></g>
+</g>
+<ellipse cx="114" cy="84" rx="111" ry="29" transform="rotate(-25 114 84)" stroke="#baa5ff" stroke-width="1" opacity=".75" fill="none" stroke-dasharray="2 5"/>
+<circle cx="210" cy="36" r="3" fill="#78ebed"/><circle cx="23" cy="137" r="2" fill="#78ebed"/>
+<g transform="translate(108 76) rotate(-7)" fill="none" stroke="#08102a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0-24V7M-23-24H23M-46-14H46M-40-6H40M-9 15L-25 29M9 15L25 29M-4 16L-9 32M4 16L9 32"/>
+<rect x="-11" y="3" width="22" height="14" rx="1" fill="#17203f"/><path stroke="#8ce7e8" stroke-width="2" d="M-6 7H3"/>
+</g>
+</svg>
+</div>
+<section class="copy" aria-label="Compare the draft and the edit">
+<fieldset>
+<legend>Choose a version of the passage</legend>
+<input type="radio" name="version" id="edit" checked><label for="edit">Suggested edit</label>
+<input type="radio" name="version" id="draft"><label for="draft">Invented draft</label>
+<p class="version after">NASA designed Ingenuity for <em>up to five</em> test flights on Mars. The helicopter made its <em>72nd and final flight on January 18, 2024</em>. NASA announced the end of the mission <em>on January 25</em>.</p>
+<p class="version before">NASA planned <em>exactly five</em> test flights for Ingenuity on Mars. The helicopter made its 72nd and final flight on <em>January 25, 2024</em>, <em>the same day</em> NASA announced the end of the mission.</p>
+</fieldset>
+</section>
+<div class="strip"><h2>Evidence for the editor</h2><span class="count">5 checks &nbsp; / &nbsp; 2 NASA records</span></div>
+<ol aria-label="Five checked claims">
+<li><span class="num">01</span><h3>Where it flew</h3><p><strong>Keep Mars.</strong> The mission profile identifies Jezero Crater as the destination.</p><a href="https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/" rel="noreferrer">Mission profile ↗<small>Destination</small></a></li>
+<li><span class="num">02</span><h3>Original plan</h3><p><strong class="change">Change “exactly” to “up to.”</strong> Five was the maximum number of flights in the demonstration plan.</p><a href="https://www.nasa.gov/news-release/after-three-years-on-mars-nasas-ingenuity-helicopter-mission-ends/" rel="noreferrer">NASA 24-017 ↗<small>Opening, paragraph 2</small></a></li>
+<li><span class="num">03</span><h3>Flight count</h3><p><strong>Keep 72.</strong> The mission total includes the original test flights. Adding the demonstration flights again would inflate the total.</p><a href="https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/" rel="noreferrer">Mission profile ↗<small>Legacy section</small></a></li>
+<li><span class="num">04</span><h3>Last flight</h3><p><strong class="change">Move the flight to January 18.</strong> Both NASA records place the final flight on that day in 2024.</p><a href="https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/" rel="noreferrer">Mission profile ↗<small>First flight/last flight</small></a></li>
+<li><span class="num">05</span><h3>Announcement</h3><p><strong class="change">Separate the two events.</strong> January 25 is the date on NASA’s announcement, seven days after the flight.</p><a href="https://www.nasa.gov/news-release/after-three-years-on-mars-nasas-ingenuity-helicopter-mission-ends/" rel="noreferrer">NASA 24-017 ↗<small>Dateline, Jan 25, 2024</small></a></li>
+</ol>
+<footer><span>Independent sample by Rain · Original draft and illustration</span><span>Both records come from NASA.</span></footer>
+</main>
+</body>
+</html>
