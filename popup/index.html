@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#18112d">
+<title>Food for Thought · A fictional interview by Rain</title>
+<meta name="description" content="Pip asks Bean a question. The cursor takes it literally. A 13-second fictional interview by Rain, with animated captions and sound effects.">
+<style>
+:root{color-scheme:dark;--paper:#fff8dd;--lime:#d4ff54;--pink:#ff8caf;--navy:#18112d;--muted:#c7c2df}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 63% 94% at 79% 30%,#352567,transparent),var(--navy);color:var(--paper);font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#ab8ae316 1px,transparent 1px),linear-gradient(90deg,#ab8ae316 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(100deg,transparent 23%,black)}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover,summary:hover{color:var(--lime)}
+a:focus-visible,button:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid var(--lime);outline-offset:6px}
+main{width:min(92%,1080px);margin:auto;display:grid;min-height:100vh;min-height:100svh;grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);grid-template-rows:auto 1fr 1fr;gap:0 clamp(28px,6vw,91px);padding:0 0 25px}
+header{display:flex;align-items:center;justify-content:space-between;grid-column:1/-1;gap:20px;border-bottom:1px solid #e6caff57;padding:18px 0 15px;margin-bottom:24px}
+header strong{display:flex;align-items:center;gap:7px;font-size:28px;letter-spacing:-.055em;line-height:1.08}
+header svg{width:27px;fill:var(--pink)}
+header a{font-size:15px}
+.head{align-self:end;grid-area:2 / 1}
+.meta{font:600 clamp(12px,1.12vw,15px)/1.35 Menlo,Consolas,monospace;color:var(--pink);margin:0 0 23px;letter-spacing:.015em}
+h1{margin:0;letter-spacing:-.066em;font:900 clamp(65px,8.1vw,103px)/.97 "Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:-.069em}
+h1 span{display:block;width:fit-content;color:var(--lime);position:relative}
+h1 svg{position:absolute;width:98%;height:18%;bottom:-.18em;left:0;fill:none;stroke:var(--pink);stroke-linecap:round;stroke-width:7}
+.notes{grid-area:3 / 1;align-self:start;padding-top:clamp(30px,5vh,54px)}
+p{margin:0}
+.intro{font-size:clamp(19px,2.2vw,27px);max-width:28ch;letter-spacing:-.022em;line-height:1.31}
+.links{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0 21px;color:var(--muted);font-size:14px}
+.links a{color:var(--paper);font-weight:bold}
+.links a:hover{color:var(--lime)}
+details{color:var(--muted);font-size:15px;max-width:45ch}
+details p{margin:.8em 0 0}
+summary{color:var(--paper);font-weight:550;cursor:pointer;max-width:fit-content}
+summary::marker{color:var(--pink)}
+.player{grid-area:2 / 2 / 4 / 3;width:min(100%,max(316px,calc((100vh - 125px)*.5625)));width:min(100%,max(316px,calc((100svh - 125px)*.5625)));aspect-ratio:9/16;align-self:center;justify-self:center;position:relative;background:#21113f;border-radius:8px;box-shadow:0 0 0 1px #cab4ff67,0 14px 42px #0a061c77;overflow:hidden}
+video{display:block;width:100%;height:100%;object-fit:contain;cursor:pointer}
+[hidden]{display:none!important}
+#start{position:absolute;inset:0;display:flex;align-items:end;justify-content:center;width:100%;padding:0 0 4.5%;background:transparent;border:0;color:#1c1234;cursor:pointer}
+#start:focus-visible{outline-offset:-4px}
+#start span{display:inline-flex;align-items:center;gap:9px;font:bold 16px/1.2 Arial,sans-serif;padding:11px 20px;background:var(--lime);box-shadow:4px 4px 0 #1c1234;border:3px solid #1c1234;border-radius:7px}
+#start svg{width:14px;fill:currentColor}
+#start:hover span,#start:focus-visible span{background:var(--paper)}
+#start:active span{box-shadow:none;transform:translate(4px,4px)}
+@media(max-width:730px){
+ main{display:flex;flex-direction:column;width:min(92%,495px);padding-bottom:32px}
+ header{padding:14px 0 11px;margin-bottom:17px}
+ header strong{font-size:23px}header svg{width:23px}
+ header a{font-size:13px}
+ .head,.notes{width:100%}
+ .head{display:flex;flex-direction:column-reverse;align-items:center}
+ h1{font-size:clamp(26px,7.5vw,42px);white-space:nowrap}
+ h1 span{display:inline-block}
+ .meta{font-size:12px;margin:17px 0}
+ .player{width:min(100%,max(243px,calc((100vh - 174px)*.5625)));width:min(100%,max(243px,calc((100svh - 174px)*.5625)))}
+ .notes{padding-top:24px}
+ .intro{margin:auto;text-align:center}
+ .links{margin:20px 0;justify-content:center;gap:10px}
+ details{margin:auto}summary{margin:auto}
+ #start span{font-size:14px;border-width:2px;padding:9px 16px}
+}
+@media(max-height:560px) and (min-width:731px){
+ main{grid-template-rows:auto auto auto}
+ header{margin-bottom:18px;padding:13px 0}
+ h1{font-size:57px}
+ .intro{font-size:19px}
+ .notes{padding-top:21px}
+ .links{margin:15px 0}
+ .player{max-width:245px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<strong><svg aria-hidden="true" viewBox="0 0 36 36"><path d="M17 1h4v8h4v4h5v3h6v5h-7v3h-5v4h-3v8h-5v-8h-4v-4H8v-4H1v-4h7v-4h4V9h5Z"/></svg>Rain</strong>
+<a href="mailto:rain.devmain@gmail.com">rain.devmain@gmail.com</a>
+</header>
+<div class="head">
+<p class="meta">A fictional interview · 13 seconds</p>
+<h1>Food for <span>thought.<svg aria-hidden="true" viewBox="0 0 430 27" preserveAspectRatio="none"><path d="M6 20Q183 -2 421 12"/></svg></span></h1>
+</div>
+<div class="player">
+<video width="1080" height="1920" id="film" controls playsinline preload="none" poster="poster.jpg" src="popup.mp4" aria-label="Food for Thought, a captioned cartoon interview" aria-describedby="soundinfo">
+<a href="popup.mp4">Open the video</a>
+</video>
+<button id="start" type="button" hidden aria-label="Play the 13-second interview with sound">
+<span><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1v12l10-6Z"/></svg>Play interview</span>
+</button>
+</div>
+<div class="notes">
+<p class="intro">Pip asks Bean a simple question. The cursor takes it literally.</p>
+<div class="links"><a href="popup.mp4" download>Download MP4 ↓</a><span>1080 × 1920</span></div>
+<details id="soundinfo">
+<summary>Picture and sound description</summary>
+<p>The dialogue appears in speech bubbles. Button clicks and little bursts of static accompany the motion.</p>
+<p>In two stacked windows, Pip, a pink cat in headphones, asks “Can I pick your brain?” Bean, a dog in red glasses, replies “Sure.”</p>
+<p>A mouse pointer clicks Bean’s forehead. A search window rattles open and a bar fills up. The result reads “1 thought found.” One click opens a picture of an enormous sandwich.</p>
+<p>“That’s it?” asks Pip. Bean shrugs. “I skipped breakfast.” The pointer clicks a bite out of the sandwich, scattering crumbs.</p>
+</details>
+</div>
+</main>
+<script>
+const film=document.getElementById('film')
+const button=document.getElementById('start')
+if(film.canPlayType('video/mp4')){
+  film.controls=false
+  button.hidden=false
+  button.addEventListener('click',async()=>{
+    button.hidden=true
+    film.controls=true
+    try{await film.play()}catch(error){film.controls=true}
+    film.focus({preventScroll:true})
+  })
+}
+</script>
+</body>
+</html>
