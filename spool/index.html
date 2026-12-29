@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#223b40">
+<meta name="referrer" content="no-referrer">
+<title>Stringing the Stars · Rain</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--type:#233e44;--red:#9c392f;--fine:#a4aba0;--paper:#fffaf0}
+body{color:var(--type);background:var(--paper);margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1160px;width:92%;margin:0 auto 3rem}
+nav,header,footer,section,.options,.buttons,.keys,.keys span{display:flex;align-items:center}
+nav,header,footer,section{justify-content:space-between}
+nav{border-bottom:1px solid #d7d4bf;padding:16px 0}
+nav b,.kicker{font-weight:670;letter-spacing:.16em;font-size:.72rem;text-transform:uppercase}
+nav b{display:flex;align-items:center;gap:10px}
+nav b::before{content:'✷';color:var(--red);font:24px/1 Georgia}
+a{font-weight:600;color:var(--red);text-decoration:underline;text-underline-offset:4px;font-size:.92rem}
+header{margin:26px 0 22px;align-items:end;gap:1.2rem}
+h1{font:normal clamp(2.3rem,5.4vw,4.25rem)/1 Georgia,"Times New Roman",serif;letter-spacing:-.05em;margin:7px 0 12px}
+h1 em{color:var(--red)}
+p{margin:0} .kicker{color:#796044;font-size:.7rem}
+header p{font:1.17rem/1.35 Georgia,serif;max-width:42em}
+.options{flex-direction:column;gap:8px;align-items:stretch;min-width:222px}
+.buttons{border:1px solid #91a198;border-radius:30px;padding:3px;gap:3px}
+button{font:600 14px/1.28 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;background:none;color:var(--type);border:0;border-radius:24px;flex:1;padding:10px 12px;min-height:40px;white-space:nowrap}
+button:hover{background:#e5e5d4}
+button[aria-pressed=true]{background:#233e44;color:white}
+:focus-visible{outline:3px solid #aa4931;outline-offset:3px}
+figure{margin:0;overflow:hidden;background:#f8eecf;border-radius:6px;box-shadow:0 1px 0 #b8ad9c;position:relative}
+#sheet{width:100%;aspect-ratio:1212/810;margin:auto;position:relative;display:flex}
+.panel{position:relative;overflow:hidden;line-height:0;backface-visibility:hidden}
+.panel img{height:100%;width:auto;position:absolute;top:0;left:0;max-width:none;display:block}
+.panel:first-child{width:37.623762376%;transform-origin:100% 50%}
+.panel:last-child{flex:1;transform-origin:0 50%;margin-left:-.55px}
+.panel:last-child img{left:auto;right:0}
+#work.fold{background:radial-gradient(ellipse at top,#3e5c55,#193238 85%)}
+.fold #sheet{transform:translate(-1.4%,-3.8%) scale(.734)}
+.fold .panel{box-shadow:0 19px 25px #0a1c205c}
+.fold .panel:first-child{transform:perspective(min(132vw,1670px)) rotateY(-47deg)}
+.fold .panel:last-child{transform:perspective(min(132vw,1670px)) rotateY(43deg)}
+.fold .panel:after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,#36262d0f,#33263032)}
+.fold .panel:last-child:after{background:linear-gradient(95deg,#fff6d10c,#4028440b)}
+section{font-size:14px;margin-top:20px;gap:16px;flex-wrap:wrap}
+.keys{flex-wrap:wrap;gap:8px 18px}
+.keys span{gap:6px;font-size:13px;font-weight:520;white-space:nowrap}
+i{border-radius:50%;height:17px;width:17px;background:var(--c);box-shadow:inset 0 0 0 1px #263b4030}
+section p{color:#724334;font-weight:500}
+footer{margin-top:26px;border-top:1px solid #d7d4bf;padding-top:20px;gap:20px}
+footer p{max-width:66ch;font:1.12rem/1.48 Georgia,serif}
+footer a{white-space:nowrap}
+@media(max-width:750px){header{display:block;margin:18px 0 14px}.options{display:grid;grid-template-columns:1fr 1fr;margin-top:17px;gap:8px}button{padding-inline:9px}footer{display:block}footer a{display:inline-block;margin-top:17px}section{display:block}.keys{margin-bottom:11px}header p{font-size:1.04rem}.kicker{font-size:.66rem}}
+@media(max-width:405px){.options{grid-template-columns:1fr 1fr;gap:4px}.buttons{padding:2px;gap:1px}button{font-size:13px;padding-inline:5px}nav a{font-size:13px}h1{font-size:2.08rem}}
+</style>
+<main>
+<nav><b>Rain</b><a href="mailto:rain.devmain@gmail.com">Get in touch</a></nav>
+<header>
+<div><div class="kicker">Two-panel illustration study</div>
+<h1>Stringing the <em>Stars</em></h1>
+<p>They started with a spool of red thread. By bedtime they had hung half the sky.</p></div>
+<div class="options" id="controls">
+<div class="buttons" role="group" aria-label="Drawing"><button type="button" id="colour" aria-pressed="true">Color</button><button type="button" id="ink" aria-pressed="false">Line art</button></div>
+<div class="buttons" role="group" aria-label="Panel view"><button type="button" id="flat" aria-pressed="true">Flat</button><button type="button" id="fold" aria-pressed="false">Corner</button></div>
+</div>
+</header>
+<figure id="work" aria-label="Two mice clip paper stars to a thread. One balances on a spool, the other on four books.">
+<div id="sheet">
+<div class="panel"><img width="1212" height="810" src="stars.jpg" alt="A mouse on a spool lets out a loop of thread."></div>
+<div class="panel"><img width="1212" height="810" src="stars.jpg" alt="A second mouse stands on books and lifts the thread toward the moon."></div>
+</div></figure>
+<section aria-label="Colors and viewing mode">
+<div class="keys"><span><i style="--c:#412f35"></i>Ink</span><span><i style="--c:#c34840"></i>Thread</span><span><i style="--c:#f4b942"></i>Marigold</span><span><i style="--c:#31657a"></i>Lake</span><span><i style="--c:#699685"></i>Sage</span><span><i style="--c:#fff6dd"></i>Oat</span></div>
+<p id="mode" role="status">Color · Flat spread</p>
+</section>
+<footer><p>Only the thread needs to meet at the corner. Each mouse has its own footing and a clear silhouette, so the story also works one panel at a time.</p><a href="https://zsdeason.github.io/forge-qa/illustration/">More illustrations ↗</a></footer>
+</main>
+<noscript><style>#controls{display:none}</style></noscript>
+<script>
+const byId=id=>document.getElementById(id)
+const images=[...document.querySelectorAll('.panel img')]
+let ink=false,fold=false
+function select(id){
+ if(id==='ink'||id==='colour'){
+  ink=id==='ink'
+  for(const im of images)im.src=ink?'ink.jpg':'stars.jpg'
+ }else{
+  fold=id==='fold'
+  byId('work').classList.toggle('fold',fold)
+ }
+ for(const [i,pressed] of [['ink',ink],['colour',!ink],['fold',fold],['flat',!fold]])byId(i).setAttribute('aria-pressed',String(pressed))
+ byId('mode').textContent=(ink?'Line art':'Color')+' · '+(fold?'Corner study':'Flat spread')
+}
+for(const el of document.querySelectorAll('button'))el.addEventListener('click',()=>select(el.id))
+</script>
+</html>
