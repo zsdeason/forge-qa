@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Off Hook · A color study by Rain</title>
+<meta name="description" content="Slide between black and orange on a moving rotary telephone. Compare both finishes on the same frame and listen to the handset lift.">
+<meta name="theme-color" content="#08282c">
+<meta property="og:title" content="Off Hook · Rain">
+<meta property="og:description" content="A five-second finish study with an interactive color comparison.">
+<meta property="og:image" content="https://zsdeason.github.io/forge-qa/off-hook/cover.jpg">
+<style>
+:root{color-scheme:dark;--ink:#08282c;--panel:#12383c;--paper:#f8efd8;--tint:#bad2cc;--line:#426362;--hot:#ff873f;--f:Georgia,'Times New Roman',serif;--m:ui-monospace,'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}
+body{background:var(--ink);color:var(--paper);font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;margin:0}
+a,button{color:inherit;text-decoration-thickness:1px;text-underline-offset:.25em}
+button,input{font:inherit;cursor:pointer}
+button{border:0;background:none;font-size:15px;min-height:44px;border-radius:6px;font-weight:650;white-space:nowrap;padding:0 13px}
+button:not(:disabled):hover,a:hover{color:#fff}
+button:not(:disabled):hover{background:#30545a}
+button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+button[aria-pressed="true"]:hover{background:white;color:var(--ink)}
+button:disabled{opacity:.48;cursor:default}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.frame{width:min(1200px,93%);margin:0 auto}
+.eyebrow,header,footer,.stamps,.chapter,.small,.face{font:650 12px/1.4 var(--m);letter-spacing:.12em;text-transform:uppercase}
+header,footer,.bar,.label,.switch,.scrub,.details,.actions,.downloads,.by,.stamps{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:22px 0;border-bottom:1px solid var(--line)}
+header svg{width:36px;height:36px}
+.by{letter-spacing:.13em}
+header a{font:500 15px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none}
+main{padding:34px 0 22px;display:grid;grid-template-columns:minmax(0,3.2fr) minmax(220px,1fr);grid-template-areas:"title title" "cut side";gap:25px clamp(24px,3.2vw,56px)}
+.title{grid-area:title;display:flex;align-items:baseline;justify-content:space-between;gap:20px}
+h1,h2,p{margin:0}
+h1{font:700 clamp(55px,6.8vw,96px)/1 var(--f);letter-spacing:-.07em}
+h1 i{font-weight:400;color:var(--hot);letter-spacing:-.055em}
+.eyebrow,footer,.chapter{color:var(--tint)}
+.eyebrow{font-size:13px}
+.cut{grid-area:cut;min-width:0}
+.viewer{position:relative;width:100%;overflow:hidden;aspect-ratio:16/9;border-radius:10px;isolation:isolate;background:#287673}
+canvas{width:100%;height:100%;display:block;background:url(cover.jpg) center/cover no-repeat}
+#drag{position:absolute;z-index:2;inset:0;touch-action:pan-y;cursor:ew-resize}
+#drag:focus-visible{outline:3px solid var(--hot);outline-offset:-4px}
+#seam{position:absolute;top:0;bottom:0;width:2px;left:48%;background:#fff8e7;box-shadow:0 0 6px #061c1c4d;transform:translateX(-50%);pointer-events:none}
+#knob{position:absolute;left:clamp(22px,48%,calc(100% - 22px));top:52%;transform:translate(-50%,-50%);height:42px;width:42px;background:var(--paper);color:var(--ink);box-shadow:0 3px 16px #0003;border-radius:50%;display:grid;place-items:center;pointer-events:none}
+.stamps{position:absolute;inset:auto 12px 12px;pointer-events:none}
+.stamps span{background:#062325e3;padding:5px 9px;border-radius:4px;font-size:11px}
+#tag2{background:#a23508;color:#fff}
+#marker{pointer-events:none;position:absolute;width:6%;aspect-ratio:1;box-shadow:0 0 0 1px #182525;border:2px solid #fff;border-radius:50%}
+#marker::before,#marker::after{position:absolute;content:"";background:#fff;box-shadow:0px 0px 1px 1px #15283280;left:50%;top:50%;width:48%;height:2px;transform:translate(-50%,-50%)}
+#marker::after{width:2px;height:48%}
+.bar,.actions{gap:8px}
+.bar{margin-top:12px;flex-wrap:wrap}
+.actions{flex-wrap:wrap}
+#play{font-variant-numeric:tabular-nums;min-width:100px;background:var(--hot);color:#102020}
+#play:not(:disabled):hover{background:#ffad76;color:#102020}
+.switch{gap:2px;border:1px solid var(--line);padding:3px;border-radius:8px}
+.switch button{min-height:38px}
+.scrub{margin:4px 0;gap:12px}
+input[type=range]{min-width:0;accent-color:var(--hot);width:100%;height:40px;margin:0}
+output{font:13px var(--m);color:var(--tint);flex:none}
+#tips{color:var(--tint);font-size:15px}
+aside{grid-area:side;min-width:0;display:flex;flex-direction:column;gap:22px}
+aside p{color:var(--tint);font-size:16px}
+h2{font:normal clamp(25px,2.1vw,31px)/1.16 var(--f);margin:0 0 10px;letter-spacing:-.036em}
+.chapter{margin-bottom:14px;color:var(--hot)}
+.actions button:not(#play){border:1px solid var(--line)}
+.downloads{flex-direction:column;align-items:stretch;gap:0;border-top:1px solid var(--line)}
+.downloads a{display:flex;gap:5px;align-items:center;min-height:54px;border-bottom:1px solid var(--line);justify-content:space-between;text-decoration:none;font-size:16px;font-weight:600}
+.downloads span{font:13px var(--m);color:var(--tint)}
+.downloads a:hover{color:var(--hot)}
+aside .ask{font-size:15px}
+.ask a{display:inline-block;margin-top:5px;color:var(--paper);overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);margin-top:10px;padding:18px 0 28px;font-size:11px}
+footer a{font-size:12px;color:var(--paper)}
+#err{background:#5f2b12;color:white;border-radius:4px;padding:10px;margin:10px 0}
+[hidden]{display:none!important}
+@media(max-width:1130px){.bar{justify-content:flex-start;gap:10px}.actions button,.switch button{padding-inline:10px}.switch{margin-left:auto}}
+@media(max-width:970px){main{grid-template-areas:"title" "cut" "side";grid-template-columns:minmax(0,1fr);gap:22px}aside{display:grid;grid-template-columns:1fr 1fr;gap:26px}header{padding:16px 0}.frame{width:min(800px,92%)}.title{gap:14px}aside .downloads{align-self:start}}
+@media(max-width:620px){main{padding:22px 0 10px;gap:18px}.frame{width:92%}.title{align-items:center}.eyebrow{max-width:110px;line-height:1.55;font-size:11px;text-align:right}.by{font-size:11px;gap:8px}header a{font-size:14px}.bar,.actions{gap:6px}.bar{display:grid;grid-template-columns:1fr}.actions,.switch{width:100%;justify-content:stretch;flex-wrap:nowrap}.actions button,.switch button{flex:1 1 0;padding-inline:2px;font-size:14px;min-width:0}#play{min-width:0}#knob{width:36px;height:36px}.stamps{inset:auto 7px 7px}.stamps span{font-size:9px}aside{display:flex;gap:20px}aside .downloads{align-self:stretch;order:-1}h2{margin-bottom:6px}.chapter{margin-bottom:7px}footer{align-items:flex-start}footer span{max-width:53%}footer a{text-align:right}.scrub{margin:0}#tips{font-size:14px}header svg{width:30px;height:30px}h1{font-size:clamp(42px,12.5vw,62px)}}
+@media(max-width:355px){header .by{font-size:10px;letter-spacing:.03em}header a{font-size:13px}.title{gap:4px}.eyebrow{font-size:10px}.actions button,.switch button{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="frame">
+<header><div class="by">
+<svg aria-hidden="true" viewBox="0 0 80 80"><circle cx="40" cy="40" r="39" fill="#ff873f"/><circle cx="40" cy="40" r="27" fill="none" stroke="#08282c" stroke-width="10" stroke-dasharray=".1 14.1" stroke-linecap="round" transform="rotate(63 40 40)" pathLength="184"/><circle cx="40" cy="40" r="14" fill="#08282c"/><circle cx="40" cy="40" r="10" fill="#f8efd8"/></svg>
+RAIN &nbsp;/&nbsp; POST</div><a href="mailto:rain.devmain@gmail.com?subject=Editing%20brief">Send a brief ↗</a></header>
+<main>
+<div class="title"><h1>Off <i>Hook</i></h1><div class="eyebrow">Color study &nbsp; / &nbsp; 5 sec</div></div>
+<section class="cut" aria-label="Color comparison">
+<div class="viewer">
+<canvas width="1280" height="720" id="scene" role="img" aria-label="A rotary telephone on a teal table. The black handset lifts, turns and settles back on its cradle. The orange finish keeps the moving reflections."></canvas>
+<video id="plate" preload="metadata" playsinline muted hidden src="compare.mp4"></video>
+<div id="marker" hidden></div>
+<div id="drag" role="slider" aria-label="Amount of original black on the left" aria-valuemin="0" aria-valuemax="100" aria-valuenow="48" tabindex="0">
+<div id="seam"></div><div id="knob"><svg width="25" height="22" viewBox="0 0 25 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 5-6 6 6 6M17 5l6 6-6 6"/></svg></div>
+</div>
+<div class="stamps"><span id="tag1">Before</span><span id="tag2">After</span></div>
+</div>
+<div id="err" role="status" hidden>Try the clean cut or the vertical comparison below.</div>
+<div class="bar">
+<div class="actions">
+<button id="play" type="button">▶ Play</button>
+<button id="sound" type="button" aria-pressed="false">Sound off</button>
+<button id="point" type="button" aria-pressed="false">Track point</button>
+</div>
+<div class="switch" role="group" aria-label="Finish">
+<button type="button" data-split="100" aria-pressed="false">Black</button>
+<button type="button" data-split="48" aria-pressed="true">Compare</button>
+<button type="button" data-split="0" aria-pressed="false">Orange</button>
+</div>
+</div>
+<div class="scrub"><input id="frame" type="range" min="0" max="119" value="40" step="1" aria-label="Frame"><output id="counter" for="frame">041 / 120</output></div>
+<p id="tips">Drag the divider or use the arrow keys. Pause and move frame by frame to check the edges.</p>
+<noscript>Use the two video links below. The interactive comparison requires JavaScript.</noscript>
+</section>
+<aside>
+<div>
+<div class="chapter">01 &nbsp; Picture</div><h2>Follow the highlight.</h2>
+<p>I made this 3D shot and changed the finish in post. Separate masks keep the black cord and metal trim intact. Turn on the track point to see the top edge I measured from the video.</p>
+</div>
+<div><div class="chapter">02 &nbsp; Sound</div><h2>Wait for the click.</h2>
+<p>The switch releases, a dial tone starts and the receiver settles back into place. Just the sound of the phone.</p></div>
+<div class="downloads"><a href="clean.mp4">Clean cut <span>16:9 &nbsp; ↗</span></a><a href="vertical.mp4">Before &amp; after <span>9:16 &nbsp; ↗</span></a></div>
+<p class="ask">Have a shot in mind? Send the length, delivery format and anything that crosses the object.<br><a href="mailto:rain.devmain@gmail.com?subject=Color%20work">rain.devmain@gmail.com</a></p>
+</aside>
+</main>
+<footer><span>Independent study &nbsp; / &nbsp; 24 fps</span><a href="../skin-studies/">More product films ↗</a></footer>
+</div>
+<script>
+(() => {
+"use strict";
+const el=id=>document.getElementById(id), v=el("plate"), drag=el("drag"), ctx=el("scene").getContext("2d",{alpha:true});
+const frame=el("frame"), play=el("play"), sound=el("sound"), mark=el("marker"), points=[[576.0,127.44,-7.25],[576.5,127.36,-7.21],[576.0,127.44,-7.24],[576.5,127.4,-7.18],[576.5,127.41,-7.18],[576.5,127.35,-7.18],[576.5,127.33,-7.18],[576.5,127.35,-7.17],[577.5,127.04,-7.16],[578.0,126.77,-7.21],[579.5,126.21,-7.26],[581.0,125.37,-7.27],[583.0,124.25,-7.33],[585.0,123.44,-7.46],[588.0,121.91,-7.45],[590.5,120.48,-7.61],[593.5,118.93,-7.68],[596.5,117.41,-7.81],[600.5,115.75,-7.79],[603.5,114.15,-7.96],[607.0,112.35,-8.08],[611.5,110.65,-8.17],[615.0,108.93,-8.31],[619.5,106.91,-8.48],[623.5,105.59,-8.65],[627.5,104.16,-8.84],[632.0,102.59,-8.98],[636.0,100.89,-9.07],[640.5,99.16,-8.99],[645.0,97.23,-8.96],[649.5,95.21,-8.99],[652.5,93.49,-9.04],[655.5,91.66,-9.11],[658.5,89.91,-9.07],[661.0,88.35,-9.1],[663.0,86.77,-9.12],[664.5,85.64,-9.03],[665.0,84.46,-9.12],[665.5,83.55,-9.17],[666.0,82.47,-9.02],[665.5,81.81,-9.1],[666.0,80.72,-8.97],[666.0,80.03,-8.96],[666.5,79.0,-8.88],[666.5,78.48,-8.81],[666.0,77.55,-8.88],[665.5,76.93,-8.86],[665.0,76.5,-8.79],[664.0,75.92,-8.89],[663.5,75.34,-8.84],[663.0,74.91,-8.79],[662.0,74.5,-8.78],[660.5,74.32,-8.78],[659.5,74.0,-8.74],[658.5,73.67,-8.67],[657.0,73.59,-8.65],[656.0,73.57,-8.59],[655.0,73.56,-8.51],[653.5,73.74,-8.44],[652.0,73.91,-8.42],[651.5,73.94,-8.33],[650.0,74.11,-8.24],[649.0,74.27,-8.13],[648.5,74.24,-8.04],[648.0,74.3,-8.0],[647.0,74.32,-7.97],[647.0,74.32,-7.91],[646.0,74.47,-7.94],[645.5,74.61,-7.92],[645.0,74.83,-7.9],[645.0,75.34,-7.72],[644.0,75.72,-7.73],[643.5,76.38,-7.82],[643.0,77.02,-7.63],[643.0,77.53,-7.67],[642.0,78.27,-7.74],[642.0,79.17,-7.67],[642.5,79.62,-7.66],[642.0,80.84,-7.65],[641.0,81.61,-7.77],[640.5,82.98,-7.72],[640.0,84.09,-7.75],[638.0,85.67,-7.91],[636.5,87.21,-7.88],[635.0,89.08,-7.93],[633.5,90.76,-7.88],[631.5,92.68,-7.95],[629.5,94.61,-7.96],[628.0,96.54,-7.91],[626.5,98.47,-7.84],[624.5,100.49,-7.8],[622.5,102.55,-7.75],[621.0,104.51,-7.67],[619.0,106.32,-7.55],[617.5,107.95,-7.27],[616.0,109.49,-7.04],[614.0,110.82,-6.67],[612.5,112.05,-6.55],[611.0,113.08,-6.34],[610.0,114.51,-6.07],[608.5,115.71,-6.0],[608.0,117.0,-5.81],[607.0,118.39,-5.61],[606.0,119.55,-5.5],[605.0,120.42,-5.33],[604.5,121.39,-5.23],[604.0,122.7,-5.16],[603.0,124.46,-4.97],[602.0,126.13,-4.9],[601.5,127.85,-4.76],[600.5,128.56,-4.74],[600.0,129.18,-4.64],[600.5,128.69,-4.5],[600.5,127.84,-4.62],[600.0,126.49,-4.7],[600.0,125.44,-4.77],[600.5,124.67,-4.62],[600.0,124.72,-4.66],[600.5,124.68,-4.63],[600.5,124.68,-4.63]];
+let mix=48, tick=40, loaded=false, requested=false, intro=true, active=null, desired=40;
+function refresh(n) {
+  tick=Math.max(0,Math.min(119,n|0));
+  const p=points[tick];
+  mark.style.left=(p[0]/12.8)+"%"; mark.style.top=(p[1]/7.2)+"%";
+  mark.style.transform="translate(-50%,-50%) rotate("+p[2]+"deg)";
+  frame.value=String(tick);
+  el("counter").textContent=String(tick+1).padStart(3,"0")+" / 120";
+  frame.setAttribute("aria-valuetext","Frame "+(tick+1)+" of 120");
+}
+function render() {
+  if(!ctx || !v.videoWidth || v.readyState<2) return;
+  const x=Math.round(mix*12.8);
+  if(x>0) ctx.drawImage(v,0,0,x,720,0,0,x,720);
+  if(x<1280) ctx.drawImage(v,x,720,1280-x,720,x,0,1280-x,720);
+}
+function split(n) {
+  mix=Math.max(0,Math.min(100,Math.round(n)));
+  drag.setAttribute("aria-valuenow",mix);
+  drag.setAttribute("aria-valuetext",mix+"% black and "+(100-mix)+"% orange");
+  el("seam").style.left=mix+"%";
+  el("knob").style.left="clamp(20px,"+mix+"%,calc(100% - 20px))";
+  el("knob").hidden=el("seam").hidden=mix===0||mix===100;
+  el("tag1").style.visibility=mix<27?"hidden":"visible";
+  el("tag2").style.visibility=mix>73?"hidden":"visible";
+  document.querySelectorAll("[data-split]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.split===48?mix>0&&mix<100:+b.dataset.split===mix)));
+  render();
+}
+function seek(n) {
+  desired=Math.max(0,Math.min(119,n));
+  if(v.readyState>=1) v.currentTime=(desired+.1)/24;
+  refresh(desired);
+}
+function showTime(t) {refresh(Math.floor(t*24+.0001));render()}
+function requestFrame() {
+  if(requested||v.paused||v.ended||document.hidden) return;
+  requested=true;
+  requestAnimationFrame(()=>{
+    requested=false;
+    if(v.paused||v.ended)return;
+    const now=v.currentTime;
+    if(Math.floor(now*24+.0001)!==tick) showTime(now);
+    requestFrame();
+  });
+}
+function meta() { if(!loaded){loaded=true;if(!v.paused) return;seek(desired)} }
+function fallback(){el("err").hidden=false}
+v.addEventListener("loadedmetadata",meta);
+v.addEventListener("error",fallback);
+if(v.error)fallback();
+v.addEventListener("loadeddata",()=>{render();requestFrame()});
+v.addEventListener("seeked",()=>{if(v.paused)showTime(v.currentTime);requestFrame()});
+v.addEventListener("timeupdate",()=>{if(!v.paused)showTime(v.currentTime)});
+v.addEventListener("playing",()=>{play.textContent="Ⅱ Pause";el("err").hidden=true;requestFrame()});
+v.addEventListener("pause",()=>{play.textContent=v.ended?"↻ Replay":"▶ Play";if(!v.seeking)showTime(v.currentTime)});
+v.addEventListener("ended",()=>{refresh(119);render();play.textContent="↻ Replay"});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)v.pause();else requestFrame()});
+play.onclick=async()=>{
+  if(!v.paused){v.pause();return}
+  if(intro||v.ended||tick===119){seek(0);intro=false}
+  try {await v.play()}catch(e){if(e.name!=="AbortError")fallback()}
+};
+sound.onclick=()=>{
+  v.muted=!v.muted;sound.textContent=v.muted?"Sound off":"Sound on";
+  sound.setAttribute("aria-pressed",String(!v.muted));
+};
+el("point").onclick=()=>{mark.hidden=!mark.hidden;el("point").setAttribute("aria-pressed",String(!mark.hidden))};
+document.querySelectorAll("[data-split]").forEach(b=>b.onclick=()=>split(+b.dataset.split));
+frame.oninput=()=>{const n=+frame.value;v.pause();intro=false;seek(n)};
+function move(e){const b=drag.getBoundingClientRect();split((e.clientX-b.x)/b.width*100)}
+drag.onpointerdown=e=>{if(e.button!==0||!e.isPrimary)return;active=e.pointerId;drag.setPointerCapture(e.pointerId);move(e)};
+drag.onpointermove=e=>{if(active===e.pointerId)move(e)};
+drag.onlostpointercapture=()=>{active=null};
+drag.onkeydown=e=>{
+  const d=e.shiftKey?10:1,keys={ArrowLeft:mix-d,ArrowDown:mix-d,ArrowRight:mix+d,ArrowUp:mix+d,Home:0,End:100};
+  if(Object.hasOwn(keys,e.key)){e.preventDefault();split(keys[e.key])}
+};
+if(v.readyState>=1)meta();
+refresh(40);split(48);
+})();
+</script>
+</body>
+</html>
