@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1323">
+<meta name="description" content="A working one-day dispatch board using a fictional waterfront route. An interactive project by Rain.">
+<title>Relay · Dispatch board by Rain</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="workbench">
+<header class="top"><div class="wrap">
+  <div class="brand"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><path fill="#93efcc" d="M4 4h17c17 0 18 18 5 23l10 9H23L10 23l4-7h7c4 0 4-5 0-5H0Z"/><path fill="#c1b2fd" d="M5 24l8 8-2 4H0Z"/></svg>Relay</div>
+  <span class="chip">Interactive demo</span>
+  <div class="space"></div>
+  <button id="reset" class="plain">Reset demo</button>
+  <button id="add" class="solid"><b aria-hidden="true">＋</b> Add stop</button>
+</div></header>
+<main class="wrap">
+  <div class="heading"><h1>Dispatch board</h1>
+    <div class="datebar">
+      <button id="prev" aria-label="Previous day">‹</button>
+      <label class="calendar"><span id="labelDate"></span><input type="date" id="boardDate" aria-label="Board date" min="2000-01-01" max="2099-12-31"></label>
+      <button id="next" aria-label="Next day">›</button>
+      <button id="today">Today</button>
+    </div>
+  </div>
+  <div class="hero">
+    <section class="stats" aria-label="Daily summary">
+      <div class="eyebrow"><span class="live"></span> Harbor district</div>
+      <div class="figures"><div><strong id="count">6</strong><span>Stops</span></div><div><strong id="done">2</strong><span>Complete</span></div><div><strong id="todo">1</strong><span>Unassigned</span></div></div>
+      <div id="progress" aria-hidden="true"></div>
+      <div class="footline" id="progressText"></div>
+    </section>
+    <figure id="map" aria-label="Fictional route diagram by district">
+      <svg id="chart" role="img" aria-label="Schematic of six harbor districts" viewBox="0 0 750 210" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <pattern id="grid" width="66" height="48" patternUnits="userSpaceOnUse" patternTransform="rotate(-23)"><path d="M1 1H64V46H1Z" fill="#20334b"/><path d="M25 0V48M0 21H66" fill="none" stroke="#192a40" stroke-width="2"/></pattern>
+          <pattern id="waves" width="11" height="9" patternUnits="userSpaceOnUse"><path d="M0 8l11-5" stroke="#254863" stroke-width="1" opacity=".48"/></pattern>
+        </defs>
+        <path d="M0 0H750V210H0Z" fill="url(#grid)"/>
+        <g fill="none" stroke="#42617a" opacity=".65" stroke-width="2"><path d="M150 210L618 0M79 80L269 0M386 210L338 108Q330 85 341 70L396 0M652 0L740 210M50 189L294 83L614 150L749 96"/><path d="M478 208L459 132L528 103L490 0"/></g>
+        <path id="bay" d="M-20 -10H256L245 26L215 40L166 30L105 72L148 104L143 124L207 146L297 120L313 169L436 175L460 221H-10Z" fill="#0f2239" stroke="#3d627d" stroke-width="2"/>
+        <use href="#bay" fill="url(#waves)" opacity=".5"/>
+        <path d="M-20 -10H256L245 26L215 40L166 30L105 72L148 104L143 124L207 146L297 120L313 169L436 175L460 221H-10Z" fill="url(#waves)"/>
+        <g fill="#23405b"><path d="M109 102l26 5-3 7-25-5ZM160 129l8 5-14 22-8-5ZM288 35l-34 16-3-6 34-16Z"/></g>
+        <g id="tracks"></g><g id="points"></g>
+        <g transform="translate(718,27)" fill="#d3dfec"><path d="M0 0L-6 16L0 13L6 16Z"/><text y="-4" text-anchor="middle" font-size="10">N</text></g>
+      </svg>
+      <figcaption>District schematic</figcaption>
+    </figure>
+  </div>
+  <div class="bar">
+    <div id="filters" role="group" aria-label="Filter stops">
+      <button data-filter="all" aria-pressed="true">All stops</button>
+      <button data-filter="open" aria-pressed="false">Open</button>
+      <button data-filter="hold" aria-pressed="false">Unassigned</button>
+      <button data-filter="done" aria-pressed="false">Complete</button>
+    </div>
+    <button id="export" class="plain"><span aria-hidden="true">↓</span> Export day <small>CSV</small></button>
+  </div>
+  <section id="lanes" aria-label="Driver assignments"></section>
+  <footer><span>Designed by Rain · Fictional stops and routes</span><span>Thirty-minute slots · Changes last until reload</span></footer>
+</main>
+<div id="toast" hidden><span id="notice" role="status"></span><button id="undo">Undo</button><button id="hide" aria-label="Dismiss notification">×</button></div>
+<dialog id="editor" aria-labelledby="editTitle">
+<form id="edit" autocomplete="off">
+  <div class="formhead"><h2 id="editTitle">Edit stop</h2><button type="button" class="close" aria-label="Cancel">×</button></div>
+  <label>Stop name<input required maxlength="55" id="stopName" placeholder="e.g. Tidepool Books"></label>
+  <div class="pair"><label>District<select id="area"></select></label><label>Service<select id="kind"><option>Pick up</option><option>Drop off</option></select></label></div>
+  <div class="pair"><label>Date<input type="date" id="stopDate" required min="2000-01-01" max="2099-12-31"></label><label>Start time<input type="time" id="time" min="00:00" max="23:30" required></label></div>
+  <label>Driver<select id="driver"></select></label>
+  <p id="scheduleNote">Each stop reserves 30 minutes. Times are local.</p>
+  <p id="error" hidden role="alert"></p>
+  <div class="end"><button type="button" class="close">Cancel</button><button type="submit" class="solid" id="save">Save stop</button></div>
+</form>
+</dialog>
+</div>
+<script src="dispatch.js"></script><script src="board.js"></script>
+</body></html>

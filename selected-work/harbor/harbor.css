@@ -1,0 +1,61 @@
+:root{font:18px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f9f5eb;color:#122f43;--green:#245c59;--orange:#a04422;--rule:#b7c9bb}
+body,figure,h1,h2,p{margin:0}
+*{box-sizing:border-box}
+a{color:var(--green);text-underline-offset:4px}
+a:focus-visible,button:focus-visible,summary:focus-visible,audio:focus-visible{outline:3px solid #c64e20;outline-offset:4px}
+body{padding:0 max(18px,4vw)}
+header,footer{max-width:1040px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+header{min-height:80px;border-bottom:1px solid var(--rule)}
+.mark{display:flex;align-items:center;gap:9px;font:700 24px/1.2 Georgia,serif;letter-spacing:-1px;text-decoration:none;color:#16394b}
+nav{display:flex;gap:28px}
+nav a,.guide a{font-size:15px;font-weight:570}
+main{max-width:950px;margin:auto}
+.head{text-align:center;padding:40px 0 34px}
+.kicker{font:650 13px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--orange);letter-spacing:.16em;text-transform:uppercase}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.12;letter-spacing:-.045em}
+h1{font-size:clamp(41px,5.4vw,73px);margin:10px 0 14px;text-wrap:balance}
+h2{font-size:clamp(33px,4vw,47px);margin:9px 0 16px}
+.head p{font:italic 21px/1.3 Georgia,serif;color:#446279}
+picture,img{display:block;width:100%;height:auto}
+picture{border-radius:28px 28px 0 0;overflow:hidden}
+.player{background:#143749;color:#fff9ed;padding:24px 6% 19px;border-radius:0 0 27px 27px}
+audio{width:100%;display:block;min-height:42px;accent-color:#f1c975}
+#transport{display:flex;align-items:center;gap:15px}
+#play{width:46px;height:46px;flex:none;display:grid;place-items:center;padding:0;border:none;background:#ffdb95;color:#173b46}
+#play:hover{background:#ffedc8}
+#seek{flex:1;min-width:40px;width:100%;height:34px;margin:0;accent-color:#ffdc99;cursor:pointer}
+#seek:focus-visible{outline:2px solid #ffdc99;outline-offset:1px}
+#time{font-size:14px;letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.guide,.answers{display:flex;align-items:center;gap:12px}
+.guide{justify-content:space-between;margin-top:12px}
+.guide a{color:#fff2ce}
+button{font:570 16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;border-radius:100px;padding:12px 24px;background:#fffaf0;color:#245855;border:1px solid #88ada5;cursor:pointer;min-height:44px}
+[hidden]{display:none!important}
+button:hover,button[aria-pressed=true]{background:#245855;color:white}
+#pause{font-size:15px;line-height:1.1;color:#f8f4e8;background:transparent;padding:5px 0;border:none}
+#pause span{display:inline-block;background:#e9e3d8;color:#325262;font-size:13px;padding:5px 12px;margin-left:5px}
+#pause span{border-radius:20px}
+#pause[aria-pressed=true] span{background:#90e4c4;color:#153c3f}
+.mystery,details,#game{max-width:660px;margin:auto;scroll-margin-top:25px}
+.mystery{padding:42px 0 37px}
+p{margin-bottom:15px}
+p:last-child{margin-bottom:0}
+.answers{margin:20px 0 0}
+#feedback{color:var(--green);margin-top:16px}
+details{border-block:1px solid var(--rule);padding:19px 0}
+summary{cursor:pointer;color:var(--green);font-weight:620}
+details p{font:21px/1.62 Georgia,serif;margin-top:18px}
+details i{color:#486b77;font-size:18px}
+#game{padding:45px 0 52px}
+.lesson{border-radius:12px;margin-top:22px;padding:16px 22px;background:#e8eddf}
+footer{padding:21px 0 30px;border-top:1px solid var(--rule);font-size:13px;color:#516976}
+@media(max-width:650px){
+:root{font-size:17px}header{min-height:68px}.mark{font-size:20px;gap:4px}.mark svg{width:28px}
+nav{gap:13px}nav a{font-size:13px}.head{padding:27px 0 24px}
+.head p{font-size:18px}.kicker{font-size:11px;letter-spacing:.135em}
+h1{margin:7px 0 12px}.player{padding:15px 4% 10px}.guide{margin-top:5px;gap:5px}
+.guide a,#pause{font-size:13px}#pause span{padding:5px 9px}
+.mystery{padding:30px 3px}button{padding:10px 14px;font-size:15px}
+.answers{gap:7px;flex-wrap:wrap}.answers button{flex:auto}
+}
+@media(max-width:400px){nav a:first-child{display:none}.mark{font-size:19px}#pause,.guide a{font-size:12px}.answers button{padding:10px 9px}}

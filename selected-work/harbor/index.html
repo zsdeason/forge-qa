@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A listening game for kids · Ada and the Bicycle Bell</title>
+<meta name="description" content="Play a 31-second sound mystery with your child. Listen for two bells on a foggy pier, guess who answers Ada and try a simple call-and-response game at home.">
+<meta name="theme-color" content="#f9f5eb">
+<link rel="stylesheet" href="harbor.css">
+</head>
+<body>
+<header>
+<a href="#story" class="mark"><svg width="38" height="35" viewBox="0 0 38 35" aria-hidden="true"><path d="M3 21Q10 16 18 21T35 21M3 28Q10 23 18 28T35 28" stroke="#2E6869" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M8 15a10 10 0 0121 0Z" fill="#d96937"/></svg>Little Harbor</a>
+<nav aria-label="Jump to"><a href="#words">Transcript</a><a href="#game">Play together</a></nav>
+</header>
+<main id="story">
+<article>
+<div class="head">
+<span class="kicker">Sound mysteries &nbsp;·&nbsp; 01</span>
+<h1>Ada and the Bicycle Bell</h1>
+<p>A 31-second listening game for kids and their grown-ups.</p>
+</div>
+<picture>
+<source srcset="assets/pier.webp" type="image/webp">
+<img src="assets/pier.jpg" width="1774" height="887" alt="Ada cups her ear beside the pier bell. A ferry crosses the foggy harbor and rings ripple across the water." fetchpriority="high">
+</picture>
+<section class="player" aria-label="Story audio">
+<audio controls preload="metadata" id="storyAudio" src="assets/ada.mp3" aria-label="Play Ada and the Bicycle Bell">Your browser cannot play this story.</audio>
+<div id="transport" hidden>
+<button type="button" id="play" aria-label="Play story"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" id="symbol" d="M6 3L21 12L6 21Z"/></svg></button>
+<input id="seek" type="range" min="0" max="31" step="0.1" value="0" aria-label="Story position in seconds">
+<span id="time">0:00 / 0:31</span>
+</div>
+<div class="guide"><button type="button" hidden id="pause" aria-pressed="true">Pause for a guess <span>on</span></button><a download="Ada-and-the-Bicycle-Bell.mp3" href="assets/ada.mp3">Get the MP3</a></div>
+</section>
+<section class="mystery" aria-labelledby="prompt">
+<p id="clue" class="kicker" aria-live="polite">While you listen</p>
+<h2 id="prompt">Who rang back?</h2>
+<p>The pier bell makes a long, round sound. There’s a smaller sound hiding in the story. Listen for it, then make a guess.</p>
+<div class="answers" role="group" aria-label="Make your guess" hidden><button>A sailor</button><button>A crab</button><button>A gull</button></div>
+<p id="feedback" role="status" hidden></p>
+</section>
+<details id="words">
+<summary>Read the story transcript</summary>
+<p><i>Water laps against the pier.</i></p>
+<p>Every night, Ada rang the little bell at the end of the pier.</p>
+<p>Once for the fishing boats. <i>One deep chime.</i><br>Twice for the ferry. <i>Two deep chimes.</i></p>
+<p>Then, one foggy Tuesday, somebody rang back. <i>A tiny bell rattles and rings.</i></p>
+<p>Ada leaned over the edge. “You’re a bit small for a ferry.”</p>
+<p>A crab held up her missing bicycle bell. And rang it twice. <i>Two little rings. The water fades.</i></p>
+</details>
+<section id="game">
+<span class="kicker">Play together &nbsp;·&nbsp; 2 minutes</span>
+<h2>Make a secret signal.</h2>
+<p>Give your child the job of harbor captain. A tap on the table means “boat.” Two taps mean “ferry.” Close your eyes and let the captain choose. Can you tell what’s coming in?</p>
+<p>Now swap jobs. Make the same signal on a cushion. Which part changed, the number of taps or the sound they made?</p>
+</section>
+</article>
+</main>
+<footer>Independent portfolio sample by Rain. AI-assisted story, illustration, synthetic narration and sound design.</footer>
+<script src="listen.js"></script>
+</body></html>
