@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1325">
+<meta name="description" content="Rain’s game design project résumé. Play an action encounter, a routing puzzle and a railway mystery.">
+<title>Rain · Game design project résumé</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0b1325;--white:#fcf4dc;--cyan:#91e9e4;--gold:#f9ce82;--gray:#b4c5dd;--edge:#283851;--muted:#91a6c6;--serif:Georgia,Times,serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{margin:0;background:radial-gradient(ellipse at 27% 18%,#152342,transparent 53%),var(--bg);color:var(--white);font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+button,a,summary{color:inherit;cursor:pointer;touch-action:manipulation}button{font:inherit;line-height:1.25;background:none;border:0;padding:0;font-weight:550}
+a{text-decoration:none}a:hover,summary:hover{color:var(--cyan);text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+p,h1,h2,h3,h4{margin:0}p{color:var(--gray)}h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.03}
+h1{font-size:clamp(64px,6.4vw,94px);letter-spacing:-.057em;margin:14px 0 12px}
+h2{font-size:clamp(29px,2.85vw,42px);letter-spacing:-.034em}h3{font-size:clamp(26px,2.5vw,34px);letter-spacing:-.026em;margin:0 0 16px}h4{font:26px/1.2 var(--serif);margin:9px 0 10px}
+.wrap{width:min(1200px,91%);margin-inline:auto}
+.bar,.topline,.switchRow,.cap,nav,.word,#reset,#ally,.kicker{display:flex;align-items:center}.bar,.topline,.switchRow,.cap{justify-content:space-between}
+.bar{min-height:76px;font-weight:520;font-size:14px;border-bottom:1px solid var(--edge)}.bar nav{gap:29px}.bar a span,.word{color:var(--gold)}
+.word{gap:12px;font-size:16px}.word svg{width:36px}.word span{opacity:.38}nav a:first-child,.topline a{color:#cedbf0}
+.game{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(325px,1fr);grid-template-areas:'arena intro' 'arena ui';column-gap:clamp(32px,4vw,65px);grid-template-rows:auto auto;align-items:center;padding:clamp(32px,5vw,70px) 0 64px}
+.intro{grid-area:intro;align-self:end}.deck{font:italic clamp(19px,1.6vw,24px)/1.4 var(--serif);max-width:30ch;color:#d2dced}
+.kicker,.cap>span,time{font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.11em;color:var(--cyan)}
+.kicker i{height:7px;width:7px;background:var(--cyan);transform:rotate(45deg);margin:0 11px 0 2px}
+.stage{grid-area:arena;position:relative;isolation:isolate;overflow:hidden;border:1px solid #435572;border-radius:21px;background:#091125;box-shadow:0 16px 54px #03091955;align-self:center}
+canvas{display:block;width:100%;height:auto;aspect-ratio:720/560}.cap{position:absolute;top:12px;left:4%;right:3%;pointer-events:none}.cap>span{color:#c1d6ed}
+#reset{gap:7px;font-size:14px;padding:10px 7px;pointer-events:auto;background:#0b172c88;border-radius:10px}#reset svg{width:17px}
+.positions{display:flex;gap:2.7%;margin:0 6.4% 4.5%}.positions button{flex:1;padding:13px 0;min-height:48px;border:1px solid #46597b;border-radius:10px;background:#15253e;color:#eaf1fa;position:relative}
+kbd{font:12px var(--mono);color:#b8cde8;border:1px solid #6884aa;border-radius:4px;padding:1px 5px;margin-right:6px}
+.positions button[aria-pressed=true]{border-color:var(--cyan);color:#bcfffa;background:#17394b}
+.positions button:disabled{cursor:default}.positions button:not(:disabled):active{transform:translateY(1px)}
+@media(hover:hover){.positions button:hover:not(:disabled),#ally:hover,#reset:hover{color:var(--white);border-color:var(--gold);background:#23334f}}
+.meter{position:absolute;bottom:0;width:100%;display:flex;gap:2px;height:5px;background:#0b1526}
+.meter i{position:relative;flex:900;background:#23364b;overflow:hidden}.meter i:nth-child(2){flex:550}.meter i:nth-child(3){flex:160}.meter i:nth-child(4){flex:1500}.meter i:before{position:absolute;content:'';inset:0;background:var(--cyan);transform-origin:left;transform:scaleX(var(--w,0))}.meter i:nth-child(2):before{background:var(--gold)}.meter i:nth-child(3):before{background:#ff947f}
+.panel{grid-area:ui;align-self:start;margin-top:28px}.switchRow{padding-bottom:24px;border-bottom:1px solid var(--edge);gap:8px}
+.switch{display:flex;gap:4px;background:#091324;border-radius:25px;padding:4px;border:1px solid #304362}
+.switch button,#ally{border-radius:22px;padding:10px clamp(11px,1.1vw,18px);font-size:14px;color:#c5d4ea;min-height:40px}
+.switch [aria-pressed=true]{background:#273d56;color:var(--cyan)}
+#ally{gap:6px;border:1px solid #415373}#ally svg{width:19px}#ally[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan)}
+.prompt{padding-top:23px;min-height:159px}.prompt .kicker{color:var(--gold)}.prompt h2{margin:9px 0 11px}.prompt p:last-child{min-height:3.2em;font-size:17px;color:#d6e4f4}
+#again{margin:19px 0 0;padding:14px 22px;border-radius:9px;color:#0c2230;background:var(--cyan);min-height:48px}#again:hover{background:var(--white)}
+#modeNote,.access,.small{font-size:14px;color:var(--muted);line-height:1.5}#modeNote{margin-top:18px}.access{margin-top:13px}.access p,.detail p{margin-top:10px}summary{color:#c3d7e8}
+#design{border-top:1px solid var(--edge);padding:37px 0 62px}.topline a{font-size:14px}
+.lede{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:50px;margin:48px 0 51px}
+.lede h2{font-size:clamp(40px,4.8vw,70px);letter-spacing:-.044em}.lede p{font-size:clamp(18px,1.6vw,22px);max-width:48ch;color:#d3e2f4}
+.spec{border-top:1px solid var(--edge);padding:38px 0}.spec>p{max-width:77ch}.spec strong{color:var(--white)}.beats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:32px 0 22px}
+.beats div{border-top:2px solid var(--cyan);padding-top:16px}.beats div:nth-child(2){border-color:var(--gold)}.beats div:nth-child(3){border-color:#ff947f}
+time{color:#c9d9ee}.beats p{font-size:15px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:35px 65px}.detail{padding:20px 0}.detail summary{font-size:17px}
+footer.bar{border-top:1px solid var(--edge);border-bottom:0;color:var(--muted);padding-bottom:15px}footer.bar a{color:var(--cyan)}
+@media(max-width:1020px){.game{grid-template-columns:minmax(0,1.36fr) minmax(304px,1fr);gap:0 26px}.panel{margin-top:20px}.switchRow{padding-bottom:16px}.prompt{padding-top:16px}kbd{display:none}.intro .deck{font-size:19px}.positions{gap:2%}#modeNote{margin-top:10px}.beats{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){.wrap{width:min(94%,630px)}.bar{min-height:61px;font-size:13px}.word{font-size:14px;gap:8px}.word svg{width:29px}.bar nav{gap:18px}
+.game{grid-template-columns:100%;grid-template-areas:'intro' 'arena' 'ui';padding:27px 0 38px;gap:0}.intro{margin:0 2% 21px}.intro .deck{max-width:none}.intro .kicker{font-size:11px}
+h1{font-size:clamp(49px,11vw,66px);margin:8px 0 5px}.stage{border-radius:16px}.panel{padding:0 2%;display:flex;flex-direction:column;margin-top:17px}
+.prompt{order:-2;min-height:0;padding:0}.prompt h2{margin:5px 0 6px}.prompt p:last-child{font-size:16px;line-height:1.45;min-height:0}.switchRow{border-top:1px solid var(--edge);border-bottom:0;padding:15px 0 0;margin-top:15px}
+#again{order:-1;margin-top:12px}.lede,.cols{grid-template-columns:1fr;gap:25px}.lede{margin:30px 0}.spec{padding:25px 0}.cap{top:3px}.cap span,#reset{font-size:12px}.positions button{font-size:15px;padding:10px 2px;min-height:44px}.positions{margin-inline:5%;gap:3%}
+#design{padding:23px 2% 32px}.kicker,time{font-size:11px}.bar{margin-inline:auto}.deck{font-size:17px}.topline a{font-size:13px}}
+@media(max-width:540px){.word span,.word{font-size:0}.word{gap:0}.word svg{width:35px}.bar nav{gap:18px}.bar{padding-inline:1%}.intro .deck{font-size:17px}.beats{grid-template-columns:1fr}.beats div{padding-top:10px}.beats h4{display:inline-block;margin-left:12px;font-size:23px}.positions{margin-bottom:5%}.switch button,#ally{font-size:13px;min-height:40px;padding:9px 13px}#ally{min-height:46px}.stage{border-radius:13px}.lede h2{font-size:40px}.prompt p:last-child{font-size:15px}.cap{top:1px}.cap>span{letter-spacing:.06em}}
+@media(max-width:360px){.switch button,#ally{padding:9px 9px}.intro .deck{font-size:15px}.bar{font-size:12px}#ally svg{width:16px}.topline a{font-size:11px}.kicker{letter-spacing:.08em}footer.bar{font-size:11px}}
+@media print{html{color-scheme:light}body,*{background:white!important;color:black!important}.bar,.stage,.panel,.topline a,.kicker{display:none}.game,.lede{display:block;padding:0}.intro,.lede{margin:10px 0}h1{font-size:33pt}.lede h2{font-size:22pt}.lede br{display:block}.spec{break-inside:avoid}.spec,.beats{padding:8px 0;margin:8px 0}.beats{grid-template-columns:1fr 1fr}.cols{gap:18px}}
+</style>
+<style>
+.cv{max-width:900px}.cv .hero{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;padding:54px 0 38px}
+.cv .hero p:last-of-type{max-width:54ch;line-height:1.5;font-size:18px;color:#d9e9f4}.cv .hero address{text-align:right;font-style:normal;color:var(--gray)}
+.cv .hero address a{color:var(--cyan)}.cv .projects{border-top:1px solid var(--edge);padding:34px 0 0}
+.cv .row{display:grid;grid-template-columns:66px 1fr;column-gap:22px;padding:31px 0;border-bottom:1px solid var(--edge)}
+.cv .row svg{grid-row:span 2;display:block;width:64px;height:64px}
+.cv h2{font-size:clamp(26px,4vw,33px)}.cv h2 span{font:normal 19px var(--mono);color:var(--gold)}
+.cv .row p{max-width:68ch}.cv .tag{color:var(--cyan);font:500 13px/1.55 var(--mono);margin:7px 0 8px}.cv .tools{padding:28px 0 45px;display:grid;gap:12px}
+.cv .tools b{color:var(--white);font-weight:550}
+@media(max-width:680px){.cv{max-width:91%}.cv .hero{grid-template-columns:1fr;padding:31px 0;gap:16px}.cv .hero address{text-align:left;font-size:15px}.cv .row{grid-template-columns:39px 1fr;gap:12px 13px;padding:26px 0}.cv .row svg{width:39px;height:39px;grid-row:1}.cv .row>p{grid-column:1/-1}.cv .tag{margin:4px 0 0;font-size:12px}.cv .projects{padding-top:24px}.cv h2{font-size:25px}.cv .hero p:last-of-type{font-size:17px}.cv .row a span{font-size:15px}}
+@media print{.cv{width:100%;max-width:none;font-size:10pt;line-height:1.4}.cv .hero,.cv .tools,.cv .row,.cv .projects{padding:12px 0}.cv .hero p:last-of-type{font-size:11pt}.cv h2{font-size:17pt}.cv .row svg,.cv span[aria-hidden]{display:none}.cv .row{display:block;break-inside:avoid}.cv .tag{font-size:9.5pt}.cv .row a:after{display:block;font:9pt/1.35 monospace;content:attr(href);margin-top:3px}.cv .kicker{display:block;font-size:9pt}}
+</style>
+</head>
+<body>
+<header class="wrap bar cv"><a href="index.html">← Play Bellwing</a><a href="index.html#design">Read the design notes ↗</a></header>
+<main class="wrap cv">
+<section class="hero">
+ <div><p class="kicker"><i></i> Project résumé &nbsp; / &nbsp; Game design</p>
+ <h1>Rain</h1>
+ <p>I design encounters and puzzles around one decision a player can see, try and reconsider. I write the rules, build playable studies and check the cases that could break them.</p></div>
+ <address>Washington, US<br>Remote · Pacific time<br><a href="mailto:rain.devmain@gmail.com">rain.devmain@gmail.com</a></address>
+</section>
+<section class="projects" aria-labelledby="works">
+<p class="kicker" id="works">Independent projects &nbsp; / &nbsp; 2026</p>
+<div class="row">
+ <svg viewBox="0 0 64 64" fill="none" stroke="#f3d696" stroke-width="1.7" aria-hidden="true"><circle cx="32" cy="32" r="30" stroke="#3b536d"/><path d="M32 31Q33 19 54 14Q51 36 32 33Q49 42 41 50L32 33L23 50Q15 42 32 33Q13 36 10 14Q31 19 32 31M32 38V49M28 19L32 25L36 19"/><path fill="#9ef0ee" stroke="none" d="M42 27l7 -6 -2 6zM22 27l-7 -6 2 6z"/></svg>
+ <div><h2><a href="https://zsdeason.github.io/forge-qa/bellwing/">Bellwing <span aria-hidden="true">↗</span></a></h2><p class="tag">Encounter design · Attack timing · Motion direction</p></div>
+ <p>Wrote and prototyped a moth that telegraphs an attack through its wings. Players can direct the shot into a bell behind them. Defined the timing, the co-op targeting rule and how an interrupted attack resolves. The prototype includes guided and real-time play.</p>
+</div>
+<div class="row">
+ <svg viewBox="0 0 64 64" fill="none" stroke="#a3e9e7" stroke-width="1.7" aria-hidden="true"><circle cx="32" cy="32" r="30" stroke="#3b536d"/><rect x="15" y="15" width="34" height="34" rx="4"/><path d="M26 16V48M38 16V48M16 26H48M16 38H48" stroke="#486884"/><path d="M21 21H43V43H32V32" stroke="#f3d696" stroke-width="2.4"/><circle cx="21" cy="21" r="3" fill="#a3e9e7"/><circle cx="32" cy="32" r="3" fill="#f3d696"/></svg>
+ <div><h2><a href="https://zsdeason.github.io/forge-qa/vesper-post/">Vesper Post <span aria-hidden="true">↗</span></a></h2><p class="tag">Systems design · Level design · Hint logic</p></div>
+ <p>Made a nine-stop delivery puzzle where sliding one row can close a route several turns later. Built a guided first flight, six challenges and hints that can tell a stuck player how far to backtrack. Checked the solver against an independent search.</p>
+</div>
+<div class="row">
+ <svg viewBox="0 0 64 64" fill="none" stroke="#f3d696" stroke-width="1.7" aria-hidden="true"><circle cx="32" cy="32" r="30" stroke="#3b536d"/><rect x="12" y="22" width="40" height="25" rx="5"/><path d="M25 22V19Q25 16 28 16H36Q39 16 39 19V22M20 22V47M44 22V47M12 32H52"/><path d="M30 27L39 34L33 42L24 35Z" fill="#a3e9e7" stroke="#112741"/></svg>
+ <div><h2><a href="https://zsdeason.github.io/forge-qa/left-luggage/">The Warm Suitcase <span aria-hidden="true">↗</span></a></h2><p class="tag">Narrative design · Interaction · Clue writing</p></div>
+ <p>Turned the holes in a railway ticket into a reading tool. The player slides the ticket down a timetable, inspects a suitcase and tests an explanation. Each wrong deduction points to the evidence that contradicts it.</p>
+</div>
+</section>
+<section class="tools" aria-label="Production">
+<p><b>Design handoff</b> &nbsp; State transitions, attack timing, animation and effects cues, player feedback and acceptance checks.</p>
+<p><b>Tools</b> &nbsp; JavaScript, Canvas, HTML, CSS, Python, Blender and Unreal Engine. The playable studies above run in a browser.</p>
+</section>
+</main>
+<footer class="bar wrap cv"><span>Rain · Game design</span><a href="mailto:rain.devmain@gmail.com?subject=Game%20design%20brief">Email a brief ↗</a></footer>
+</body></html>
