@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1325">
+<meta name="description" content="Bait a moth into ringing a bell. A playable enemy design with a timed attack, an assisted mode and implementation notes by Rain.">
+<title>Bellwing · An encounter by Rain</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0b1325;--white:#fcf4dc;--cyan:#91e9e4;--gold:#f9ce82;--gray:#b4c5dd;--edge:#283851;--muted:#91a6c6;--serif:Georgia,Times,serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{margin:0;background:radial-gradient(ellipse at 27% 18%,#152342,transparent 53%),var(--bg);color:var(--white);font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+button,a,summary{color:inherit;cursor:pointer;touch-action:manipulation}button{font:inherit;line-height:1.25;background:none;border:0;padding:0;font-weight:550}
+a{text-decoration:none}a:hover,summary:hover{color:var(--cyan);text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+p,h1,h2,h3,h4{margin:0}p{color:var(--gray)}h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.03}
+h1{font-size:clamp(64px,6.4vw,94px);letter-spacing:-.057em;margin:14px 0 12px}
+h2{font-size:clamp(29px,2.85vw,42px);letter-spacing:-.034em}h3{font-size:clamp(26px,2.5vw,34px);letter-spacing:-.026em;margin:0 0 16px}h4{font:26px/1.2 var(--serif);margin:9px 0 10px}
+.wrap{width:min(1200px,91%);margin-inline:auto}
+.bar,.topline,.switchRow,.cap,nav,.word,#reset,#ally,.kicker{display:flex;align-items:center}.bar,.topline,.switchRow,.cap{justify-content:space-between}
+.bar{min-height:76px;font-weight:520;font-size:14px;border-bottom:1px solid var(--edge)}.bar nav{gap:29px}.bar a span,.word{color:var(--gold)}
+.word{gap:12px;font-size:16px}.word svg{width:36px}.word span{opacity:.38}nav a:first-child,.topline a{color:#cedbf0}
+.game{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(325px,1fr);grid-template-areas:'arena intro' 'arena ui';column-gap:clamp(32px,4vw,65px);grid-template-rows:auto auto;align-items:center;padding:clamp(32px,5vw,70px) 0 64px}
+.intro{grid-area:intro;align-self:end}.deck{font:italic clamp(19px,1.6vw,24px)/1.4 var(--serif);max-width:30ch;color:#d2dced}
+.kicker,.cap>span,time{font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.11em;color:var(--cyan)}
+.kicker i{height:7px;width:7px;background:var(--cyan);transform:rotate(45deg);margin:0 11px 0 2px}
+.stage{grid-area:arena;position:relative;isolation:isolate;overflow:hidden;border:1px solid #435572;border-radius:21px;background:#091125;box-shadow:0 16px 54px #03091955;align-self:center}
+canvas{display:block;width:100%;height:auto;aspect-ratio:720/560}.cap{position:absolute;top:12px;left:4%;right:3%;pointer-events:none}.cap>span{color:#c1d6ed}
+#reset{gap:7px;font-size:14px;padding:10px 7px;pointer-events:auto;background:#0b172c88;border-radius:10px}#reset svg{width:17px}
+.positions{display:flex;gap:2.7%;margin:0 6.4% 4.5%}.positions button{flex:1;padding:13px 0;min-height:48px;border:1px solid #46597b;border-radius:10px;background:#15253e;color:#eaf1fa;position:relative}
+kbd{font:12px var(--mono);color:#b8cde8;border:1px solid #6884aa;border-radius:4px;padding:1px 5px;margin-right:6px}
+.positions button[aria-pressed=true]{border-color:var(--cyan);color:#bcfffa;background:#17394b}
+.positions button:disabled{cursor:default}.positions button:not(:disabled):active{transform:translateY(1px)}
+@media(hover:hover){.positions button:hover:not(:disabled),#ally:hover,#reset:hover{color:var(--white);border-color:var(--gold);background:#23334f}}
+.meter{position:absolute;bottom:0;width:100%;display:flex;gap:2px;height:5px;background:#0b1526}
+.meter i{position:relative;flex:900;background:#23364b;overflow:hidden}.meter i:nth-child(2){flex:550}.meter i:nth-child(3){flex:160}.meter i:nth-child(4){flex:1500}.meter i:before{position:absolute;content:'';inset:0;background:var(--cyan);transform-origin:left;transform:scaleX(var(--w,0))}.meter i:nth-child(2):before{background:var(--gold)}.meter i:nth-child(3):before{background:#ff947f}
+.panel{grid-area:ui;align-self:start;margin-top:28px}.switchRow{padding-bottom:24px;border-bottom:1px solid var(--edge);gap:8px}
+.switch{display:flex;gap:4px;background:#091324;border-radius:25px;padding:4px;border:1px solid #304362}
+.switch button,#ally{border-radius:22px;padding:10px clamp(11px,1.1vw,18px);font-size:14px;color:#c5d4ea;min-height:40px}
+.switch [aria-pressed=true]{background:#273d56;color:var(--cyan)}
+#ally{gap:6px;border:1px solid #415373}#ally svg{width:19px}#ally[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan)}
+.prompt{padding-top:23px;min-height:159px}.prompt .kicker{color:var(--gold)}.prompt h2{margin:9px 0 11px}.prompt p:last-child{min-height:3.2em;font-size:17px;color:#d6e4f4}
+#again{margin:19px 0 0;padding:14px 22px;border-radius:9px;color:#0c2230;background:var(--cyan);min-height:48px}#again:hover{background:var(--white)}
+#modeNote,.access,.small{font-size:14px;color:var(--muted);line-height:1.5}#modeNote{margin-top:18px}.access{margin-top:13px}.access p,.detail p{margin-top:10px}summary{color:#c3d7e8}
+#design{border-top:1px solid var(--edge);padding:37px 0 62px}.topline a{font-size:14px}
+.lede{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:50px;margin:48px 0 51px}
+.lede h2{font-size:clamp(40px,4.8vw,70px);letter-spacing:-.044em}.lede p{font-size:clamp(18px,1.6vw,22px);max-width:48ch;color:#d3e2f4}
+.spec{border-top:1px solid var(--edge);padding:38px 0}.spec>p{max-width:77ch}.spec strong{color:var(--white)}.beats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:32px 0 22px}
+.beats div{border-top:2px solid var(--cyan);padding-top:16px}.beats div:nth-child(2){border-color:var(--gold)}.beats div:nth-child(3){border-color:#ff947f}
+time{color:#c9d9ee}.beats p{font-size:15px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:35px 65px}.detail{padding:20px 0}.detail summary{font-size:17px}
+footer.bar{border-top:1px solid var(--edge);border-bottom:0;color:var(--muted);padding-bottom:15px}footer.bar a{color:var(--cyan)}
+@media(max-width:1020px){.game{grid-template-columns:minmax(0,1.36fr) minmax(304px,1fr);gap:0 26px}.panel{margin-top:20px}.switchRow{padding-bottom:16px}.prompt{padding-top:16px}kbd{display:none}.intro .deck{font-size:19px}.positions{gap:2%}#modeNote{margin-top:10px}.beats{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){.wrap{width:min(94%,630px)}.bar{min-height:61px;font-size:13px}.word{font-size:14px;gap:8px}.word svg{width:29px}.bar nav{gap:18px}
+.game{grid-template-columns:100%;grid-template-areas:'intro' 'arena' 'ui';padding:27px 0 38px;gap:0}.intro{margin:0 2% 21px}.intro .deck{max-width:none}.intro .kicker{font-size:11px}
+h1{font-size:clamp(49px,11vw,66px);margin:8px 0 5px}.stage{border-radius:16px}.panel{padding:0 2%;display:flex;flex-direction:column;margin-top:17px}
+.prompt{order:-2;min-height:0;padding:0}.prompt h2{margin:5px 0 6px}.prompt p:last-child{font-size:16px;line-height:1.45;min-height:0}.switchRow{border-top:1px solid var(--edge);border-bottom:0;padding:15px 0 0;margin-top:15px}
+#again{order:-1;margin-top:12px}.lede,.cols{grid-template-columns:1fr;gap:25px}.lede{margin:30px 0}.spec{padding:25px 0}.cap{top:3px}.cap span,#reset{font-size:12px}.positions button{font-size:15px;padding:10px 2px;min-height:44px}.positions{margin-inline:5%;gap:3%}
+#design{padding:23px 2% 32px}.kicker,time{font-size:11px}.bar{margin-inline:auto}.deck{font-size:17px}.topline a{font-size:13px}}
+@media(max-width:540px){.word span,.word{font-size:0}.word{gap:0}.word svg{width:35px}.bar nav{gap:18px}.bar{padding-inline:1%}.intro .deck{font-size:17px}.beats{grid-template-columns:1fr}.beats div{padding-top:10px}.beats h4{display:inline-block;margin-left:12px;font-size:23px}.positions{margin-bottom:5%}.switch button,#ally{font-size:13px;min-height:40px;padding:9px 13px}#ally{min-height:46px}.stage{border-radius:13px}.lede h2{font-size:40px}.prompt p:last-child{font-size:15px}.cap{top:1px}.cap>span{letter-spacing:.06em}}
+@media(max-width:360px){.switch button,#ally{padding:9px 9px}.intro .deck{font-size:15px}.bar{font-size:12px}#ally svg{width:16px}.topline a{font-size:11px}.kicker{letter-spacing:.08em}footer.bar{font-size:11px}}
+@media print{html{color-scheme:light}body,*{background:white!important;color:black!important}.bar,.stage,.panel,.topline a,.kicker{display:none}.game,.lede{display:block;padding:0}.intro,.lede{margin:10px 0}h1{font-size:33pt}.lede h2{font-size:22pt}.lede br{display:block}.spec{break-inside:avoid}.spec,.beats{padding:8px 0;margin:8px 0}.beats{grid-template-columns:1fr 1fr}.cols{gap:18px}}
+</style>
+</head>
+<body>
+<header class="bar wrap">
+  <a class="word" href="index.html" aria-label="Bellwing by Rain"><svg aria-hidden="true" viewBox="0 0 40 33"><g fill="none" stroke="currentColor" stroke-width="1.55"><path d="M19 20Q0 21 2 3Q15 4 19 20L12 29Q8 28 7 23M21 20Q40 21 38 3Q25 4 21 20L28 29Q32 28 33 23M20 0V12M20 24V33"/></g><circle fill="currentColor" cx="20" cy="18" r="2.5"/></svg> Rain <span>/</span> Game design</a>
+  <nav aria-label="On this page"><a href="#design">Design notes</a><a href="projects.html">Project résumé <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main class="wrap">
+  <section class="game" aria-label="Play Bellwing">
+    <div class="intro">
+      <p class="kicker"><i></i> Enemy study &nbsp; / &nbsp; Action RPG</p>
+      <h1>Bellwing</h1>
+      <p class="deck">Can you make a moth ring its own alarm?</p>
+    </div>
+    <div class="stage" id="stage">
+      <canvas id="arena" width="1440" height="1120" aria-hidden="true"></canvas>
+      <div class="cap"><span id="round">01 &nbsp; / &nbsp; 03</span><button id="reset" aria-label="Reset this attempt"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3 6.2M4 5v7h7" fill="none" stroke="currentColor" stroke-width="2"/></svg> Reset</button></div>
+      <div class="positions" role="group" aria-label="Choose a position. You can use the number keys.">
+        <button data-lane="0" aria-keyshortcuts="1"><kbd>1</kbd> Left</button>
+        <button data-lane="1" aria-keyshortcuts="2"><kbd>2</kbd> Middle</button>
+        <button data-lane="2" aria-keyshortcuts="3"><kbd>3</kbd> Right</button>
+      </div>
+      <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="panel">
+      <div class="switchRow">
+        <div role="group" aria-label="Timing" class="switch"><button id="guide" aria-pressed="true">Guided</button><button id="live" aria-pressed="false">Real time</button></div>
+        <button id="ally" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="7" r="4"/><path d="M2 22Q2 14 11 14T20 22M19 4a4 4 0 0 1 0 8M22 15q7 0 7 7"/></svg> <span>Add ally</span></button>
+      </div>
+      <div role="status" aria-live="polite" aria-atomic="true" class="prompt">
+        <p class="kicker" id="step">01 &nbsp; / &nbsp; Draw the shot</p>
+        <h2 id="question">Line up the bell.</h2>
+        <p id="hint">Choose the spot in front of the gold bell. The moth follows you until its wings close.</p>
+      </div>
+      <button id="again" hidden>Try again</button>
+      <p id="modeNote">Guided play pauses when the moth locks on. Pick a second spot to finish the move.</p>
+      <details class="access"><summary>Controls and symbols</summary>
+        <p>Tap a lane, use keys 1 to 3 or focus a button and press Enter. R resets. A white cloak marks you. The striped line tracks you. A solid line stays put. A second, hollow cloak is a simulated ally.</p>
+      </details>
+      <noscript>This playable study needs JavaScript. Read the full mechanic below.</noscript>
+    </div>
+  </section>
+  <article id="design">
+    <div class="topline"><p class="kicker">Design notes &nbsp; / &nbsp; 01</p><a href="#stage">Play again ↑</a></div>
+    <div class="lede">
+      <h2>When is it safer<br>to stand still?</h2>
+      <p>A player who dodges on the first warning teaches the moth to miss the bell. Wait for the wings to close and the same sidestep earns a chance to attack. I want players to watch the creature instead of a countdown.</p>
+    </div>
+    <section class="spec">
+      <h3>A readable attack</h3>
+      <p>Bellwing wears a porcelain shell. Its own shot can ring the brass bell behind the marked player. The vibration parts the shell for <strong>1.5 seconds</strong>. In a full encounter that is the team’s opening. This prototype ends at recovery.</p>
+      <div class="beats" role="list">
+        <div role="listitem"><time>0.00 s</time><h4>Track</h4><p>Wings spread. A broken line follows the marked player. Raise the pitch of a soft wing rattle.</p></div>
+        <div role="listitem"><time>0.90 s</time><h4>Lock</h4><p>Wings snap shut with a click. Freeze the aim. Close the gaps in the line. Give the player 550 ms to step out.</p></div>
+        <div role="listitem"><time>1.45 s</time><h4>Strike</h4><p>Resolve the marked lane once. A player still there takes the hit and stops the shot. Otherwise let it travel through.</p></div>
+        <div role="listitem"><time>1.61 s</time><h4>Ring</h4><p>If the shot reaches the bell, open the shell and let one note decay. On a miss, keep the shell closed. Reset at 3.11 s.</p></div>
+      </div>
+      <p class="small">The demo plays silently. The sound cues above are direction for a full mix. Shape and movement carry the timing on their own.</p>
+    </section>
+    <section class="spec cols">
+      <div><h3>One decision per mark</h3><p>Only the player with the solid cloak can steer or block the shot. A teammate can stand on the line without stealing the mark. Add the ally and send a shot through it to see the rule.</p></div>
+      <div><h3>From lanes to open space</h3><p>Use the marked player’s position at lock to set a ground ray. Keep the bell visible beyond them. In co-op, choose the next eligible player in rotation. Bots stay off the mark and save a heavy strike for the open shell.</p></div>
+      <div><h3>Interruptions</h3><p>If the target leaves before lock, unwind the wings and pick again after recovery. After lock, keep the committed line and skip damage to the missing target. Never jump a locked shot to a teammate.</p></div>
+      <div><h3>What I would test</h3><p>Hide the instructions after the first ring. Move the bell. Track which players line up the next shot but dodge before the lock. If they know where to stand yet leave early, strengthen the wing snap before extending the window.</p></div>
+    </section>
+    <details class="spec detail"><summary>Prototype rules and checks</summary>
+      <p>Three discrete positions. A move takes effect on input. At exactly 900 ms the old lane is locked before a new step takes effect. At 1,450 ms the hit resolves before any new input. Guided play pauses the clock at lock. Real time uses the same rules without that pause. Changing mode or adding an ally restarts the attempt.</p>
+      <p>The three outcomes are a hit, a clean escape that misses the bell, or a ring. Local tests cover the 108 combinations of bell position, aim, escape, timing mode and ally presence. Those are rules checks. A human playtest is still needed to tune the timing.</p>
+    </details>
+  </article>
+</main>
+<footer class="bar wrap"><span>Original concept by Rain</span><a href="mailto:rain.devmain@gmail.com?subject=Encounter%20design">Send a brief ↗</a></footer>
+<script>
+/* One clock in integer milliseconds. A tap at a boundary belongs to the
+   next phase. Stepping commits on input, the trail is only an afterimage. */
+(function(root){
+  'use strict';
+  const lock=900, fire=1450, ring=1610, finish=3110;
+  const valid=i=>Number.isInteger(i)&&i>=0&&i<=2;
+  const labels=['left','middle','right'];
+  function begin(bell=1,guided=true,team=false) {
+    if (!valid(bell)) throw RangeError('bell');
+    return {bell,guided,team,at:0,phase:'ready',lane:0,aim:null,hit:null,outcome:null,hold:false};
+  }
+  function advance(a,ms) {
+    if(!Number.isFinite(ms)||ms<0) throw RangeError('elapsed');
+    if(a.phase==='ready'||a.phase==='done'||a.hold) return a;
+    const b={...a,at:Math.min(finish,a.at+Math.floor(ms))};
+    if(b.at>=lock&&a.aim===null) {
+      b.aim=a.lane;
+      if(b.guided){ b.at=lock; b.hold=true; }
+    }
+    if(b.at>=fire&&b.hit===null) b.hit=b.lane===b.aim;
+    if(b.at>=ring) b.outcome=b.hit?'hit':b.aim===b.bell?'stun':'evade';
+    b.phase=b.at<lock?'track':b.at<fire?'lock':b.at<ring?'strike':b.at<finish?'recover':'done';
+    return b;
+  }
+  function step(a,lane) {
+    if(!valid(lane))throw RangeError('lane');
+    if(!['ready','track','lock'].includes(a.phase)) return a;
+    return {...a,phase:a.phase==='ready'?'track':a.phase,lane,hold:false};
+  }
+  const rules=Object.freeze({lock,fire,ring,finish,labels,begin,advance,step});
+  if(typeof module!=='undefined'&&module.exports) module.exports=rules;
+  else root.BellRules=rules;
+})(typeof window!=='undefined'?window:globalThis);
+</script><script>
+/* Vector art. Design coordinates 720 by 560. Only redraw while the game clock is running. */
+function createBellArt(canvas) {
+  'use strict';
+  const R=BellRules, ctx=canvas.getContext('2d'), tau=Math.PI*2;
+  let c=ctx;
+  const colors={ice:'#a8fff6',gold:'#ffda85',ember:'#ff8c77',midnight:'#0b1730'};
+  const sat=v=>Math.min(1,Math.max(v,0));
+  const X=(ln,y)=>360+(ln-1)*(y-154)*.82;
+  const path=(d,f,s,w=1)=>{const p=new Path2D(d);if(f){c.fillStyle=f;c.fill(p)}if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke(p)}};
+  function oval(x,y,r,h,f,s,w=1,a=0,b=tau){c.beginPath();c.ellipse(x,y,r,h,0,a,b);if(f){c.fillStyle=f;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke()}}
+  function lg(x,y,xx,yy,...cols) {const g=c.createLinearGradient(x,y,xx,yy);cols.forEach((v,i)=>g.addColorStop(i/(cols.length-1),v));return g}
+  function glow(x,y,r,f){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,f);g.addColorStop(1,f.slice(0,7)+'00');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}
+  function spark(x,y,m,color){c.save();c.translate(x,y);c.scale(m,m);path('M0 -1 Q.07 -.09 .66 0 Q.07 .09 0 1 Q-.07 .09 -.66 0 Q-.07 -.09 0 -1',color);c.restore()}
+  function disk(x,y,r,f,s,w=1){oval(x,y,r,r,f,s,w)}
+  function line(x,y,u,v,col,w=1){c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+  function temple(x,y,a){
+    c.save();c.translate(x,y);c.scale(a,a);
+    for(let n=0;n<3;n++){
+      const wid=39-n*7,py=-n*26;c.fillStyle='#101a32';c.fillRect(-wid*.48,py-18,wid*.96,30);
+      for(let j=-1;j<=1;j++) line(j*8,py-10,j*8,py-4,n===2?'#fbc994a0':'#e8ae7c69',3);
+      c.save();c.translate(0,py-17);c.scale(wid/38,.8);
+      path('M-43 -10Q-30 -2 -4 -23L0 -29L4 -23Q30 -2 43 -10L36 0L31 1L31 5L-31 5L-31 1L-36 0Z','#0e1a34','#3b4c74',1.2);
+      c.restore();
+    }
+    line(0,-80,0,-118,'#101b31',2);disk(0,-105,3,'#192343');c.restore();
+  }
+  let seed=4819;
+  const rand=()=>((seed=seed*16807%2147483647)-1)/2147483646;
+  function backdrop(){
+    c.fillStyle=lg(0,0,0,555,'#0d1832','#273a69','#536a91','#213453','#132843','#091125');
+    c.fillRect(0,0,720,560);glow(360,110,252,'#838ec767');
+    for(let i=0;i<164;i++) {
+      let x=rand()*720,y=rand()*258;
+      if(i%17===0)spark(x,y,rand()*7+2,'#ffefc3bc');else disk(x,y,rand()+.2,'#dfebff9d');
+    }
+    disk(360,153,129,lg(360,25,360,259,'#bce4fe35','#7dc6ee15'),'#c4ddf56b',1);
+    disk(360,153,140,null,'#d5d5ef37',1);
+    for(let a=0;a<60;a++){
+      let p=a*tau/60,h=a%5?132:137;
+      line(360+Math.cos(p)*129,153+Math.sin(p)*129,360+Math.cos(p)*h,153+Math.sin(p)*h,'#e5f2ff63',1.25)
+    }
+    for(let row=0;row<2;row++){
+      let d='M-45 323 ';for(let i=-2;i<=32;i++)d+='L'+(i*25)+' '+(218+row*17-50*rand()+35*Math.sin(i*.47))+' ';
+      path(d+'L744 323Z',row?'#30446d':'#435481');
+    }
+    for(let i=0;i<26;i++){let x=rand()*720,y=185+rand()*83;oval(x,y,rand()*170,1+rand()*3.2,'#bfcee51d')}
+    temple(638,246,.95);temple(696,262,.54);temple(46,268,.71);temple(111,259,.43);
+    path('M0 196 L24 215 30 210 54 237 94 248 115 242 151 258 184 259 221 280 0 286Z','#142440');
+    path('M720 230L689 239 673 235 655 240 612 238 589 250 563 249 541 264 518 265 475 283 720 285Z','#142440');
+    c.fillStyle=lg(0,252,0,555,'#20376040','#142947','#101e37','#091125');c.fillRect(0,252,720,308);
+    for(let i=0;i<270;i++){
+      let x=rand()*720,y=266+rand()*224;line(x,y,x+3+rand()*43,y,'#b1d9ef18',rand()*.85+.4)
+    }
+    for(let i=0;i<17;i++){
+      let w=rand()*15,y=269+rand()*83,x=635+rand()*20;line(x-w,y,x+w,y,'#ffda791f',rand()*1.7+.6);
+    }
+    for(let k=0;k<5;k++)oval(360,466,310+k*27,144+15*k,null,k===1?'#769eca33':'#627fa825',1.5);
+    for(let i=0;i<3;i++){
+      const x=X(i,368);
+      line(360,154,X(i,530),530,'#b8d2fe23',2);
+      for(let j=0;j<6;j++){let y=257+16*j;disk(X(i,y),y,1.7,'#afdaee63')}
+      oval(x,368,71,25,'#10223b','#7899bc5e',1.5);
+      oval(x,368,60,20,'#172e4a','#6c94b868',1);
+      oval(x,368,37,12,null,'#7b9ecd49',1);
+      for(let j of [-1,1])spark(x+j*70,368,4,'#8eaac5');
+      const bx=X(i,479);oval(bx,496,71,16,'#0c182c','#8f9fc751',1);
+      oval(bx,496,50,10,null,'#94a4bc4a',1);spark(bx,491,9,'#7c9cb882')
+    }
+    for(let n=0;n<19;n++){
+      let y=260+rand()*266,x=rand()*720;
+      if(x>44&&x<674)continue;
+      spark(x,y,3+7*rand(),'#cbeeddbd');
+    }
+  }
+  const bg=document.createElement('canvas');bg.width=canvas.width;bg.height=canvas.height;
+  c=bg.getContext('2d');c.scale(2,2);backdrop();c=ctx;
+  function wing(fold,sway,open){
+    c.save();c.rotate(-.02+sway+fold*.78+open*.09);c.scale(1-.36*fold,1-.08*fold);
+    // Hindwing and trailing streamers.
+    path('M14 19Q39 109 126 124Q104 111 101 92Q141 103 163 64Q166 33 118 2L49 -4Z',lg(19,5,130,87,'#172350','#705bb0','#8e91ce'),'#c3dafa',2);
+    path('M13 18Q55 103 126 123Q108 117 97 81Q122 77 143 54L90 46Z','#201f57');
+    path('M26 32Q57 85 95 92L76 68L112 70L132 51L83 51Z','#968bda');
+    path('M75 54 Q129 98 101 131 Q81 156 100 168Q90 147 113 139Q143 115 111 66Z',lg(0,76,0,168,'#93dfeb','#785ba4','#efd69d'),'#dbedec88');
+    path('M104 74Q141 122 101 142',null,'#d6c3ff',1.4);
+    spark(101,168,8,'#ffdf9d');
+    // Leading edge, individual translucent scales and eye spot.
+    path('M13 10 C63 -80 126 -48 208 -97 C207 -46 184 -4 162 7 Q175 12 164 29 Q136 30 126 47 Q109 65 75 48 Q52 63 15 27Z',lg(7,-12,186,6,'#191b46','#334284','#5c91c5','#c2ffec'),'#ecd29b',2.6);
+    path('M17 3Q84 -64 160 -69Q112 -49 95 -17 Q59 -18 18 14Z','#6a85bc');
+    path('M31 -6Q72 -61 149 -62 C113 -57 122 -39 57 -17Z','#b2ebeb');
+    path('M16 13Q78 -10 114 -39Q170 -57 203 -91 Q168 -28 159 -16Q100 28 70 29Z','#bddfea');
+    path('M35 22L102 18 Q139 -10 183 -46 Q161 -7 121 12Q87 39 75 42Z','#553f93');
+    path('M20 13Q53 -5 102 -24Q139 -39 197 -77M21 15Q60 16 111 -12Q188 -53 206 -95M32 18Q67 47 77 47M47 24Q108 61 131 40M122 10Q133 25 159 27',null,'#131f496f',2);
+    path('M13 13Q60 -51 150 -67Q194 -89 208 -97Q180 -79 176 -71Q96 -52 61 -24Z','#fbebbf');
+    c.save();c.translate(118,-8);c.rotate(-.61);
+    oval(0,0,46,23,'#233767','#ffdda3',2);
+    oval(0,0,36,19,lg(0,-20,0,15,'#e27a72','#f8bc76','#ffe6a1'));
+    oval(3,-1,24,15,'#293266','#fceac5',1.5);
+    path('M-12 0L2 -10L18 0L2 10Z','#90f8e3');disk(3,0,6,'#152450');disk(7,-3,2.5,'#faffee');
+    c.restore();
+    for(let i=0;i<7;i++)disk(51+17*i,-12-i*8,1+i*.21,'#fff0c1');
+    spark(154,-53,8,'#fff4d8');spark(79,31,6,'#ddfbff');c.restore()
+  }
+  function moth(s){
+    let t=s.at,fold=s.phase==='ready'?0:sat((t-710)/190)*(1-sat((t-1450)/180)),
+        open=s.outcome==='stun'?sat((t-1610)/140):0;
+    c.save();c.translate(360,149+(s.phase==='ready'?0:Math.sin(t*.005)*4)+open*12);
+    glow(0,0,172,'#b2f4f68a');
+    for(let sign of [1,-1]){
+      c.save();c.scale(sign,1);wing(fold,Math.sin(t*.014)*.033,open);
+      path('M5 -11 Q39 -31 30 -60Q29 -67 24 -63Q21 -58 26 -56',null,'#ffedae',2);spark(26,-62,6,'#fff3c3');
+      c.restore();
+    }
+    path('M0 -19 Q43 9 0 74 Q-43 9 0 -19Z','#152141','#f3ce93',2);
+    for(let j=0;j<3;j++) path('M-10 '+(29+j*9)+' l10 6 l10 -6',null,'#7ebade',2);
+    for(let sign of [-1,1]){
+      c.save();c.scale(sign,1);c.translate(open*15,0);c.rotate(-open*.31);
+      path('M1 -19Q6 -25 17 -30Q13 -16 26 4L19 25L4 44L0 22Z',lg(0,5,25,8,'#7a91a8','#faeece','#fffbeb'),'#ffe1a1',1.6);
+      path('M6 5L20 -1L13 10L7 10Z','#1a2d53');disk(12,6,2.9,'#ff9472');c.restore()
+    }
+    path('M0 -35L7 -20L0 -12L-7 -20Z','#ffcf72','#ffffcb',1.2);
+    const light=fold>.96?colors.ember:open?colors.gold:colors.ice;
+    if(open)glow(0,22,58,'#ffc16bf2');
+    disk(0,22,open?14:8,light,'#223052',1.7);spark(0,22,open?31:8,'#fff8df');
+    if(open){oval(0,15,51,51,null,'#ffde8ed9',1.5);for(let i=0;i<8;i++){let a=i*tau/8;spark(Math.cos(a)*52,15+Math.sin(a)*52,6,'#f8d581')}}
+    c.restore()
+  }
+  function bell(x,y,ring,t) {
+    c.save();c.translate(x,y);glow(0,0,89,ring?'#ffba4fba':'#f8b7465c');
+    if(ring){
+      for(let n=0;n<3;n++){
+        let v=(Math.max(0,t)/770+n/3)%1;
+        c.save();c.globalAlpha=1-v;oval(0,0,40+110*v,30+85*v,null,'#ffd88a',3-v*2);c.restore()
+      }
+      c.rotate(.19*Math.sin(t*.02)*Math.exp(-t*.002));
+    }
+    c.lineJoin='round';
+    oval(0,25,38,9,'#ffc6572e','#f5d3889f',2);
+    path('M-46 38V-46Q-37 -40 0 -46Q37 -40 46 -46V38M-49 34H-38M49 34H38',null,'#1b2040',9);
+    path('M-43 36V-42H43V36M-50 36H-36M50 36H36',null,'#b5794f',5);
+    path('M-60 -51Q-45 -39 0 -50Q45 -39 60 -51L50 -38Q0 -30 -50 -38Z','#9f5548','#ffd996',2);
+    oval(0,-31,7,9,'#794840','#ffe2a6',3);
+    line(0,-43,0,-34,'#ffe9b0',3);disk(0,24,8,'#ffce63','#5f3d49',1.5);
+    path('M-31 15 C-17 7 -36 -21 0 -26 C36 -21 17 7 31 15Z',lg(-28,-2,27,-6,'#995633','#ffcf65','#fff6bf','#ffce61','#b36331'),'#fff8bf',2);
+    path('M-30 11 Q0 18 30 11L34 22 Q0 29 -34 22Z','#ec9d42','#fff8c0',2);
+    path('M-20 -9Q0 -14 20 -9M-22 4 Q0 0 22 4',null,'#ab6827',1.6);
+    disk(0,-3,10,'#6d3b3b','#ffe0a0',1.6);spark(0,-3,8,'#ffe992');c.restore()
+  }
+  function pawn(x,y,ally,hit) {
+    const edge=ally?'#e1c6ff':hit?'#ff9678':'#97ffef';
+    c.save();c.translate(x,y);if(ally){c.scale(.83,.83);glow(0,-30,56,'#292158e8')}
+    oval(0,3,39,13,'#0015308c',edge,2);
+    if(!ally){glow(0,-19,59,hit?'#ef676898':'#8cebe55d');oval(0,2,49,18,null,edge,2)}
+    path('M-8 -32Q-34 -25 -38 -41Q-30 -34 -6 -40L18 -28Q38 -19 54 -34Q51 -20 28 -16L40 -10Q16 -12 11 -20Z',ally?'#ae88cc':'#ff785f','#442b4e',1.5);
+    path('M-4 -42Q-16 -29 -24 -3Q-10 -9 -2 7Q12 -5 25 0L8 -43Z',ally?'#182342':lg(-20,-5,21,-29,'#a8d1da','#f4fff7','#d2ebe8'),edge,2);
+    path('M0 -35Q2 -13 -7 -6L-2 0L8 -13L5 -33Z',ally?'#8675b8':'#317e9a');
+    path('M-19 -39Q-12 -65 0 -67Q12 -65 19 -39Q16 -25 0 -25Q-16 -25 -19 -39Z',ally?'#262544':'#f9f9ea',edge,2);
+    path('M-14 -39L0 -54L14 -39Q10 -28 0 -29Q-10 -28 -14 -39Z','#152037');
+    disk(-5,-39,2.1,edge);disk(5,-39,2.1,edge);spark(0,-57,6,ally?'#d1bcff':'#e9a65e');
+    if(!ally)path('M-9 -82L0 -74L9 -82',null,'#94ffed',4);
+    if(hit){glow(0,-28,55,'#ff675cb4');path('M-11 -43L11 -16M11 -43L-11 -16',null,'#ffefe3',5)}
+    c.restore()
+  }
+  function draw(s){
+    c.setTransform(1,0,0,1,0,0);c.drawImage(bg,0,0);c.setTransform(2,0,0,2,0,0);c.lineCap='round';
+    const aim=s.aim??s.lane, to=s.hit?367:469, stop=X(aim,to);
+    let a=s.phase==='track'||s.phase==='ready',h=s.phase==='lock',active=s.phase==='strike';
+    let col=a?'#94f9e8':h?'#ff956e':'#ffe5aa';
+    if(a||h||active){
+      line(360,154,stop,to,a?'#83f2e416':'#fa704044',a?27:39);
+      c.save();
+      if(a){c.setLineDash([9,12]);c.lineDashOffset=-s.at*.08}
+      else{for(let i of [-15,15])line(360+i,154,stop+i,to,'#ffd09a99',2)}
+      line(360,154,stop,to,col,h?5:3.3);c.restore();
+      if(h){let x=X(aim,368);oval(x,368,61,23,null,'#ff9371',4);for(let i of [-1,1])path('M'+(x+62*i)+' 357l'+(-10*i)+' 11l'+(10*i)+' 11',null,col,4)}
+    }
+    moth(s);
+    if(s.team)pawn(360,276,true,false);
+    bell(X(s.bell,479),470,s.outcome==='stun'&&s.phase!=='done',s.at-R.ring);
+    pawn(X(s.lane,368),368,false,s.hit);
+    if(s.phase==='ready'||s.phase==='track'){
+      for(let i=0;i<3;i++) if(i!==s.lane){let x=X(i,368);path('M'+x+' 357l12 11 -12 11 -12 -11Z',i===s.bell?'#ffd68433':null,i===s.bell?'#ffda87':'#7498b8',2)}
+    }
+    if(active){
+      const d=sat((s.at-R.fire)/160),y=159+(to-159)*d;
+      line(360,157,X(aim,y),y,'#ffb760',16);line(360,157,X(aim,y),y,'#fff9d3',7);spark(X(aim,y),y,36,'#fff8e1')
+    }
+    if(s.at>=R.ring){
+      let hit=s.outcome==='hit',x=X(aim,hit?368:479),y=hit?348:470;
+      c.save();c.globalAlpha=.6;c.setLineDash([3,7]);line(360,196,x,y,hit?'#ff9f84':'#fac178',2);c.restore();
+      if(s.outcome==='evade')oval(x,492,49,16,null,'#ffdbaa',3);
+      if(s.outcome==='stun'){for(let i=-1;i<2;i++){spark(x+i*41,399+Math.abs(i)*13,13-4*Math.abs(i),'#fff3af')}}
+    }
+  }
+  return draw;
+}
+</script><script>
+'use strict';
+(() => {
+  const $=s=>document.querySelector(s);
+  const arena=$('#arena'), paint=createBellArt(arena);
+  const lanes=[...document.querySelectorAll('[data-lane]')];
+  const meter=[...document.querySelectorAll('.meter i')];
+  const {begin,step,advance,labels,lock,fire,ring,finish}=BellRules;
+  const beats=[0,lock,fire,ring,finish], levels=[1,2,0];
+  const next=$('#again'), motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let round=0, state=begin(), timer=0, last=0, id='', bgAt=null;
+  const $press=(b,f)=>b.setAttribute('aria-pressed',String(f));
+  function words(){
+    const s=state,dir=labels[s.bell],place=labels[s.aim], pos=labels[s.lane];
+    if(s.phase==='ready')return ['01  /  Draw the shot','Line up the bell.',
+       'The bell is in the '+dir+' lane. Choose where to stand. The moth follows you until its wings close.'];
+    if(s.phase==='track')return ['01  /  Tracking','Hold your ground.','Aim down the '+pos+' lane. Step aside when the wings close.'];
+    if(s.phase==='lock')return ['02  /  Aim fixed','Step off the line.','The shot is locked on the '+place+' lane. Choose another spot to escape.'];
+    if(s.phase==='strike')return ['03  /  Strike','The shot is away.','Your position is fixed for this strike.'];
+    if(s.outcome==='stun')return ['03  /  Bell struck','Shell open!','You drew the shot, then slipped away. '+(s.team&&s.aim===1?'Your partner stood safely in the path. ':'')+'The team gets 1.5 seconds to attack.'];
+    if(s.outcome==='hit')return ['03  /  Intercepted','It caught you.','You stayed in the '+place+' lane. Move after the wings close to let the shot reach the bell.'];
+    return ['03  /  Clear','A clean dodge.','You escaped, but the shot missed the bell. Draw the aim to the '+dir+' lane before the wings close.'];
+  }
+  function show(){
+    const s=state;
+    const key=[s.phase,s.lane,s.team,s.guided,round,s.outcome].join('/');
+    if(id!==key){
+      id=key;const [a,b,d]=words();
+      $('#step').textContent=a;$('#question').textContent=b;$('#hint').textContent=d;
+      $('#round').textContent='BELL 0'+(round+1)+' / 03';
+      $press($('#guide'),s.guided);$press($('#live'),!s.guided);
+      $press($('#ally'),s.team);
+      $('#ally span').textContent=s.team?'Remove ally':'Add ally';
+      $('#modeNote').textContent=s.team?'The hollow cloak is an ally. Only your solid cloak can block the shot. '+(s.guided?'Time pauses at lock.':'You have 550 ms to dodge.'):(s.guided?'Guided play pauses when the moth locks on. Pick a second spot to finish the move.':'Real time gives you 550 ms to move after lock. The first choice starts the clock.');
+      lanes.forEach((el,i)=>{
+        $press(el,s.lane===i);el.disabled=!['ready','track','lock'].includes(s.phase);
+        el.setAttribute('aria-label',labels[i]+(s.bell===i?', bell':'')+(s.lane===i?', your position':'')+(s.aim===i?', targeted':''));
+      });
+      next.hidden=s.phase!=='done';
+      if(!next.hidden)next.textContent=s.outcome==='stun'?(round===2?'Play from the start':'Next bell →'):'Try again';
+      if(!next.hidden&&document.activeElement===document.body&&document.hasFocus())next.focus({preventScroll:true});
+    }
+    for(let j=0;j<4;j++)meter[j].style.setProperty('--w',Math.min(1,Math.max(0,(s.at-beats[j])/(beats[j+1]-beats[j]))));
+    if(!motion.matches||s.phase==='ready'||s.phase==='done'||s.hold||view!==id)paint(s);
+    view=id;
+  }
+  let view='';
+  const active=()=>!['ready','done'].includes(state.phase)&&!state.hold;
+  function update(t) {
+    if(active()&&bgAt==null){
+      const dt=Math.max(0,Math.floor(t-last));last+=dt;
+      state=advance(state,dt);
+    }
+  }
+  function frame(){timer=0;update(performance.now());show();schedule()}
+  function schedule(){if(!timer&&active()&&bgAt==null)timer=requestAnimationFrame(frame)}
+  function move(i){
+    const t=performance.now();update(t);
+    if(!active())last=t;
+    state=step(state,i);show();schedule();
+  }
+  function start(i=round,g=state.guided,team=state.team) {
+    cancelAnimationFrame(timer);timer=0;round=i;id='';state=begin(levels[i],g,team);show();
+  }
+  lanes.forEach((b,i)=>b.addEventListener('click',()=>move(i)));
+  arena.addEventListener('click',e=>{
+    const b=arena.getBoundingClientRect(),x=(e.clientX-b.left)*720/b.width,y=(e.clientY-b.top)*560/b.height;
+    if(y<277||y>548)return;
+    const separation=(y-154)*.82/2;
+    move(x<360-separation?0:x>360+separation?2:1);
+  });
+  $('#reset').onclick=()=>start();
+  $('#guide').onclick=()=>start(round,true);
+  $('#live').onclick=()=>start(round,false);
+  $('#ally').onclick=()=>start(round,state.guided,!state.team);
+  next.onclick=()=>{start(state.outcome==='stun'?(round+1)%3:round);lanes[0].focus({preventScroll:true})};
+  document.addEventListener('keydown',e=>{
+    if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    if(/^[1-3]$/.test(e.key)){e.preventDefault();move(+e.key-1)}
+    if(e.key.toLowerCase()==='r')start();
+  });
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){bgAt=performance.now();cancelAnimationFrame(timer);timer=0}
+    else if(bgAt!=null){last+=performance.now()-bgAt;bgAt=null;schedule()}
+  });
+  show();
+})();
+</script>
+</body>
+</html>
