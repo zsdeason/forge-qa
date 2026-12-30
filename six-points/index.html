@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="When eight percent becomes fourteen, what is the increase? A 22-second data animation and a slider to test the arithmetic.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0a1022">
+<meta property="og:title" content="Six points · A data short by Rain">
+<meta property="og:image" content="https://zsdeason.github.io/forge-qa/six-points/poster.jpg">
+<meta property="og:description" content="Six points or 75%? Watch what happens when you change the starting share.">
+<title>Six points · Data in motion by Rain</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#f3f5ff;--mint:#8ceeff;--red:#ffab7e;--deep:#090e1f;--rule:#454b72;--mono:'SFMono-Regular',Consolas,Menlo,monospace}
+body{margin:0;background:radial-gradient(ellipse at 75% 23%,#211d45,transparent 63%),var(--deep);color:var(--paper);font:17px/1.5 'Avenir Next','Helvetica Neue',Arial,sans-serif}
+main{margin:auto;padding:3.5vh 4.6vw;display:grid;grid-template-columns:minmax(0,1fr) min(39vw,43vh,427px);grid-template-areas:'title watch' 'menu watch' 'after watch';gap:18px clamp(24px,6vw,88px);align-content:center;max-width:1170px;min-height:100vh}
+header{grid-area:title;align-self:end}
+.sign{display:flex;gap:14px;align-items:center;font:700 .76rem/1.3 var(--mono);color:var(--mint);letter-spacing:.105em;text-transform:uppercase}
+.disc{width:26px;height:18px;border-radius:4px;background:linear-gradient(90deg,var(--mint) 46%,transparent 46% 55%,var(--red) 55%);transform:rotate(-9deg)}
+h1{font-size:clamp(50px,6vw,82px);letter-spacing:-.057em;line-height:.98;margin:26px 0 21px;font-weight:800}
+h1 em{color:#c4b6ff;font-family:Georgia,'Times New Roman',serif;font-weight:500;letter-spacing:-.055em;display:inline}
+p{margin:0 0 .82em}
+.intro{font-size:clamp(17px,1.6vw,21px);max-width:42ch;line-height:1.45;margin:0}
+.watch{position:relative;grid-area:watch;align-self:center;width:100%;aspect-ratio:9/16;box-shadow:0 15px 65px #0009;overflow:hidden;border-radius:5px;background:#121932}
+video,.begin,.begin img{display:block;width:100%;height:100%;margin:0;border:none;object-fit:contain}
+.begin{appearance:none;-webkit-appearance:none;background:#0a1022 url(poster.jpg) center/cover no-repeat;padding:0;cursor:pointer;position:absolute;inset:0;overflow:hidden;z-index:2}
+.begin img{position:absolute;inset:0;display:block;max-width:none;object-fit:cover}
+[hidden]{display:none!important}
+.begin span{font:700 14px/1.1 var(--mono);position:absolute;top:60.8%;left:50%;transform:translate(-50%,-50%);border-radius:50px;color:var(--deep);background:var(--mint);padding:14px 22px;white-space:nowrap}
+.begin:hover span{background:#ffab7e;color:#081f23}
+nav{grid-area:menu;align-self:center;display:flex;flex-wrap:wrap;gap:8px}
+nav button{flex:1 0 auto;color:var(--paper);border:1px solid #505b89;min-height:56px;border-radius:5px;padding:8px 13px;background:none;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+nav small{color:var(--mint);display:block;font:600 12px/1.5 var(--mono)}
+nav button:hover,nav button[aria-current]{background:var(--mint);border-color:var(--mint);color:var(--deep)}
+nav button:hover small,nav button[aria-current] small{color:inherit}
+.tail{grid-area:after;align-self:start;font-size:15px}
+a{color:var(--mint);text-decoration-thickness:1px;text-underline-offset:.23em}
+a:hover,summary:hover{color:#ff997c}
+:focus-visible{outline:3px solid #ffc760;outline-offset:3px}
+.begin:focus-visible,video:focus-visible{outline-offset:-5px}
+details{border:solid var(--rule);border-width:1px 0}
+summary{padding:14px 0;cursor:pointer;font-weight:bold;font-size:16px}
+details p{max-width:53ch}
+footer{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:20px}
+footer a{padding:6px 0}
+footer a:first-child{font-weight:bold}
+@media(max-width:730px){
+main{display:flex;flex-direction:column;align-items:center;min-height:0;max-width:480px;padding:19px 16px 32px;gap:15px}
+header,.tail,nav{width:100%}
+.sign{font-size:11px;gap:9px}.disc{width:18px;height:18px;border-width:4px;padding:1px}
+h1{font-size:clamp(30px,10vw,45px);margin:10px 0 8px;letter-spacing:-.05em}
+h1 em{display:inline}
+.intro{font-size:15px;line-height:1.4}
+.watch{width:min(100%,max(245px,calc((100svh - 238px) * .5625)))}
+nav{gap:6px}nav button{font-size:14px;padding:6px 5px;min-height:52px}
+.begin span{padding:9px 18px;font-size:12px}
+footer{gap:9px 23px;margin-top:12px}
+}
+section{background:#181e385e;border:1px solid var(--rule);padding:15px 18px;border-radius:12px;margin-bottom:16px}
+section h2{font-size:1.08rem;margin:0 0 3px}
+section p{color:#c6cde3;font-size:15px;margin-bottom:9px;line-height:1.35}
+.lab{display:flex;justify-content:space-between;align-items:center;gap:10px}
+input{accent-color:var(--mint);width:100%;height:32px;margin:0;padding:0;cursor:pointer}
+#reset{background:none;border:0;color:var(--mint);font:inherit;font-size:14px;font-weight:650;padding:8px 4px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+output{color:var(--red);font:600 1.18rem/1.24 var(--mono);display:block}
+strong{color:var(--mint)}.src{font-size:14px;color:#c6cde3;line-height:1.42}.watch{border-radius:15px;outline:1px solid #38446c}
+@media(max-width:560px){.begin span{padding:10px 16px}section{padding:13px 14px}output{font-size:1rem}.src{font-size:13px}}
+</style></head>
+<body><main>
+<header><div class="sign"><span class="disc" aria-hidden="true"></span>Rain &nbsp;/&nbsp; Data in motion &nbsp; 00:22</div>
+<h1>Six <em>points.</em></h1>
+<p class="intro">The share of traditional SaaS vendors billing for AI features rose from 8% to 14% in Ramp’s data. How can that also be a 75% jump?</p></header>
+<div class="watch">
+<video controls playsinline preload="metadata" width="720" height="1280" src="six.mp4" poster="poster.jpg" aria-label="Six points, 22 seconds">
+<track kind="captions" label="English · sounds" srclang="en" src="sounds.vtt">
+<a href="six.mp4">Open the MP4</a>
+</video>
+<button class="begin" hidden type="button" aria-label="Play Six points"><img alt="" width="720" height="1280" src="poster.jpg"><span>▶ &nbsp; Play film</span></button>
+</div>
+<nav aria-label="Jump to an idea" hidden>
+<button type="button" data-t="3.2">Share<small>0:03</small></button>
+<button type="button" data-t="9.4">Gap<small>0:09</small></button>
+<button type="button" data-t="13.2">Growth<small>0:13</small></button>
+</nav>
+<div class="tail">
+<section hidden aria-label="Interactive example">
+<h2>Keep the gap. Move the start.</h2>
+<p>Each example adds six percentage points.</p>
+<div class="lab"><label for="share">Start at <strong>8%</strong></label><button id="reset" type="button">Reset</button></div>
+<input id="share" min="1" max="94" step="1" value="8" type="range">
+<output for="share" aria-live="polite">8% → 14% &nbsp; +75%</output>
+</section>
+<p class="src">Independent study using rounded shares from <a href="https://ramp.com/leading-indicators/the-year-in-ramp-data">Ramp’s December review, chart 5</a>. August 2025 and July 2026 are the two observations. Other slider positions are hypothetical.</p>
+<details><summary>Read the film and the calculation</summary>
+<p>Picture a grid of 100 squares. Each square represents one percentage point. Eight blue squares mark the starting share. Six orange squares bring the total to fourteen.</p>
+<p>The gap is 14 − 8, or six percentage points. The animation lines up the six new squares under the original eight. They fill three quarters of the row. Dividing six by eight gives 0.75, or about 75% relative growth.</p>
+<p>This compares the share of vendors charging for AI features. The figures tell us nothing about the size of a typical invoice.</p>
+</details>
+<footer><a href="mailto:rain.devmain@gmail.com?subject=Data%20video%20brief">Send Rain a brief ↗</a><a href="six.mp4">Open MP4</a><a href="https://zsdeason.github.io/forge-qa/motion-reel/">Motion reel</a></footer>
+</div>
+</main>
+<script>
+const $=s=>document.querySelector(s),v=$('video'),start=$('.begin'),nav=$('nav'),jumps=[...nav.querySelectorAll('button')];
+start.hidden=false;nav.hidden=false;
+const uncover=()=>{start.hidden=true};
+v.addEventListener('play',uncover);
+function select(){
+ const active=jumps.filter(b=>Number(b.dataset.t)<=v.currentTime+.001).pop();
+ for(const b of jumps){if(active===b)b.setAttribute('aria-current','time');else b.removeAttribute('aria-current')}
+}
+function play(at){uncover();if(at!==undefined)v.currentTime=at;v.play().catch(()=>{});select()}
+start.addEventListener('click',()=>{v.focus({preventScroll:true});play(0)});
+for(const b of jumps)b.addEventListener('click',()=>play(Number(b.dataset.t)));
+for(const ev of ['loadedmetadata','seeked','timeupdate'])v.addEventListener(ev,select);
+v.addEventListener('ended',()=>{start.hidden=false;for(const b of jumps)b.removeAttribute('aria-current')});
+const slider=$('#share'),readout=$('output');
+function revise(){
+ const from=Number(slider.value),to=from+6,ratio=600/from;
+ const value=ratio.toLocaleString('en-US',{maximumFractionDigits:1});
+ $('strong').textContent=from+'%';
+ slider.setAttribute('aria-valuetext',from+' percent starting share');
+ readout.textContent=from+'% → '+to+'%   ·   +'+value+'% growth';
+}
+slider.addEventListener('input',revise);
+$('#reset').addEventListener('click',()=>{slider.value='8';revise()});
+$('section').hidden=false;revise();
+</script>
+</body></html>
